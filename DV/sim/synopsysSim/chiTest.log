@@ -1,0 +1,22 @@
+Command: vcs -full64 -sverilog +v2k -cm assert -debug_access+all -debug_acc+pp+dmptf \
+-ntb_opts uvm-1.2 +ntb_random_seed_automatic +memcbk +vcs+fsdbon+all -override_timescale=1ns/1ps \
+-l chiTest.log +plusarg_ignore -f ../compile.f
+                         Chronologic VCS (TM)
+      Version Q-2020.03-SP2-8_Full64 -- Fri Nov 27 18:14:23 2026
+               Copyright (c) 1991-2020 by Synopsys Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+
+Warning-[UNK_COMP_ARG] Unknown compile time plus argument used
+  Unknown compile time plus argument 'ntb_random_seed_automatic' is ignored.
+
+ + use `+plusarg_save' to bind in runtime plusargs;
+ + use `+plusarg_ignore' to suppress this message.
+The design hasn't changed and need not be recompiled. 
+If you really want to, delete file simv.daidir/.vcs.timestamp and
+run VCS again.
+
