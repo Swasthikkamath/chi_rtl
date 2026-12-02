@@ -182,6 +182,76 @@ class chiRequestNodeTx extends uvm_sequence_item;
 
   bit [MPAM_WIDTH-1:0]      snpMPAM;
   bit [MECID_WIDTH-1:0]     snpMECID;
+
+
+
+
+    logic TXLINKACTIVEREQ;
+    logic TXLINKACTIVEACK;
+
+    logic RXLINKACTIVEREQ;
+    logic RXLINKACTIVEACK;
+
+    logic TXSACTIVE;
+    logic RXSACTIVE;
+
+
+
+    // --------------------------------
+    // Transmitter side
+    // --------------------------------
+
+    // TX REQ
+    logic                          TXREQFLITPEND;
+    logic                          TXREQFLITV;
+    logic [REQ_FLIT_WIDTH-1:0]     TXREQFLIT;
+    logic [REQ_RP_WIDTH-1:0]       TXREQFLITRP;
+    logic                          TXREQSHAREDCRD;
+    logic [NUM_RP_REQ-1:0]         TXREQLCRDV;
+    logic                          TXREQLCRDSHV;
+
+
+    // TX RSP
+    logic                          TXRSPFLITPEND;
+    logic                          TXRSPFLITV;
+    logic [RSP_FLIT_WIDTH-1:0]     TXRSPFLIT;
+    logic                          TXRSPLCRDV;
+
+
+
+    // TX DAT
+    logic                          TXDATFLITPEND;
+    logic                          TXDATFLITV;
+    logic [DAT_FLIT_WIDTH-1:0]     TXDATFLIT;
+    logic                          TXDATLCRDV;
+
+
+
+    // --------------------------------
+    // Receiver side
+    // --------------------------------
+
+    // RX RSP
+    logic                          RXRSPFLITPEND;
+    logic                          RXRSPFLITV;
+    logic [RSP_FLIT_WIDTH-1:0]     RXRSPFLIT;
+    logic                          RXRSPLCRDV;
+
+    // RX SNP
+    logic                          RXSNPFLITPEND;
+    logic                          RXSNPFLITV;
+    logic [SNP_FLIT_WIDTH-1:0]     RXSNPFLIT;
+    logic [SNP_RP_WIDTH-1:0]       RXSNPFLITRP;
+    logic                          RXSNPSHAREDCRD;
+    logic [NUM_RP_SNP-1:0]         RXSNPLCRDV;
+    logic                          RXSNPLCRDSHV;
+
+    // RX DAT
+    logic                          RXDATFLITPEND;
+    logic                          RXDATFLITV;
+    logic [DAT_FLIT_WIDTH-1:0]     RXDATFLIT;
+    logic                          RXDATLCRDV;
+
 endclass
 
 function chiRequestNodeTx :: new(string name="chiRequestNodeTx");
