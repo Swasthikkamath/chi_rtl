@@ -35,7 +35,7 @@ class chiRequestNodeTx extends uvm_sequence_item;
   bit                       reqStashLPIDValid;
   bit [4:0]                 reqStashLPID;
 
-  bit [6:0]                 reqOpcode;
+  reqOpcodeEnum                 reqOpcode;
 
   bit                       MultiReq;
   bit [5:0]                 NumReq;

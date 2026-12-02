@@ -19,6 +19,7 @@ package chiGlobalsPkg;
   
   parameter int MAXGRANULESIZE= 6;
 
+  parameter int NUMOFOUTSTANGTRANSACTION = 1024;
  parameter int NODEID_Width = 7; // Legal values 7 - 16
   parameter int ADDR_Width = 44; // Legal values 44 - 52
   parameter int DW = 128; // Data_Width Legal values - 128, 256, 512 
@@ -128,6 +129,115 @@ package chiGlobalsPkg;
     homeNodeTypeEnum homeNodeTypeEnumHandle;
   }samConfigureStruct;
 
+  typedef enum{
+        chiStateI=3'b000,
+        chiStateUC=3'b001,
+        chiStateUD=3'b010,
+        chiStateSC=3'b011,
+        chiStateSD=3'b100,
+        chiStateUCE=3'b101,
+        chiStateUDP=3'b110
+  }chiStateEnum;
+
+  typedef enum{
+   txReq,
+   txData,
+   txResp,
+   rxSnp,
+   rxResp,
+   rxData
+  }channelNameEnum;
+
+  typedef enum bit[6:0]{
+    reqLcrdReturn,
+    readShared,
+    readClean,
+    readOnce,
+    readNoSnp,
+    pcrdReturn,
+    readUnique = 'h7,
+    cleanShared,
+    cleanInvalid,
+    makeInvalid,
+    cleanUnique,
+    makeUnique,
+    evict,
+    cleanInvalidStorage,
+    readNoSnpSep ='h 11,
+    cleanSharedPersistSep = 'h 13,
+    dvmOp,
+    writeEvictFull,
+    writeCleanFull ='h17,
+    writeUniquePtl,
+    writeUniqueFull,
+    writeBackPtl,
+    writeBackFull,
+    writeNoSnpPtl,
+    writeNoSnpFull,
+    writeUniqueFullStash = 'h 20,
+    writeUniquePtlStash,
+    stashOnceShared,
+    stashOnceUnique,
+    readOnceCleanInvalid,
+    readOnceMakeInvalid,
+    readNotSharedDirty,
+    cleanSharedPersist,
+    atomicStoreAdd,
+    atomicStoreClr,
+    atomicStoreEor,
+    atomicStoreSet,
+    atomicStoreSmax,
+    atomicStoreSmin,
+    atomicStoreMax,
+    atomicStoreMin,
+    
+    atomicLoadAdd,
+    atomicLoadClr,
+    atomicLoadEor,
+    atomicLoadSet,
+    atomicLoadSmax,
+    atomicLoadSmin,
+    atomicLoadMax,
+    atomicLoadMin,
+
+    atomicSwap,
+
+    atomicCompare,
+
+    prefetchTgt
+
+    makeReadUnique = 'h 41,
+    writeEvictOrEvict,
+    writeUniqueZero,
+    writeNoSnpZero,
+    stashOnceSepShared = 'h47,
+    stashOnceSepUnique,
+    readPreferUnique = 'hc,
+    cleanInvalidPopa,
+    writeNoSnpDef,
+    writeNoSnpFullCleanSh = 'h 50,
+    writeNoSnpFullCleanInv,
+    writeNoSnpFullCleanShPerSep,
+    writeUniqueFullCleanSh = 'h54,
+    writeUniqueFullCleanShPerSep = 'h56,
+    writeNoSnpFullCleanInvStrg,
+    writeBackFullCleanSh,
+    writeBackFullCleanInv,
+    writeBackFullCleanShPerSep,
+    writeBackFullCleanInvStrg,
+    writeCleanFullCleanSh,
+    writeCleanFullCleanShPerSep = 'h 5e,
+    writeNoSnpPtlCleanSh = 'h60,
+    writeNoSnpPtlCleanInv,
+    writeNoSnpPtlCleanShPerSep,
+    writeUniquePtlCleanSh = '64,
+    writeUniquePtlCleanShPerSep = 'h 66,
+    writeNoSnpPtlCleanInvPopa = 'h70,
+    writeNoSnpFullCleanInvPopa,
+    writeNoSnpFullCleanInvStrg,
+    writeBackFullCleanInvPopa = 'h 79,
+
+  }reqOpocodeEnum;
   typedef struct{bit compile;}chiStruct;
   
   typedef struct{bit compile;}chiCfgStruct;

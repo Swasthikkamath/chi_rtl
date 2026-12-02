@@ -9,8 +9,28 @@ import chiGlobalsPkg::*;
 clocking chiRequestNodeCb@(posedge chiInterfaceHandle.clk);
   default input #1step output #1step;
   input reset = chiInterfaceHandle.reset;
+  input txReqLcrdv = chiInterfaceHandle.TXREQLCRDV;
+  input txRspLcrdv = chiInterfaceHandle.TXRSPLCRDV;
+  input txDataLcrdv = chiInterfaceHandle.TXDATLCRDV;
   //here heirarchicak mapping of signals must be done to clocking block variables 
 endclocking 
+
+task checkForCreditAvailability(input channelNameEnum channelNameEnumHandle,int count);
+  if(count ==0) begin 
+    do begin 
+      if(channelNameEnumHandle ==txReq) begin 
+        $rose(chiRequestNodeCb.txReqLcrdv);
+      end 
+      if(channelNameEnumHandle == txData) begin
+        $rose(chiRequestNodeCb.txDataLcrdv);
+      end 
+      if(channelNameEnumHandle == txResp)begin
+        $rose(chiRequestNodeCb.txRspLcrdv);
+      end 
+    end @(chiRequestNodeCb);
+   end 
+  end
+endtask
 
 task chiRequesterNodeWaitForReset();
   do begin 

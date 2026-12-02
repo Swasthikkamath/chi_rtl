@@ -16,24 +16,110 @@ class chiRequestNodeLocalProcessor extends uvm_object; //not a subclass as its j
   logic[MAXGRANULESIZE-1:0]tlbCache[][][]; //or should we use struct is a option too but data which is obatined is 8 byte vector so preferably let it be vector ... part select to get the required info like asid or translation or shareability info
   logic[MAXGRANULESIZE]tlbTagCache[][][];
   bit tlbValid[][][];
-  
+  int lruQueue[][$]; 
   
   longint scrEL3,spsrEL3,ttbr1,mair;
 
   exceptionLevelEnum currentEl;//
 
+  chiStateEnum chiStateEnumHandle[][];
 
   extern function new(string name="chiRequestNodeLocalProcessor");
 
   extern function void createCache(requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,bit[1:0]cacheType);
 
-  extern function bit checkForBlock(longint physicalAddress,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,chiRequestNodeTx requestNodeTxHandle); //THIS ADDRESS SHOULD BE PHYSICAL ADDRESS REMEM THAT
-  extern function void writeToBlock(longint physicalAddress,bit[MAXGRANULESIZE] data,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,bit writeThrough,bit[MAXGRANULESIZE-1:0] evictionData,bit evict,bit[ADDRESSWIDTH-1:0] evictionAddress,bit allocate);
+  extern function bit checkForBlock(longint physicalAddress,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,chiRequestNodeTx requestNodeTxHandle,bit readAllocateOnMiss,bit innerReadAllocate); //THIS ADDRESS SHOULD BE PHYSICAL ADDRESS REMEM THAT
+  extern function void writeToBlock(longint physicalAddress,chiRequestNodeTx chiRequestNodeTxHandle,bit[MAXGRANULESIZE] data,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,bit writeThrough,bit[MAXGRANULESIZE-1:0] evictionData,bit evict,bit[ADDRESSWIDTH-1:0] evictionAddress,bit writeAllocate,bit readAllocateOnMiss,bit writeMiss,bit writeAllocate,bit needAuthority);
   extern function void applyBootSetting(requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle);
   extern function longint  translateVirtualAddress(chiRequestNodeTx requestNodeTxHandle,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,bit hitOrMiss);
   extern function void checkForSecurityWorld(longint physicalAddress,chiRequestNodeTx requestNodeTxHandle,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,bit hitOrMiss,bit securityWorldMatch);
+  extern function void checkForAllocation(bit writeOrRead,bit innerOrOuterPolicy,bit[ADDRESSWIDTH-1:0]physicalAddress,bit[3:0]selectedAsid,bit writeAllocate=0,bit readAllocateOnMiss=0,bit[1:0] writeThrough=0);
+  extern function void replenishCache(longint physicalAddress,bit[$clog2(requestNodeLocalProcessorConfigHandle.dataNumOfWays)-1:0]way,bit[MAXGRANULESIZE-1:0]data,bit writeOrRead);
+  extern function chiStateEnum getCacheState(bit[ADDRESSWIDTH-1:0]physicalAddress);
 endclass
 
+function chiStateEnum  chiRequestNodeLocalProcessor::getCacheState(bit[ADDRESSWIDTH-1:0]physicalAddress);
+  int minIndex = requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize;
+  int setStartingIndex = minIndex;
+  int setEndingIndex = setStartingIndex + ($size(dataCache[0],1))-1;
+  int tagStartingIndex = setEndingIndex +1;
+  int tagEndingIndex = (2**(requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize))-1;
+  int set;
+  longint tag;
+  int setIndexCounter;
+  int tagIndexCounter;
+  int dirtyValidCounter;
+  int validCounter;
+  int way;
+  int evictionWay;
+  bit innerWriteAllocate;
+  
+  for(int i=setStartingIndex;i<= setEndingIndex;i++,setIndexCounter++) begin 
+    set[setIndexCounter] = physicalAddress[i];
+  end 
+
+  for(int i=tagStartingIndex ;i <= tagEndingIndex ;i++,tagIndexCounter++)begin 
+     tag[tagIndexCounter] = physicalAddress[i];
+  end 
+
+  for(int way=0;way<requestNodeLocalProcessorConfigHandle.dataNumOfWays;way++)begin 
+    if(dataValid[set][way] != 1)begin 
+      if(dataTagCache[set][way] == tag) begin
+        return chiStateEnumHandle[set][way];
+      end 
+    end 
+  end 
+
+endfunction 
+function void  chiRequestNodeLocalProcessor::checkForAllocation(bit writeOrRead,bit innerOrOuterPolicy,bit[ADDRESSWIDTH-1:0]physicalAddress,bit[3:0]selectedAsid,bit writeAllocate=0,bit readAllocateOnMiss=0,bit[1:0]writeThrough=0);
+  byte mairRegisterConfiguredByte;
+  int minIndex = requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize;
+  int setStartingIndex = minIndex;
+  int setEndingIndex = setStartingIndex + ($size(gptCache[0],1))-1;
+  int tagStartingIndex = setEndingIndex +1;
+  int tagEndingIndex = (2**(requestNodeLocalProcessorConfigHandle.gptCacheGranuleSize))-1;
+  int set;
+  longint tag;
+  int setIndexCounter;
+  int tagIndexCounter;
+  bit[63:0]tlbPayload;
+  byte mairPartSelect;
+  bit[3:0]selectedNibble;
+  for(int i=setStartingIndex;i<= setEndingIndex;i++,setIndexCounter++) begin 
+    set[setIndexCounter] = physicalAddress[i];
+  end 
+
+  for(int i=tagStartingIndex ;i <= tagEndingIndex ;i++,tagIndexCounter++)begin 
+     tag[tagIndexCounter] = physicalAddress[i];
+  end 
+  for(int i=0;i<requestNodeLocalProcessorConfigHandle.tlbNumOfWays;i++)begin 
+      if(tlbValid[selectedAsid][set][i]==1) begin 
+        if(tlbTagCache[selectedAsid][set][i] == tag)
+          tlbPayload = tlbCache[selectedAsid][set][i];
+      end 
+  end  
+  mairRegisterConfiguredByte = 2**(tlbPayload[4:2]);
+  mairPartSelect =MAIR[mairRegisterConfiguredByte*8 +:8];
+  if(innerOrOuterPolicy) begin 
+    selectedNibble = mairPartSelect[3:0];
+  end 
+  else begin 
+    selectedNibble = mairPartSelect[7:4];
+  end 
+ 
+  writeThrough =selectedNibble[3:2;
+  
+  if(writeOrRead == 1)begin 
+    if(selectedNibble[0] == 1 )begin 
+      writeAllocate =1;
+    end 
+  end 
+  else begin 
+    if(selectedNibble[1]==1)begin 
+      readAllocateOnMiss =1;
+    end 
+  end 
+endfunction
 function void chiRequestNodeLocalProcessor :: checkForSecurityWorld(longint physicalAddress,chiRequestNodeTx requestNodeTxHandle,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,bit hitOrMiss,bit securityWorldMatch);
   int minIndex = requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize;
   int setStartingIndex = minIndex;
@@ -156,9 +242,11 @@ function void chiRequestNodeLocalProcessor :: createCache(requestNodeLocalProces
     dataCache = new[setSize];
     dataTagCache = new[setSize];
     dataValid = new[setSize];
+    chiStateEnumHandle = new[setSize]; 
     dirtyValid = new[setSize];
-
+    lruQueue = new[setSize];
     foreach(dataCache[set]) begin 
+      chiStateEnumHandle[set] = new[requestNodeLocalProcessorConfigHandle.dataNumOfWays];
       dataCache[set] = new[requestNodeLocalProcessorConfigHandle.dataNumOfWays];
       dataTagCache[set] = new[requestNodeLocalProcessorConfigHandle.dataNumOfWays];
       dataValid[set] = new[requestNodeLocalProcessorConfigHandle.dataNumOfWays];
@@ -167,7 +255,7 @@ function void chiRequestNodeLocalProcessor :: createCache(requestNodeLocalProces
   end 
 endfunction 
 
-function bit chiRequestNodeLocalProcessor :: checkForBlock(longint physicalAddress,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,chiRequestNodeTx requestNodeTxHandle); //keep write read sep as eviction and all should be taken care of so preferably sep function is better 
+function bit chiRequestNodeLocalProcessor :: checkForBlock(longint physicalAddress,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,chiRequestNodeTx requestNodeTxHandle,bit readAllocateOnMiss,bit innerReadAllocate); //keep write read sep as eviction and all should be taken care of so preferably sep function is better 
   int minIndex = requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize;
   int setStartingIndex = minIndex;
   int setEndingIndex = setStartingIndex + ($size(dataCache[0],1))-1;
@@ -195,10 +283,12 @@ function bit chiRequestNodeLocalProcessor :: checkForBlock(longint physicalAddre
       end 
     end 
   end 
+  checkForAllocation(1,0,physicalAddress,chiRequestNodeTxHandle.selectedAsid,,innerReadAllocate,);
+  checkForAllocation(1,0,physicalAddress,chiRequestNodeTxHandle.selectedAsid,,readAllocateOnMiss,);
   return 0;
 endfunction 
 
-function void  chiRequestNodeLocalProcessor :: writeToBlock (longint physicalAddress,bit[MAXGRANULESIZE-1:0]data,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,bit writeThrough,bit[MAXGRANULESIZE-1:0] evictionData,bit evict,bit[ADDRESSWIDTH-1:0] evictionAddress,bit allocate);
+function void chiRequestNodeLocalProcessor :: replenishCache(longint physicalAddress,bit[$clog2(requestNodeLocalProcessorConfigHandle.dataNumOfWays)-1:0]way,bit[MAXGRANULESIZE-1:0]data,bit writeOrRead); 
   int minIndex = requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize;
   int setStartingIndex = minIndex;
   int setEndingIndex = setStartingIndex + ($size(dataCache[0],1))-1;
@@ -211,6 +301,44 @@ function void  chiRequestNodeLocalProcessor :: writeToBlock (longint physicalAdd
   int dirtyValidCounter;
   int validCounter;
   int way;
+  int evictionWay;
+  bit innerWriteAllocate;
+  bit innerReadAllocate;
+  for(int i=setStartingIndex;i<= setEndingIndex;i++,setIndexCounter++) begin 
+    set[setIndexCounter] = physicalAddress[i];
+  end 
+
+  for(int i=tagStartingIndex ;i <= tagEndingIndex ;i++,tagIndexCounter++)begin 
+     tag[tagIndexCounter] = physicalAddress[i];
+  end 
+
+  checkForAllocation(1,1,physicalAddress,chiRequestNodeTxHandle.selectedAsid,innerWriteAllocate,innerReadAllocate,);
+
+  if(innerReadAllocate == 1 && writeOrRead==0) begin 
+    dataCache[set][way] = data;
+  end 
+  else if (innerWriteAllocate == 1 && writeOrRead ==1) begin 
+    dataCache[set][way] = data;
+  end 
+
+endfunction 
+
+function void  chiRequestNodeLocalProcessor :: writeToBlock (longint physicalAddress,chiRequestNodeTx chiRequestNodeTxHandle,bit[MAXGRANULESIZE-1:0]data,requestNodeLocalProcessorConfig requestNodeLocalProcessorConfigHandle,bit[1:0] writeThrough,bit[MAXGRANULESIZE-1:0] evictionData,bit evict,bit[ADDRESSWIDTH-1:0] evictionAddress,bit writeAllocate,bit readAllocateOnMiss,bit writeMiss,bit[$clog2(requestNodeLocalProcessorConfigHandle.dataNumOfWays)-1:0]missedWay,bit innerWriteAllocate,bit needAuthority);
+  int minIndex = requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize;
+  int setStartingIndex = minIndex;
+  int setEndingIndex = setStartingIndex + ($size(dataCache[0],1))-1;
+  int tagStartingIndex = setEndingIndex +1;
+  int tagEndingIndex = (2**(requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize))-1;
+  int set;
+  longint tag;
+  int setIndexCounter;
+  int tagIndexCounter;
+  int dirtyValidCounter;
+  int validCounter;
+  int way;
+  int evictionWay;
+  bit innerWriteAllocate;
+  
   for(int i=setStartingIndex;i<= setEndingIndex;i++,setIndexCounter++) begin 
     set[setIndexCounter] = physicalAddress[i];
   end 
@@ -230,29 +358,63 @@ function void  chiRequestNodeLocalProcessor :: writeToBlock (longint physicalAdd
       dirtyValidCounter++;
     end 
   end 
-  
+ //lfsr 
+  checkForAllocation(1,1,physicalAddress,chiRequestNodeTxHandle.selectedAsid,innerWriteAllocate,,);
   if(validCounter == requestNodeLocalProcessorConfigHandle.dataNumOfWays)begin
-    for(int j=0;j<requestNodeLocalProcessorConfigHandle.dataNumOfWays;j++)begin 
-      if(dirtyValid[set][way] == 1)begin 
-        //writ to this and evict the data 
-        int dataOffset;
-        for(int i=0 ; i < (requestNodeLocalProcessorConfigHandle.dataNumOfWays) ;i++ )begin 
-          dataOffset[i] = physicalAddress[i];
-        end  
-        //befpre write we have to see the policy followed too 
-        //and /4 is kinda like block size from cache to core 
-        for(int i=0;i<4;i++)
-          dataCache[set][way][dataOffset+i] = data[8*i +:8];
-      end 
+    evictionWay = lruQueue[set].pop_front();
+    if(dirtyValid[set][evictionWay] ==1 )begin 
+      evict=1;
+      evictionAddress = {dataTagCache[set][evictionWay],set,{requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize'{1'b0}}};
+      evictionData = dataCache[set][evictionWay];
+      checkForAllocation(1,0,evictionAddress,chiRequestNodeTxHandle.selectedAsid,writeAllocate,readAllocateOnMiss,); 
+      missedWay = evictionWay;
+      needAuthority =1;
+      return;
+    end 
+    else begin 
+      bit[ requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize-1:0]byteOffset = physicalAddress[requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize-1:0];
+      if( innerWriteAllocate==1 ) begin 
+        if(dataTagCache[set][evictionWay] == tag && (chiStateEnumHandle[set][evictionWay] == chiStateUD || chiStateEnumHandle[set][evictionWay] == chiStateUC)) begin 
+          dataCache[set][evictionWay][byteOffset*8 +: 32] = data[31:0];
+          checkForAllocation(1,0,physicalAddress,chiRequestNodeTxHandle.selectedAsid,writeAllocate,,writeThrough);
+          return;
+        end 
+        if(!(chiStateEnumHandle[set][evictionWay] == chiStateUD || chiStateEnumHandle[set][evictionWay] == chiStateUC)) begin 
+          needAuthority=1;
+        end 
+      end
+      missedWay = evictionWay;
     end 
   end 
-  else begin
+  else if(validCounter != requestNodeLocalProcessorConfigHandle.dataNumOfWays) begin 
     for(int way=0;way<requestNodeLocalProcessorConfigHandle.dataNumOfWays;way++)begin 
       if(dataValid[set][way] != 1)begin 
-         // now write here no eviction
+        if(dataTagCache[set][way] == tag) begin 
+          bit[ requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize-1:0]byteOffset = physicalAddress[requestNodeLocalProcessorConfigHandle.dataCacheGranuleSize-1:0];
+          if( innerWriteAllocate==1 && (chiStateEnumHandle[set][way] == chiStateUD || chiStateEnumHandle[set][way] == chiStateUC) ) begin 
+            dataCache[set][way][byteOffset*8 +: 32] = data[31:0];
+            checkForAllocation(1,0,physicalAddress,chiRequestNodeTxHandle.selectedAsid,writeAllocate,,writeThrough);
+          end 
+          if(!((chiStateEnumHandle[set][way] == chiStateUD || chiStateEnumHandle[set][way] == chiStateUC)  )) begin 
+            needAuthority=1;
+          end  
+          return;
+        end         // now write here no eviction
       end 
-    end   
+      for(int way=0;way<requestNodeLocalProcessorConfigHandle.dataNumOfWays;way++) begin 
+        if(dataValid[set][way] != 1) begin 
+          missedWay = way;
+          break;
+        end 
+      end 
+    end
+    if(innerWriteAllocate == 1) begin 
+      checkForAllocation(1,0,physicalAddress,chiRequestNodeTxHandle.selectedAsid,,readAllocateOnMiss,); 
+      needAuthority =1;
+    end 
+    else 
+      checkForAllocation(1,0,physicalAddress,chiRequestNodeTxHandle.selectedAsid,writeAllocate,,writeThrough);
+    writeMiss=1;
   end 
-
 endfunction
 `endif 

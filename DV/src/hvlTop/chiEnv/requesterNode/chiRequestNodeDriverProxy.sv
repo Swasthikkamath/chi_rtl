@@ -12,13 +12,109 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   int numOfAddressPerType[homeNodeTypeEnum][numOfHnf];
   chiRequestNodeAgentConfig chiRequestNodeAgentConfigHandle;
   chiRequestNodeLocalProcessor chiRequestNodeLocalProcessorHandle[]; 
+  semaphore chiTxDatChannelSemaphore,chiRxDatChannelSemaphore,chiTxRespChannelSemaphore;
+  semaphore chiRxRespChannelSemaphore;
+  uvm_tlm_fifo #(chiRequestNodeTx) chiRequestNodeTxDataBuffer;
+  int creditCountForOutboundLink[channelNameEnum];
+  bit writeThrough;
+  bit evict;
+  bit[MAXGRANULESIZE-1:0] evictionData;;
+  bit[ADDRESSWIDTH-1:0]evictionAddress;
+  bit writeAllocate;
+  bit innerWriteAllocate;
+  bit readAllocateOnMiss;
+  bit needAuthority;
+  bit[$clog2(chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle.dataNumOfWays)-1:0]missedWay;
+  
   extern function new(string name="chiRequestNodeDriverProxy",uvm_component parent=null);
   extern virtual function void build_phase(uvm_phase phase);
   extern virtual task run_phase(uvm_phase phase);
   extern virtual function int  applyRnSam(longint physicalAddress);
   extern virtual function void addressPartition();
   extern virtual function void setUpTgtIdQueue();
+  extern virtual function void constructSequenceItemHandle(chiRequestNodeTx chiRequestNodeTxHandle,bit evict,bit needAuthority,bit writeMiss,bit[1:0] writeThrough); 
 endclass
+
+function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiRequestNodeTx chiRequestNodeTxHandle,longint address,bit evict,bit needAuthority,bit writeMiss,bit[1:0] writeThrough); 
+  bit deviceOrNormal;
+  int startingIndex;
+  int endingIndex;
+  startingIndex = $clog2((pageSize * 1024));
+  
+  foreach(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i]) begin 
+    
+    if(address[startingIndex +:(ADDRESSWIDTH-$clog2((pageSize * 1024)))] == chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].physicalAddress[startingIndex +:(ADDRESSWIDTH-$clog2((pageSize * 1024)))] begin 
+      if(chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle[count-1].homeNodeTypeEnumHandle == HNF) begin 
+         deviceOrNormal =0;
+      end 
+      else begin
+        deviceOrNormal =1;
+      end 
+    end 
+  end 
+  if(evict ==1) begin 
+    std::randomize(chiRequestNodeTxHandle.reqOpcode) inside{writeEvictFull,evict,writeBackFull,writeCleanFull}; //ptl will add later 
+    if(writeThrough inside {0,1}) begin 
+      chiRequestNodeTxHandle.MemAttr[0] =1;
+    end
+    chiRequestNodeTxHandle.txData = evictionData;
+    if(writeAllocate == 1) begin
+      chiRequestNodeTxHandle.MemAttr[3:2] = '1;
+    end 
+    else begin 
+      chiRequestNodeTxHandle.MemAttr[2]=1;
+    end 
+
+    if(deviceOrNormal ==0 ) begin 
+      chiRequestNodeTxHandle.MemAttr[1] =1;
+    end 
+  end 
+  else if(needAuthority || writeMiss) begin 
+    chiStateEnum chiStateEnumHandle;
+    chiStateEnumHandle= chiRequestNodeLocalProcessorHandle.getCacheState(address);
+    if(chiStateEnumHandle inside {chiStateSD,chiStateSC}) begin 
+      std::randomize(chiRequestNodeTxHandle.reqOpcode) inside{readUnique,cleanUnique,makeUnique};
+    end 
+    if(chiStateEnumHandle inside {chiStateI}) begin 
+      if(innerWriteAllocate==1)
+        std::randomize(chiRequestNodeTxHandle.reqOpcode) inside{readUnique};
+      else 
+        std::randomize(chiRequestNodeTxHandle.reqOpcode) inside{readOnce};
+    end 
+
+    if(writeThrough inside {0,1}) begin 
+      chiRequestNodeTxHandle.MemAttr[0] =1;
+    end
+
+    if(readAllocateOnMiss == 1) begin
+      chiRequestNodeTxHandle.MemAttr[3:2] = '1;
+    end 
+    else begin 
+      chiRequestNodeTxHandle.MemAttr[2]=1;
+    end 
+
+    if(deviceOrNormal ==0 ) begin 
+      chiRequestNodeTxHandle.MemAttr[1] =1;
+    end 
+  end  
+  else begin 
+    std::randomize(chiRequestNodeTxHandle.reqOpcode) inside{writeThrough};
+    if(writeThrough inside {0,1}) begin 
+      chiRequestNodeTxHandle.MemAttr[0] =1;
+    end
+
+    if(writeAllocate == 1) begin
+      chiRequestNodeTxHandle.MemAttr[3:2] = '1;
+    end 
+    else begin 
+      chiRequestNodeTxHandle.MemAttr[2]=1;
+    end 
+
+    if(deviceOrNormal ==0 ) begin 
+      chiRequestNodeTxHandle.MemAttr[1] =1;
+    end 
+  end 
+endfunction 
 
 function void chiRequestNodeDriverProxy :: addressPartition();
   foreach(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i]) begin 
@@ -124,6 +220,7 @@ function void chiRequestNodeDriverProxy::build_phase(uvm_phase phase);
       tgtIdQueue[MN] = new[numOfMn];
     end 
   end 
+  chiRequestNodeTxDataBuffer = new("txDataBuffer",NUMOFOUTSTANDINGTRANSACTION);
 endfunction 
 
 task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
@@ -147,6 +244,8 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
           bit[MAXGRANULESIZE-1:0] data;
           bit[ADDRESSWIDTH-1:0]evictAddress;
           bit allocate;
+          bit needAuthority;
+          process processReqThread,processTxDataThread,procesTxRespThread,processRxSnpThread,processRxDataThread,processRxRespThread;
           //get the sequence item here 
           chiRequestNodeTx chiRequestNodeTxHandle; //need automatic handle or else same handle will be used for each outstanding thread if req handle will be used directly so to prevent that declaring automatic handle
           seq_item_port.get_next_item(chiRequestNodeTxHandle);
@@ -162,9 +261,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
             end 
           end
           if(chiRequestNodeTxHandle.writeOrRead==1)begin 
-            chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].writeToBlock(physicalAddress,chiRequestNodeTxHandle.data,chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle[chiRequestNodeTxHandle.LPID],writeThrough,data,evict,evictAddress,allocate);
+            chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].writeToBlock(physicalAddress,chiRequestNodeTxHandle,chiRequestNodeTxHandle.data,chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle[chiRequestNodeTxHandle.LPID],writeThrough,evictionData,evict,evictionAddress,writeAllocate,readAllocateOnMiss,writeMiss,missedWay,innerWriteAllocate,needAuthority);
 
-            if(|({evict,writeThrough})!=1)begin 
+            if(|({evict,writeThrough,needAuthority,writeMiss})!=1)begin 
               continue;  
             end 
           end 
@@ -175,10 +274,43 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
             end 
           end 
           
-          applyRnSam(physicalAddress);         
+          applyRnSam(physicalAddress);        
+
+          chiRequestNodeTxDataBuffer.put(chiRequestNodeTxHandle);
           // 
           fork
-            //initiate the channels here 
+            begin  //req 
+              processReqThread = process :: self();
+              chiRequestNodeDriverBfmHandle.checkForCreditAvailability(channelNameEnum channelNameEnumHandle,int count);                
+              if(chiRequestNodeTxHandle.writeOrRead == 1) begin 
+                 
+                if(evict==1) begin 
+                    // hey deicide the opcode used here may be using inline 
+                  constructSequenceItemHandle(chiRequestNodeTxHandle,evictionAddress,evict);
+                end 
+                
+                if(needAuthority == 1) begin
+                  constructSequenceItemHandle(chiRequestNodeTxHandle,physicalAddress,,needAuthority);
+                end 
+
+                if( writeMiss== 1) begin 
+                  constructSequenceItemHandle(chiRequestNodeTxHandle,physicalAddress,,,writeMiss);
+                end 
+           
+                if(writeThrough inside {0,2}) begin 
+                  constructSequenceItemHandle(chiRequestNodeTxHandle,physicalAddress,,,,writeThrough);
+                end 
+
+              end 
+            end 
+
+            begin 
+
+            end 
+
+            begin 
+
+            end 
           join_any 
         end 
       end 
@@ -187,9 +319,23 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
          //reset wait 
         chiRequestNodeDriverBfmHandle.chiRequesterNodeWaitForReset();
         chiLinkTransferProcess.kill();
+        disable snpThreading;
         for(int i=0;i<chiRequestNodeAgentConfigHandle.localProcessorCount;i++) begin 
           chiRequestNodeLocalProcessorHandle[i].applyBootSetting(chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle[i]);
         end        
+      end 
+
+      begin : snpThreading 
+        forever begin
+          fork
+            begin 
+             
+            end 
+            begin 
+                  //waits for snoo[ps ]
+            end 
+          join             //start snp thread 
+        end 
       end 
     join
   end 
