@@ -342,10 +342,122 @@ function void do_pack(uvm_packer packer=null);
   packer.pack_field_int(dataTgtID,$bits(dataTgtID));
   packer.pack_field_int(dataSrcID,$bits(dataSrcID));
   packer.pack_field_int(dataTxnID,$bits(dataTxnID));
-  packer.pack_field_int(HomeNID,$bits())
+  packer.pack_field_int(HomeNID,$bits(HomeNID));
+
+  //added
+
+  if(PB != 0)begin
+    packer.pack_field_int({(NodeID_Width - 5)'b0,MismatchedMECID,dataPBHA},$bits({(NodeID_Width - 5)'b0,MismatchedMECID,dataPBHA})); //d
+  end
+  
+  packer.pack_field_int(dataOpcode,$bits(dataOpcode));
+  packer.pack_field_int(dataRespErr,$bits(dataRespErr));
+  packer.pack_field_int(dataResp,$bits(dataResp));
+  packer.pack_field_int(DataSource,$bits(DataSource));
+  packer.pack_field_int({5'b0,dataFwdState},$bits({5'b0, dataFwdState});//d
+  packer.pack_field_int(dataDataPull,$bits(dataDataPull));
+  packer.pack_field_int(dataCBusy,$bits(dataCBusy));
+
+  if (E != 0) begin
+    packer.pack_field_int(dataMECID,$bits(dataMECID));
+  end
+
+  packer.pack_field_int({4'b0,dataDBID},$bits({4'b0,dataDBID));
+  packer.pack_field_int(CCID,$bits(CCID));
+  packer.pack_field_int(DataID,$bits(DataID));
+  packer.pack_field_int(dataCacheLineID,$bits(dataCacheLineID));
+  packer.pack_field_int(dataTagOp,$bits(dataTagOp));
+  packer.pack_field_int(Tag,$bits(Tag));//d
+  packer.pack_field_int(TU,$bits(TU));//d
+
+  packer.pack_field_int(dataTraceTag,$bits(dataTraceTag));
+
+  if(rspOpcode inside{writeEvictFull,evict,writeBackFull,writeCleanFull}) begin 
+    packer.pack_field_int(dataCAH, $bits(dataCAH));//d 
+  end 
+  
+  packer.pack_field_int(NumDat, $bits(NumDat));
+  packer.pack_field_int(Replicate, $bits(Replicate));
+
+  if (Y != 0) begin
+    packer.pack_field_int(dataRSVDC, $bits(dataRSVDC));
+  end
+
+  packer.pack_field_int(BE, $bits(BE));
+  packer.pack_field(Data, $bits(Data));
+  if (DataCheck_W != 0) begin
+    packer.pack_field_int(DataCheck, $bits(DataCheck));
+  end
+
+  if (Poison_W != 0) begin
+    packer.pack_field_int(Poison, $bits(Poison));
+  end
+
+  //response
+  packer.pack_field_int(rspQoS,$bits(rspQoS));
+  packer.pack_field_int(rspTgtID,$bits(rspTgtID));
+  packer.pack_field_int(rspSrcID,$bits(rspSrcID));
+  packer.pack_field_int(rspTxnID,$bits(rspTxnID));
+
+  packer.pack_field_int(rspOpcode,$bits(rspOpcode));
+  packer.pack_field_int(rspRespErr,$bits(rspRespErr));
+  packer.pack_field_int(rspResp,$bits(rspResp));
+  packer.pack_field_int(rspFwdState,$bits(rspFwdState));
+
+  packer.pack_field_int({2'b0,rspDataPull},$bits({2'b0,rspDataPull}));
+
+  packer.pack_field_int(rspCBusy, $bits(rspCBusy));
+  packer.pack_field_int(rspDBID, $bits(rspDBID));
+
+   if(rspOpcode == cleanSharedPersistSep || rspOpcode == cleanSharedPersist || rspOpcode == writeNoSnpFullCleanSharedPerSep || rspOpcode == writeUniqueFullCleanSharedPerSep || rspOpcode == writeBackFullCleanSharedPerSep || rspOpcode == writeCleanFullCleanSharedPerSep)begin 
+      packer.pack_field_int({4'b0,rspPGroupID},$bits({4'b0,rspPGroupID});
+  end
+  else if(rspOpcode == stashOnceShared || rspOpcode == stashOnceUnique || rspOpcode == writeUniqueFullStash || rspOpcode == stashOnceSepShared || rspOpcode == stashOnceSepUnique )begin
+      packer.pack_field_int({4'b0,rspStashGroupID},$bits({4'b0,rspStashGroupID})); 
+ end
+  else if(rspTagOp == Match |rspTagOp == Fetch)begin
+      packer.pack_field_int({4'b0,rspTagGroupID},$bits({4'b0,rspTagGroupID});
+  end
+
+  packer.pack_field_int(rspPCrdType, $bits(rspPCrdType));
+  packer.pack_field_int(rspTagOp, $bits(rspTagOp));
+  packer.pack_field_int(rspTraceTag, $bits(rspTraceTag));
+  packer.pack_field_int(rspCacheLineID, $bits(rspCacheLineID));
 
 
+  //snoop
+  packer.pack_field_int(snpQoS,$bits(snpQoS));
+  packer.pack_field_int(snpSrcID,$bits(snpSrcID));
+  packer.pack_field_int(snpTxnID,$bits(snpTxnID));
+  packer.pack_field_int(FwdNID,$bits(FwdNID)); //d
 
+  if(PB != 0)begin
+    packer.pack_field_int({{(NODEID_Width-4)'b},snpPBHA},$bits({{(NODEID_Width-4)'b},snpPBHA}));
+  end
+
+  packer.pack_field_int(FwdTxnID,$bits(FwdTxnID));//d
+
+  packer.pack_field_int({6'b0,snpStashLPIDValid,snpStashLPID},$bits({6'b0,snpStashLPIDValid,snpStashLPID}));
+
+  packer.pack_field_int({4'b0,VMIDExt},$bits({4'b0,VMIDExt});
+
+  packer.pack_field_int(snpOpcode, $bits(snpOpcode));
+
+  packer.pack_field_int(snpAddr, $bits(snpAddr));
+
+  packer.pack_field_int(snpPAS, $bits(snpPAS));
+  packer.pack_field_int(DoNotGoToSD, $bits(DoNotGoToSD));
+  packer.pack_field_int(RetToSrc, $bits(RetToSrc));
+  packer.pack_field_int(snpTraceTag, $bits(snpTraceTag));
+
+  if (M != 0) begin
+    packer.pack_field_int(snpMPAM, $bits(snpMPAM));
+  end
+
+  if (E != 0) begin
+    packer.pack_field_int(snpMECID, $bits(snpMECID));
+  end
+  
 
 endfunction
 function chiRequestNodeTx :: new(string name="chiRequestNodeTx");

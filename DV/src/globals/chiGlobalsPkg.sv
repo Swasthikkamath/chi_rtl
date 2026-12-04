@@ -20,29 +20,28 @@ package chiGlobalsPkg;
   parameter int MAXGRANULESIZE= 6;
 
   parameter int NUMOFOUTSTANGTRANSACTION = 1024;
- parameter int NODEID_Width = 7; // Legal values 7 - 16
+  parameter int NODEID_Width = 7; // Legal values 7 - 16
   parameter int ADDR_Width = 44; // Legal values 44 - 52
   parameter int DW = 128; // Data_Width Legal values - 128, 256, 512 
-  parameter int DataCheck = 0; // 0 for zero or other value for DW/8
-  parameter int Poison = 0; // 0 for zero or other value for DW/64
+  parameter int DataCheck_W = 0; // 0 for zero or other value for DW/8
+  parameter int Poison_W = 0; // 0 for zero or other value for DW/64
 
 
   parameter int M  = 0; // Legal values 0, 12, 15
-    parameter int PB = 0; // Legal values 0, 4
-    parameter int E  = 0; // Legal values 0, 16
-    parameter int R  = 0; // Legal values 0, 16
-    parameter bit S  = 0; // Legal values 0, 1
-    parameter int Y  = 0; // Legal values 0, 4, 8, 12, 16, 24, 32
+  parameter int PB = 0; // Legal values 0, 4
+  parameter int E  = 0; // Legal values 0, 16
+  parameter int R  = 0; // Legal values 0, 16
+  parameter bit S  = 0; // Legal values 0, 1
+  parameter int Y  = 0; // Legal values 0, 4, 8, 12, 16, 24, 32
 
   // Use minimum width of 1 when the configured field width is 0
-    localparam int MPAM_WIDTH   = (M  == 0) ? 1 : M;
-    localparam int PBHA_WIDTH   = (PB == 0) ? 1 : PB;
-    localparam int MECID_WIDTH  = (E  == 0) ? 1 : E;
-    localparam int STREAM_WIDTH = (R  == 0) ? 1 : R;
-    localparam int RSVDC_WIDTH  = (Y  == 0) ? 1 : Y;
-        localparam int DataCheck_Width = (DataCheck == 0)? 1: DW/8;
-
-  localparam int Poison_Width = (Poison == 0)? 1: DW/64; 
+  localparam int MPAM_WIDTH   = (M  == 0) ? 1 : M;
+  localparam int PBHA_WIDTH   = (PB == 0) ? 1 : PB;
+  localparam int MECID_WIDTH  = (E  == 0) ? 1 : E;
+  localparam int STREAM_WIDTH = (R  == 0) ? 1 : R;
+  localparam int RSVDC_WIDTH  = (Y  == 0) ? 1 : Y;
+  localparam int DataCheck_Width = (DataCheck_W == 0)? 1: DW/8;
+  localparam int Poison_Width = (Poison_W == 0)? 1: DW/64; 
  
   parameter int pageSize = 4;//interms of kb
 
