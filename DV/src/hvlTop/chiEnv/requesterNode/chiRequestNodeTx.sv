@@ -252,8 +252,102 @@ class chiRequestNodeTx extends uvm_sequence_item;
     logic [DAT_FLIT_WIDTH-1:0]     RXDATFLIT;
     logic                          RXDATLCRDV;
 
+  extern virtual function void do_pack(uvm_packer packer=null);
+  
 endclass
 
+function void do_pack(uvm_packer packer=null);
+  super.do_pack(packer);
+  packer.pack_field_int(reqQos,$bits(reqQos));
+  packer.pack_field_int(reqTgtID,$bits(reqTgtID));
+  packer.pack_field_int(reqSrcID,$bits(reqSrcID));
+  packer.pack_field_int(reqTxnID,$bits(reqTxnID));
+  packer.pack_field_int(reqStashNID,$bits(reqStashNID));
+  if(reqOpcode == stashOnceShared || reqOpcode == stashOnceUnique || reqOpcode == writeUniqueFullStash || reqOpcode == stashOnceSepShared || reqOpcode == stashOnceSepUnique ) begin 
+     packer.pack_field_int(StashNIDValid,,$bits(StashNIDValid)); 
+  end 
+  else if(reqOpcode == cleanSharedPersistSep || reqOpcode == cleanSharedPersist || reqOpcode == writeNoSnpFullCleanSharedPerSep || reqOpcode == writeUniqueFullCleanSharedPerSep || reqOpcode == writeBackFullCleanSharedPerSep || reqOpcode == writeCleanFullCleanSharedPerSep )begin 
+    packer.pack_field_int(Deep,$bits(Deep));
+  end 
+  else if(reqOpcode == PrefetchTgt) begin 
+    packer.pack_field_int(PrefetchTgtHint,$bits(PrefetchTgtHint));
+  end 
+  else begin 
+    packer.pack_field_int(Endian,$bits(Endian));
+  end 
+ 
+  packer.pack_field_int({6'b0,reqStashLPIDValid,reqStashLPID},$bits({6'b0,reqStashLPIDValid,reqStashLPID}));
+  packer.pack_field_int(reqOpcode,$bits(reqOpcode));
+  packer.pack_field_int(MultiReq,$bits(MultiReq));
+  if(MultiReq == 1) begin 
+    pack_field_int.pack_field_int(NumReq,$bits(NumReq));
+  end 
+  else begin 
+    pack_field_int.pack_field_int({3'b0,reqSize},$bits({3'b0,reqSize}));
+  end 
+  packer.pack_field_int(reqAddr,$bits(reqAddr));
+  packer.pack_field_int(reqPAS,$bits(reqPAS));
+  packer.pack_field_int(LikelyShared,$bits(LikelyShared));
+  packer.pack_field_int(AllowRetry,$bits(AllowRetry));
+  packer.pack_field_int(Order,$bits(Order));
+  packer.pack_field_int(reqPCrdType,$bits(reqPCrdType));
+  packer.pack_field_int(MemAttr,$bits(MemAttr));
+  packer.pack_field_int(SnpAttr,$bits(SnpAttr));
+  if(reqOpcode == cleanSharedPersistSep || reqOpcode == cleanSharedPersist || reqOpcode == writeNoSnpFullCleanSharedPerSep || reqOpcode == writeUniqueFullCleanSharedPerSep || reqOpcode == writeBackF    ullCleanSharedPerSep || reqOpcode == writeCleanFullCleanSharedPerSep)begin 
+    packer.pack_field_int(reqPGroupID,$bits(reqPGroupID));
+  end
+  else if(reqOpcode == stashOnceShared || reqOpcode == stashOnceUnique || reqOpcode == writeUniqueFullStash || reqOpcode == stashOnceSepShared || reqOpcode == stashOnceSepUnique )begin
+    packer.pack_field_int(reqStashGroupID,$bits(reqStashGroupID));
+  end
+  else if(reqTagOp == Match |reqTagOp == Fetch)begin
+    packer.pack_field_int(reqTagGroupID,$bits(reqTagGroupID));
+  end
+  else begin
+    packer.pack_field_int({3'b0,reqLPID},$bits({3'b0,reqLPID}));
+  end
+  
+  if(Excl == 1)begin
+    packer.pack_field_int(Excl,$bits(Excl));
+  end
+  else if(reqOpcode inside{writeEvictFull,evict,writeBackFull,writeCleanFull}) begin 
+    packer.pack_field_int(reqCAH,$bits(reqCAH));
+  end 
+  else begin
+    packer.pack_field_int(SnoopMe,$bits(SnoopMe));
+  end
+  packer.pack_field_int(ExpCompAck,$bits(ExpCompAck));
+  packer.pack_field_int(reqTagOp,$bits(reqTagOp));
+  packer.pack_field_int(reqTraceTag,$bits(reqTraceTag));
+  if(M != 0)begin
+    packer.pack_field_int(reqMPAM,$bits(reqMPAM));
+  end
+  if(PB != 0)begin
+    packer.pack_field_int(reqPBHA,$bits(reqPBHA));
+  end
+  if(E != 0)begin
+    packer.pack_field_int(reqMECID,$bits(reqMECID));
+  end
+  if(R != 0)begin
+    packer.pack_field_int(StreamID,$bits(StreamID));
+  end
+  if(S != 0)begin
+    packer.pack_field_int(SecSID1,$bits(SecSID1));
+  end
+  if(Y != 0)begin
+    packer.pack_field_int(reqRSVDC,$bits(reqRSVDC));
+  end
+
+// data
+  packer.pack_field_int(dataQos,$bits(dataQos));
+  packer.pack_field_int(dataTgtID,$bits(dataTgtID));
+  packer.pack_field_int(dataSrcID,$bits(dataSrcID));
+  packer.pack_field_int(dataTxnID,$bits(dataTxnID));
+  packer.pack_field_int(HomeNID,$bits())
+
+
+
+
+endfunction
 function chiRequestNodeTx :: new(string name="chiRequestNodeTx");
   super.new(name);
 endfunction 
