@@ -203,7 +203,7 @@ package chiGlobalsPkg;
 
     atomicCompare,
 
-    prefetchTgt
+    prefetchTgt,
 
     makeReadUnique = 'h 41,
     writeEvictOrEvict,
@@ -236,7 +236,7 @@ package chiGlobalsPkg;
     writeNoSnpFullCleanInvStrg,
     writeBackFullCleanInvPopa = 'h 79,
 
-  }reqOpocodeEnum;
+  }reqOpcodeEnum;
   typedef struct{bit compile;}chiStruct;
   
   typedef struct{bit compile;}chiCfgStruct;

@@ -258,13 +258,13 @@ endclass
 
 function void do_pack(uvm_packer packer=null);
   super.do_pack(packer);
-  packer.pack_field_int(reqQos,$bits(reqQos));
+  packer.pack_field_int(reqQoS,$bits(reqQoS));
   packer.pack_field_int(reqTgtID,$bits(reqTgtID));
   packer.pack_field_int(reqSrcID,$bits(reqSrcID));
   packer.pack_field_int(reqTxnID,$bits(reqTxnID));
   packer.pack_field_int(reqStashNID,$bits(reqStashNID));
   if(reqOpcode == stashOnceShared || reqOpcode == stashOnceUnique || reqOpcode == writeUniqueFullStash || reqOpcode == stashOnceSepShared || reqOpcode == stashOnceSepUnique ) begin 
-     packer.pack_field_int(StashNIDValid,,$bits(StashNIDValid)); 
+     packer.pack_field_int(StashNIDValid,$bits(StashNIDValid)); 
   end 
   else if(reqOpcode == cleanSharedPersistSep || reqOpcode == cleanSharedPersist || reqOpcode == writeNoSnpFullCleanSharedPerSep || reqOpcode == writeUniqueFullCleanSharedPerSep || reqOpcode == writeBackFullCleanSharedPerSep || reqOpcode == writeCleanFullCleanSharedPerSep )begin 
     packer.pack_field_int(Deep,$bits(Deep));
@@ -280,10 +280,10 @@ function void do_pack(uvm_packer packer=null);
   packer.pack_field_int(reqOpcode,$bits(reqOpcode));
   packer.pack_field_int(MultiReq,$bits(MultiReq));
   if(MultiReq == 1) begin 
-    pack_field_int.pack_field_int(NumReq,$bits(NumReq));
+    packer.pack_field_int(NumReq,$bits(NumReq));
   end 
   else begin 
-    pack_field_int.pack_field_int({3'b0,reqSize},$bits({3'b0,reqSize}));
+    packer.pack_field_int({3'b0,reqSize},$bits({3'b0,reqSize}));
   end 
   packer.pack_field_int(reqAddr,$bits(reqAddr));
   packer.pack_field_int(reqPAS,$bits(reqPAS));
@@ -299,7 +299,7 @@ function void do_pack(uvm_packer packer=null);
   else if(reqOpcode == stashOnceShared || reqOpcode == stashOnceUnique || reqOpcode == writeUniqueFullStash || reqOpcode == stashOnceSepShared || reqOpcode == stashOnceSepUnique )begin
     packer.pack_field_int(reqStashGroupID,$bits(reqStashGroupID));
   end
-  else if(reqTagOp == Match |reqTagOp == Fetch)begin
+  else if(reqTagOp == Match || reqTagOp == Fetch)begin
     packer.pack_field_int(reqTagGroupID,$bits(reqTagGroupID));
   end
   else begin
@@ -338,7 +338,7 @@ function void do_pack(uvm_packer packer=null);
   end
 
 // data
-  packer.pack_field_int(dataQos,$bits(dataQos));
+  packer.pack_field_int(dataQoS,$bits(dataQoS));
   packer.pack_field_int(dataTgtID,$bits(dataTgtID));
   packer.pack_field_int(dataSrcID,$bits(dataSrcID));
   packer.pack_field_int(dataTxnID,$bits(dataTxnID));
@@ -354,7 +354,7 @@ function void do_pack(uvm_packer packer=null);
   packer.pack_field_int(dataRespErr,$bits(dataRespErr));
   packer.pack_field_int(dataResp,$bits(dataResp));
   packer.pack_field_int(DataSource,$bits(DataSource));
-  packer.pack_field_int({5'b0,dataFwdState},$bits({5'b0, dataFwdState});//d
+  packer.pack_field_int({5'b0,dataFwdState},$bits({5'b0,dataFwdState});//d
   packer.pack_field_int(dataDataPull,$bits(dataDataPull));
   packer.pack_field_int(dataCBusy,$bits(dataCBusy));
 
@@ -372,7 +372,7 @@ function void do_pack(uvm_packer packer=null);
 
   packer.pack_field_int(dataTraceTag,$bits(dataTraceTag));
 
-  if(rspOpcode inside{writeEvictFull,evict,writeBackFull,writeCleanFull}) begin 
+  if(dataOpcode inside{writeEvictFull,evict,writeBackFull,writeCleanFull}) begin 
     packer.pack_field_int(dataCAH, $bits(dataCAH));//d 
   end 
   
