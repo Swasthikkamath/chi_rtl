@@ -424,7 +424,7 @@ function void do_pack(uvm_packer packer=null);
   packer.pack_field_int(rspTraceTag, $bits(rspTraceTag));
   packer.pack_field_int(rspCacheLineID, $bits(rspCacheLineID));
 
-
+/*
   //snoop
   packer.pack_field_int(snpQoS,$bits(snpQoS));
   packer.pack_field_int(snpSrcID,$bits(snpSrcID));
@@ -457,6 +457,7 @@ function void do_pack(uvm_packer packer=null);
   if (E != 0) begin
     packer.pack_field_int(snpMECID, $bits(snpMECID));
   end
+*/
   
 
 endfunction
