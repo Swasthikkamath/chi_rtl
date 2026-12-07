@@ -25,13 +25,28 @@ function chiRequestNodeSeqItemConverter::new(string name="chiRequestNodeSeqItemC
 endfunction 
 
 function void chiRequestNodeSeqItemConverter::fromClassReqFlit(input chiRequestNodeTx chiRequestNodeTxHandle,output chiStruct chiStructHandle);
-
+  bit packedBitArray[];
+  chiRequestNodeTxHandle.pack(packedBitArray);
+  for(int i=0;i<REQ_FLIT_WIDTH ;i ++)begin 
+    chiStructHandle[i] = packedBitArray[i];
+  end 
 endfunction 
 
 function void chiRequestNodeSeqItemConverter::fromClassDataFlit(input chiRequestNodeTx chiRequestNodeTxHandle,output chiStruct chiStructHandle);
+  bit packedBitArray[];
+  chiRequestNodeTxHandle.pack(packedBitArray);
+  for(int i=REQ_FLIT_WIDTH ; i<DATA_FLIT_WIDTH ;i ++)begin
+    chiStructHandle[i] = packedBitArray[i];
+  end 
 endfunction 
 
 function void chiRequestNodeSeqItemConverter::fromClassRespFlit(input chiRequestNodeTx chiRequestNodeTxHandle,output chiStruct chiStructHandle);
+  bit packedBitArray[];
+  chiRequestNodeTxHandle.pack(packedBitArray);
+  for(int i=DATA_FLIT_WIDTH ; i<RESP_FLIT_WIDTH ;i ++)begin
+    chiStructHandle[i] = packedBitArray[i];
+  end 
+
 endfunction 
 
 function void chiRequestNodeSeqItemConverter::toClassDataFlit(input chiStruct chiStructHandle,inout chiRequestNodeTx chiRequestNodeTxHandle);

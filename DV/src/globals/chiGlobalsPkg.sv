@@ -40,6 +40,8 @@ package chiGlobalsPkg;
   localparam int MECID_WIDTH  = (E  == 0) ? 1 : E;
   localparam int STREAM_WIDTH = (R  == 0) ? 1 : R;
   localparam int RSVDC_WIDTH  = (Y  == 0) ? 1 : Y;
+  parameter int REQ_FLIT_WIDTH = 72 + NODEID_Width + NODEID_Width +NODEID_Width +ADDRESSWIDTH+ M + PB+ E+ Y;
+
   localparam int DataCheck_Width = (DataCheck_W == 0)? 1: DW/8;
   localparam int Poison_Width = (Poison_W == 0)? 1: DW/64; 
  
@@ -237,7 +239,7 @@ package chiGlobalsPkg;
     writeBackFullCleanInvPopa = 'h 79,
 
   }reqOpcodeEnum;
-  typedef struct{bit compile;}chiStruct;
+  typedef struct{ bit[M-1:0]sharedField1  ,bit[3:0]reqQos}chiStruct;
   
   typedef struct{bit compile;}chiCfgStruct;
 
