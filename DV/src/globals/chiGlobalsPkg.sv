@@ -239,7 +239,224 @@ package chiGlobalsPkg;
     writeBackFullCleanInvPopa = 'h 79,
 
   }reqOpcodeEnum;
-  typedef struct{ bit[M-1:0]sharedField1  ,bit[3:0]reqQos}chiStruct;
+  //typedef struct{ bit[M-1:0]sharedField1  ,bit[3:0]reqQos}chiStruct;
+  typedef struct{  
+    // ================= RX SNP =================
+
+    bit [MECID_WIDTH-1:0]     snpMECID;
+    bit [MPAM_WIDTH-1:0]      snpMPAM;
+
+    bit                       snpTraceTag;
+    bit                       RetToSrc;
+    bit                       DoNotGoToSD;
+    bit [2:0]                 snpPAS;
+
+    bit [(ADDR_Width-3)-1:0]  snpAddr; // 41 to 49
+
+    bit [4:0]                 snpOpcode;
+
+    bit [7:0]                 VMIDExt; // {4’b0, VMIDExt[7:0]}
+
+    // {6’b0, StashLPIDValid, StashLPID[4:0]}
+    bit [4:0]                 snpStashLPID;
+    bit                       snpStashLPIDValid;
+
+    bit [11:0]                FwdTxnID;
+
+    bit [3:0]                 snpPBHA; // {(NodeID_Width - 4)’0, PBHA[3:0]}
+
+    bit [NODEID_Width-1:0]    FwdNID;
+    bit [11:0]                snpTxnID;
+    bit [NODEID_Width-1:0]    snpSrcID;
+    bit [3:0]                 snpQoS;
+
+    // ================= RX RSP =================
+
+    bit [5:0]                 rxRspCacheLineID;
+    bit                       rxRspTraceTag;
+    bit [1:0]                 rxRspTagOp;
+    bit [3:0]                 rxRspPCrdType;
+
+    // Conditional fields for group rspTagGroupID, rspStashGroupID, and rspPGroupID
+    reqOpcodeEnum             rxRspGroupIDOp;
+
+    bit [11:0]                rxRspDBID;
+    bit [2:0]                 rxRspCBusy;
+    bit                       rxRspDataPull; // {2'b0, DataPull}
+    bit [2:0]                 rxRspFwdState;
+    bit [2:0]                 rxRspResp;
+    bit [1:0]                 rxRspRespErr;
+    bit [4:0]                 rxRspOpcode;
+    bit [11:0]                rxRspTxnID;
+    bit [NODEID_Width-1:0]    rxRspSrcID;
+    bit [NODEID_Width-1:0]    rxRspTgtID;
+    bit [3:0]                 rxRspQoS;
+
+
+
+    // ================= RX DATA ================
+
+    // Conditional optional fields
+    int                       rxPoisonOp;
+    int                       rxDataCheckOp;
+
+    bit [DW-1:0]              rxData;
+    bit [DW/8-1:0]            rxBE;
+
+    int                       rxDataRSVDCOp;
+
+    bit                       rxReplicate;
+    bit [1:0]                 rxNumDat;
+
+    reqOpcodeEnum             rxDataCAHOp;
+
+    bit                       rxDataTraceTag;
+    bit [DW/128-1:0]          rxTU;
+    bit [DW/32-1:0]           rxTag;
+    bit [1:0]                 rxDataTagOp;
+    bit [5:0]                 rxdataCacheLineID;
+    bit [1:0]                 rxDataID;
+    bit [1:0]                 rxCCID;
+    bit [11:0]                rxDataDBID; //{4’b0, DBID[11:0]}
+
+    int                       rxDataMECIDOp;
+
+    bit [2:0]                 rxDataCBusy;
+    bit                       rxDataDataPull;
+    bit [2:0]                 rxDataFwdState; //{5’b0,FwdState[2:0]}
+    bit [7:0]                 rxDataSource;
+    bit [2:0]                 rxDataResp;
+    bit [1:0]                 rxDataRespErr;
+    bit [3:0]                 rxDataOpcode;
+
+    int                       rxDataPBHAOp;
+
+    bit [NODEID_Width-1:0]    rxHomeNID;
+    bit [11:0]                rxDataTxnID;
+    bit [NODEID_Width-1:0]    rxDataSrcID;
+    bit [NODEID_Width-1:0]    rxDataTgtID;
+    bit [3:0]                 rxDataQoS;
+
+
+
+    // ================= TX RSP =================
+
+    bit [5:0]                 txRspCacheLineID;
+    bit                       txRspTraceTag;
+    bit [1:0]                 txRspTagOp;
+    bit [3:0]                 txRspPCrdType;
+
+    // Conditional fields for group rspTagGroupID, rspStashGroupID, and rspPGroupID
+    reqOpcodeEnum             txRspGroupIDOp;
+
+    bit [11:0]                txRspDBID;
+    bit [2:0]                 txRspCBusy;
+    bit                       txRspDataPull; // {2'b0, DataPull}
+    bit [2:0]                 txRspFwdState;
+    bit [2:0]                 txRspResp;
+    bit [1:0]                 txRspRespErr;
+    bit [4:0]                 txRspOpcode;
+    bit [11:0]                txRspTxnID;
+    bit [NODEID_Width-1:0]    txRspSrcID;
+    bit [NODEID_Width-1:0]    txRspTgtID;
+    bit [3:0]                 txRspQoS;
+
+
+
+    // ================= TX DATA ================
+
+    // Conditional optional fields
+    int                       txPoisonOp;
+    int                       txDataCheckOp;
+
+    bit [DW-1:0]              txData;
+    bit [DW/8-1:0]            txBE;
+
+    int                       txDataRSVDCOp;
+
+    bit                       txReplicate;
+    bit [1:0]                 txNumDat;
+
+    reqOpcodeEnum             txDataCAHOp;
+
+    bit                       txDataTraceTag;
+    bit [DW/128-1:0]          txTU;
+    bit [DW/32-1:0]           txTag;
+    bit [1:0]                 txDataTagOp;
+    bit [5:0]                 txdataCacheLineID;
+    bit [1:0]                 txDataID;
+    bit [1:0]                 txCCID;
+    bit [11:0]                txDataDBID; //{4’b0, DBID[11:0]}
+
+    int                       txDataMECIDOp;
+
+    bit [2:0]                 txDataCBusy;
+    bit                       txDataDataPull;
+    bit [2:0]                 txDataFwdState; //{5’b0,FwdState[2:0]}
+    bit [7:0]                 txDataSource;
+    bit [2:0]                 txDataResp;
+    bit [1:0]                 txDataRespErr;
+    bit [3:0]                 txDataOpcode;
+
+    int                       txDataPBHAOp;
+
+    bit [NODEID_Width-1:0]    txHomeNID;
+    bit [11:0]                txDataTxnID;
+    bit [NODEID_Width-1:0]    txDataSrcID;
+    bit [NODEID_Width-1:0]    txDataTgtID;
+    bit [3:0]                 txDataQoS;
+
+
+    // ================= TX REQ =================
+
+    // Conditional optional fields
+    int                       reqRSVDCOp;
+    int                       secSID1Op;
+    int                       streamIDOp;
+    int                       reqMECIDOp;
+    int                       reqPBHAOp;
+    int                       reqMPAMOp;
+    
+    bit                       reqTraceTag;
+    bit [1:0]                 reqTagOp;
+    bit                       ExpCompAck;
+
+    // Conditional fields for SnoopMe, reqCAH and Excl
+    reqOpcodeEnum             reqSnoopmeCahOp;
+    bit                       exclOp;
+
+    // Conditional fields for group reqLPID, reqTagGroupID, reqStashGroupID, and reqPGroupID
+    reqOpcodeEnum             reqGroupIDOp;
+
+    bit                       SnpAttr;
+    bit [3:0]                 MemAttr;
+    bit [3:0]                 reqPCrdType;
+    bit [1:0]                 Order;
+    bit                       AllowRetry;
+    bit                       LikelyShared;
+    bit [2:0]                 reqPAS;
+    bit [ADDR_Width-1:0]      reqAddr;
+
+    // Conditional fields for reqSize and NumReq
+    bit                       reqMultiReqOp;
+
+    bit                       MultiReq;
+    reqOpcodeEnum             reqOpcode;
+
+    bit [4:0]                 reqStashLPID;
+    bit                       reqStashLPIDValid;
+
+
+    // Conditional Endian, PrefetchTgtHint, Deep, StashNIDValid
+    reqOpcodeEnum             reqConditionalOp;
+
+    bit [NODEID_Width-1:0]    reqStashNID;
+    bit [11:0]                reqTxnID;
+    bit [NODEID_Width-1:0]    reqSrcID;
+    bit [NODEID_Width-1:0]    reqTgtID;
+    bit [3:0]                 reqQoS;
+
+  }chiStruct;
   
   typedef struct{bit compile;}chiCfgStruct;
 
