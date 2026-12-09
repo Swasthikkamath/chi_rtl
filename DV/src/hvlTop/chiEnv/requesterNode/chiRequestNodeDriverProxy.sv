@@ -18,6 +18,7 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   int creditCountForOutboundLink[channelNameEnum];
   bit[1:0] writeThrough;
   bit evict;
+
   bit[MAXGRANULESIZE-1:0] evictionData;;
   bit[ADDRESSWIDTH-1:0]evictionAddress;
   bit writeAllocate;
@@ -25,7 +26,8 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   bit readAllocateOnMiss;
   bit needAuthority;
   bit[$clog2(chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle.dataNumOfWays)-1:0]missedWay;
-  chiRequestNodeTx chiRespQueue[$];  
+  chiRequestNodeTx chiRespQueue[$]; 
+  bit creditReserve[channelNameEnum][NUM_RP_SNP][int]; //can use if is_exist to determine credit is given or not 
   extern function new(string name="chiRequestNodeDriverProxy",uvm_component parent=null);
   extern virtual function void build_phase(uvm_phase phase);
   extern virtual task run_phase(uvm_phase phase);
@@ -33,7 +35,38 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   extern virtual function void addressPartition();
   extern virtual function void setUpTgtIdQueue();
   extern virtual function void constructSequenceItemHandle(chiRequestNodeTx chiRequestNodeTxHandle,bit evict,bit needAuthority,bit writeMiss,bit[1:0] writeThrough); 
+  extern virtual function bit checkForCreditReserve(channelNameEnum channelNameEnumHandle);
+  extern virtual function bit checkForCreditAvailability(channelNameEnum channelNameEnumHandle);
 endclass
+
+function bit chiRequestNodeDriverProxy :: checkForCreditAvailability(channelNameEnum channelNameEnumHandle);
+  for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
+    for(int j=0;j<NUM_RP_SNP;j++) begin 
+        if(creditReserve[channelNameEnumHandle][i].is_exist(j)==0) begin
+          continue;
+        end 
+        else begin 
+          return 1;
+        end 
+    end 
+  end 
+  return 0
+
+endfunction 
+
+function bit chiRequestNodeDriverProxy::checkForCreditReserve(channelNameEnum channelNameEnumHandle);
+   for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
+    for(int j=0;j<NUM_RP_SNP;j++) begin 
+        if(creditReserve[channelNameEnumHandle][i].is_exist(j)==1) begin
+          continue;
+        end 
+        else begin 
+          return 1;
+        end 
+    end 
+  end 
+  return 0
+endfunction 
 
 function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiRequestNodeTx chiRequestNodeTxHandle,longint address,bit evict,bit needAuthority,bit writeMiss,bit[1:0] writeThrough); 
   bit deviceOrNormal;
@@ -452,16 +485,33 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
             end 
 
             begin 
+              chiRequestNodeTx chiRequestNodeTxHandle;
+              chiStruct chiStructHandle;
+ 
+              processRxRespThread = process :: self;
+              chiRxRespChannelSemaphore.get(1);
+              chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("resp tx");
+              chiRequestNodeSeqItemConverter :: fromClassRespFlit(chiRequestNodeTxHandle,chiStructHandle);
+            
+              //here we should check the available resource plane (credit issued) based on whcih we should plan the game 
 
+              //lets assume resouce is available 
+              //
+              chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle); //wait starts 
+              chiRequestNodeSeqItemConverter :: toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
+              chiRespQueue.put(chiRequestNodeTxHandle);
+
+              chiRxRespChannelSemaphore.put(1);
             end 
 
-            begin 
+          /*  begin 
 
-            end 
+            end */ // i dont remem why this thread i created 
+            // need to check this 
           join_any 
+           //here wait for req thread to complete 
         end 
-      end 
-
+      end  //req creation + data and response waiting thread creation based on type of write or read 
       begin 
          //reset wait 
         chiRequestNodeDriverBfmHandle.chiRequesterNodeWaitForReset();
@@ -470,19 +520,63 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
         for(int i=0;i<chiRequestNodeAgentConfigHandle.localProcessorCount;i++) begin 
           chiRequestNodeLocalProcessorHandle[i].applyBootSetting(chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle[i]);
         end        
-      end 
+      end //mainly for boot support and also to initialize hn sam 
+      begin : snpThreading  
+        process snpLcrdDistribution;
+        process rxSnpThread;
+        fork
+          forever begin
+            snpLcrdDistribution = process::self;
+            if(checkForCreditAvailability(rxSnp)==0)begin 
+              snpLcrdDistribution.suspend();
+            end 
+            for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
+              for(int j=0;j<NUM_RP_SNP;j++) begin 
+                if(creditReserve[rxSnp][i].is_exist(j)==1) begin
+                  continue;
+                end 
+                else begin 
+                  chiRequestNodeDriverBfmHandle.chiRequestNodeSnpDriveLcrd(j,numOfCyclesPerCreditRelease);
+                  creditReserve[rxSnp][i][j]=1;
+                  if(rxSnpThread.status ==SUSPENDED) begin 
+                     rxSnpThread.resume();
+                  end 
+                end 
+              end 
+            end 
+          end 
+          forever begin 
+            chiStruct chiStructHandle;
+            chiRequestNodeTx chiRequestNodeTxHandle;
+            chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("respTx");
+            rxSnpThread = process::self;
+            if(checkForCreditAvailability(rxSnp) == 0) begin 
+              rxSnpThread.suspend();
+            end 
+            
+            fork
+              begin : namedBlock 
+                for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
+                  for(int j=0;j<NUM_RP_SNP;j++) begin 
+                    if(creditReserve[rxSnp][i].is_exist(j)==1) begin
+                      chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle); 
+                      creditReserve[rxSnp][i].delete(j);
+                      chiRequestNodeSeqItemConverter::toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
+                      chiRespQueue.put(chiRequestNodeTxHandle);
 
-      begin : snpThreading 
-        forever begin
-          fork
-            begin 
+                      if(snpLcrdDistribution.status == SUSPENDED) begin 
+                        snpLcrdDistribution.resume();
+                      end 
+                      disable namedBlock;
+                      //need to break somehow 
+                    end 
+                  end 
+                end 
+              end 
+            join
              
-            end 
-            begin 
-                  //waits for snoo[ps ]
-            end 
-          join             //start snp thread 
-        end 
+          end 
+        join             //start snp thread 
       end 
     join
   end 

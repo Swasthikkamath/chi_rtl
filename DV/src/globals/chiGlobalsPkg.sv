@@ -19,6 +19,8 @@ package chiGlobalsPkg;
   
   parameter int MAXGRANULESIZE= 6;
 
+  parameter int numOfCyclesPerCreditRelease =2;
+  parameter int NUM_RP_SNP = 2;
   parameter int NUMOFOUTSTANGTRANSACTION = 1024;
   parameter int NODEID_Width = 7; // Legal values 7 - 16
   parameter int ADDR_Width = 44; // Legal values 44 - 52

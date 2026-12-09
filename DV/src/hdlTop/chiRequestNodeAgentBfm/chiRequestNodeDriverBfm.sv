@@ -12,6 +12,7 @@ clocking chiRequestNodeCb@(posedge chiInterfaceHandle.clk);
   input txReqLcrdv = chiInterfaceHandle.TXREQLCRDV;
   input txRspLcrdv = chiInterfaceHandle.TXRSPLCRDV;
   input txDataLcrdv = chiInterfaceHandle.TXDATLCRDV;
+  output txRespLcrdv = chiInterfaceHandle.TXRSPLCRDV;
   //here heirarchicak mapping of signals must be done to clocking block variables 
 endclocking 
 
@@ -62,7 +63,13 @@ task chiRequestNodeRespDriveFlit(input chiStruct chiStructHandle);
 endtask 
 
 
-task chiRequestNodeSnpDriveLcrd(input int resourcePlane);//we are selecting the resource plane
+task chiRequestNodeSnpDriveLcrd(input int resourcePlane,input int numOfCycles);//we are selecting the resource plane
+  repeat(numOfCycles)begin 
+     @(chiRequestNodeCb);
+  end 
+  chiRequestNodeCb.txRespLcrdv<=1;
+  @(chiRequestNodeCb);
+  chiRequestNodeCb.txRespLcrdv<=0;
 endtask
 
 
