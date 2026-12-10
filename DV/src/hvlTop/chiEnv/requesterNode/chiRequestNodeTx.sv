@@ -5,7 +5,7 @@ class chiRequestNodeTx extends uvm_sequence_item;
   `uvm_object_utils(chiRequestNodeTx) 
   //define all the properties if needed use field macros for automation   
   extern function new(string name="chiRequestNodeTx");
-  bit                             writeOrRead;
+  transTypeEnum                  transTypeEnumHandle;
   int                             LPID; 
   int                             pas;
   bit[MAXGRANULESIZE-1:0]         data;

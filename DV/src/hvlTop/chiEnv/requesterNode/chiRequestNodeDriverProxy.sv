@@ -285,6 +285,8 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
           bit[ADDRESSWIDTH-1:0]evictAddress;
           bit allocate;
           bit needAuthority;
+          bit readAllocateOnMiss;
+          bit innerReadAllocate;
           process processReqThread,processTxDataThread,procesTxRespThread,processRxSnpThread,processRxDataThread,processRxRespThread;
           chiStruct chiStructHandle;
           //get the sequence item here 
@@ -301,15 +303,15 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
               //call bfm task for gpt table walker 
             end 
           end
-          if(chiRequestNodeTxHandle.writeOrRead==1)begin 
+          if(chiRequestNodeTxHandle.transTypeEnumHandle==write)begin 
             chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].writeToBlock(physicalAddress,chiRequestNodeTxHandle,chiRequestNodeTxHandle.data,chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle[chiRequestNodeTxHandle.LPID],writeThrough,evictionData,evict,evictionAddress,writeAllocate,readAllocateOnMiss,writeMiss,missedWay,innerWriteAllocate,needAuthority);
 
             if(|({evict,writeThrough,needAuthority,writeMiss})!=1)begin 
               continue;  
             end 
           end 
-          else begin 
-            dataHitOrMiss = chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].checkForBlock(physicalAddress,chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle[chiRequestNodeTxHandle.LPID],chiRequestNodeTxHandle);
+          else if(chiRequestNodeTxHandle.transTypeEnumHandle==read)
+            dataHitOrMiss = chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].checkForBlock(physicalAddress,chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle[chiRequestNodeTxHandle.LPID],chiRequestNodeTxHandle,readAllocateOnMiss,innerReadAllocate);
             if(dataHitOrMiss==1) begin 
               continue;
             end 
@@ -326,7 +328,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 txReqLcrdThread.await();
               end 
               //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);               //not a good idea as for req resource plane is not considered  
-              if(chiRequestNodeTxHandle.writeOrRead == 1) begin 
+              if(chiRequestNodeTxHandle.transTypeEnumHandle==write) begin 
                 chiRequestNodeTx chiRequestNodeTxReqFlitHandle;
                 chiRequestNodeTxDataBuffer.get(chiRequestNodeTxReqFlitHandle);
                 if(evict==1) begin 
@@ -335,7 +337,20 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   chiRequestNodeSeqItemConverter::fromClassReqFlit(chiRequestNodeTxHandle,chiStructHandle);
                   //got request related flit now should we initiated the bus for request flit ? or 
                   //initiate after acceptance use forking to create data flit and look for next request
+                  for(int i=0;i<15;i++) begin  
+                    for(int j=0;j<NUM_RP_REQ;j++) begin
+                      if(creditReserve[txReq][j].is_exist(i)==1) begin 
+                        chiStructHandle.TXREQFLITR[j]=1;
+                        creditReserve[txReq][j].delete(i);
+                        break;
+                      end 
+                    end 
+                  end 
+                  if(txReqLcrdThread.status==SUSPENDED) begin
+                    txReqLcrdThread.resume();
+                  end 
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle); //now assume it has accepted the request flit but based on resp we can decide what to do if its dbid resp data is sent if not only resp is sent right 
+
                   fork 
                     begin
                       chiRequestNodeTx chiRequestNodeTxHandle;
@@ -377,6 +392,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                           chiRequestNodeTxHandle.dataResp = 0; // invalidated 
                         end 
                         chiRequestNodeSeqItemConverter::fromClassDataFlit(chiRequestNodeTxHandle,chiStructHandle);
+                        creditReserve[txData][0].delete(0);
+                        if(txDatalcrdthread.status==SUSPENDED) begin 
+                          txDataLcrdThread.resume();
+                        end 
+
                         chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiStructHandle);
                         chiTxDatChannelSemaphore.put(1);
                         if(chiRequestNodeTxReqFlitHandle.ExpCompAck ==1 && chiRequestNodeTxReqFlitHandle.reqOpcode == writeEvictOrEvict ) begin
@@ -390,6 +410,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                           end 
                           //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txResp,creditCountForOutboundLink[txResp]);
                           chiRequestNodeSeqItemConverter::fromClassRespFlit(chiRequestNodeTxHandle,chiStructHandle);
+                          creditReserve[txresp][0].delete(0);
+                          if(txResplcrdthread.status == SUSPENDED) begin 
+                            txResplcrdthread.resume();
+                          end 
                           chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
                         end 
                       end 
@@ -417,6 +441,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                         end 
                         chiRequestNodeTxHandle.rspOpcode = 'h2; 
                         chiRequestNodeSeqItemConverter::fromClassRespFlit(chiRequestNodeTxHandle,chiStructHandle);
+                        creditReserve[txresp][0].delete(0);
+                        if(txResplcrdthread.status == SUSPENDED) begin 
+                            txResplcrdthread.resume();
+                        end 
                         chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
                       end 
                     end 
@@ -431,9 +459,22 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   end 
 
                   chiRequestNodeSeqItemConverter :: fromClassReqFlit(chiRequestNodeTxReqFlitHandle,chiStructHandle);
+                  for(int i=0;i<15;i++) begin  
+                    for(int j=0;j<NUM_RP_REQ;j++) begin
+                      if(creditReserve[txReq][j].is_exist(i)==1) begin 
+                        chiStructHandle.TXREQFLITR[j]=1;
+                        creditReserve[txReq][j].delete(i);
+                        break;
+                      end 
+                    end 
+                  end 
+                  if(txReqLcrdThread.status==SUSPENDED) begin
+                    txReqLcrdThread.resume();
+                  end 
+
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
                   fork 
-                    rxRespThread.await();
+                    rxRespThread.await(); // this is resp acceptance + credit deletion 
                     chiRequestNodeTxHandle =  chiRespQueue.pop_front();
                     if(chiRequestNodeTxHandle.rspOpcode == 4 && chiRequestNodeTxHandle.rspResp) begin 
                        //updatet he cache state 
@@ -449,6 +490,19 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   end 
 
                   chiRequestNodeSeqItemConverter :: fromClassReqFlit(chiRequestNodeTxReqFlitHandle,chiStructHandle);
+                  for(int i=0;i<15;i++) begin  
+                    for(int j=0;j<NUM_RP_REQ;j++) begin
+                      if(creditReserve[txReq][j].is_exist(i)==1) begin 
+                        chiStructHandle.TXREQFLITR[j]=1;
+                        creditReserve[txReq][j].delete(i);
+                        break;
+                      end 
+                    end 
+                  end 
+                  if(txReqLcrdThread.status==SUSPENDED) begin
+                    txReqLcrdThread.resume();
+                  end 
+
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
                   fork 
                     begin
@@ -476,6 +530,19 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   end 
 
                   chiRequestNodeSeqItemConverter :: fromClassReqFlit(chiRequestNodeTxReqFlitHandle,chiStructHandle);
+                  for(int i=0;i<15;i++) begin  
+                    for(int j=0;j<NUM_RP_REQ;j++) begin
+                      if(creditReserve[txReq][j].is_exist(i)==1) begin 
+                        chiStructHandle.TXREQFLITR[j]=1;
+                        creditReserve[txReq][j].delete(i);
+                        break;
+                      end 
+                    end 
+                  end 
+                  if(txReqLcrdThread.status==SUSPENDED) begin
+                    txReqLcrdThread.resume();
+                  end 
+
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
                   fork 
                    begin 
@@ -504,7 +571,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                          end 
                          else begin 
                           chiRequestNodeTxHandle.dataResp = 6;
-                        end 
+                         end 
+                         creditReserve[txData][0].delete(0);
+                         if(txDatalcrdthread.status==SUSPENDED) begin 
+                            txDataLcrdThread.resume();
+                         end
                         chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiRequestNodeTxHandle);
                        end 
                        begin
@@ -512,13 +583,17 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                          chiStruct chiStructHandle;
                          if((chiRequestNodeTxReqFlitHandle.reqOpcode = writeUniqueFull || chiRequestNodeTxReqFlitHandle.reqOpcode==writeNoSnpFull) && (chiRequestNodeTxReqFlitHandle.ExpCompAck) )begin 
                            chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("rsp tx"); 
-                           if(creditReserve[txData][0].is_exist(0)==0) begin 
-                             txdatalcrdthread.await();
+                           if(creditReserve[txResp][0].is_exist(0)==0) begin 
+                             txresplcrdthread.await();
                            end 
                            
                            //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
                            chiRequestNodeTxHandle.rspOpcode = 'h2;
                            chiRequestNodeSeqItemConverter::fromClassRespFlit(chiRequestNodeTxHandle,chiStructHandle);
+                           creditReserve[txResp][0].delete(0);
+                           if(txDatalcrdthread.status==SUSPENDED) begin 
+                            txDataLcrdThread.resume();
+                           end
                            chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
                          end 
                        end 
@@ -527,16 +602,75 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                    end 
                   join_none
                 end 
+              end
+              else if (chiRequestNodeTxHandle.transTypeEnumHandle==read) begin 
+                bit deviceOrNormal;
+                int startingIndex;
+                longint countIndex[$];
+                chiStruct chiStructHandle;
+                startingIndex = $clog2((pageSize * 1024));
+                  
+                foreach(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[requester]) begin 
+                  if(physicalAddress[startingIndex +:(ADDRESSWIDTH-$clog2((pageSize * 1024)))] == chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].physicalAddress[startingIndex +:(ADDRESSWIDTH-$clog2((pageSize * 1024)))] begin 
+                    countIndex=chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle.find_first_index with(item.physicalAddress == physicalAddress);
+                    if(chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle[countIndex[0]].homeNodeTypeEnumHandle == HNF) begin 
+                      deviceOrNormal =0;
+                    end 
+                    else begin
+                      deviceOrNormal =1;
+                    end 
+                  end 
+                end       
+                
+                if(innerReadAllocate==1) begin 
+                  std::randomize(chiRequestNodeTxHandle.reqOpcode) inside{readClean,readShared};
+                  chiRequestNodeTxHandle.MemAttr
+                end  
+                else begin
+                 std::randomize(chiRequestNodeTxHandle.reqOpcode) inside{readOnce};
+                end
+                if(readAllocateOnMiss == 1) begin
+                  chiRequestNodeTxHandle.MemAttr[3:2] = '1;
+                end 
+                else begin 
+                  chiRequestNodeTxHandle.MemAttr[2]=1;
+                end 
+                
+                if(deviceOrNormal ==0 ) begin 
+                  chiRequestNodeTxHandle.MemAttr[1] =1;
+                en
+                  
+                chiRequestNodeTxHandle.MemAttr[0] =1;
+                  
+                chiRequestNodeTxHandle.reqSize = '1;
+                  
+                if(checkForCreditAvailability(txReq)==0) begin
+                  txReqLcrdThread.await();
+                end
+                chiRequestNodeSeqItemConverter::fromClassReqFlit(chiRequestNodeTxHandle,chiStructHandle);
+                chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                fork 
+                  begin
+                      automatic reqOpcodeEnum reqOpcode = chiRequestNodeTxHandle.reqOpcode;
+                      if(creditReserve[rxData][0].is_exist(0)==0)begin 
+                        if(rxDataLcrdDistribution.status==SUSPENDED) begin 
+                         rxDataLcrdDistribution.resume();     
+                        end 
+                        else begin 
+                          rxDataLcrdDistribution.await();
+                        end 
+                      end 
+                      chiRequestNodeDriverBfmHandle.chiRequestNodeReqDataDriveFlit(chiStructHandle);
+                      //cache update here for lpid 
+                      if(!(reqOpcode==readOnce || reqOpcode==readNoSnp)) begin 
+                     
+                      end 
+
+                    end  
+                join_none 
               end 
-
             end 
-
-         /*  begin 
-
-            end */ // i dont remem why this thread i created 
-            // need to check this 
           join_any 
-           //here wait for req thread to complete 
         end 
       end  //req creation + data and response waiting thread creation based on type of write or read 
       begin 

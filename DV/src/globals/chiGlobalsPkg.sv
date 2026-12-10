@@ -460,6 +460,15 @@ package chiGlobalsPkg;
 
   }chiStruct;
   
+
+  typedef enum{
+    write,
+    read,
+    atomic,
+    stash,
+    dvm,
+    cmo
+  }transTypeEnum;
   typedef struct{bit compile;}chiCfgStruct;
 
 endpackage 
