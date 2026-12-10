@@ -27,7 +27,12 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   bit needAuthority;
   bit[$clog2(chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle.dataNumOfWays)-1:0]missedWay;
   process rxDataLcrdDistribution;
-  process rxRespThread
+  process rxRespThread;
+  process txReqLcrdThread,txRespLcrdThread,txDataLcrdThread;
+  process respLcrdDistribution;
+  process snpLcrdDistribution;
+ process rxSnpThread;
+
   chiRequestNodeTx chiRespQueue[$]; 
   bit creditReserve[channelNameEnum][NUM_RP_SNP][int]; //can use if is_exist to determine credit is given or not 
   extern function new(string name="chiRequestNodeDriverProxy",uvm_component parent=null);
@@ -41,7 +46,7 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   extern virtual function bit checkForCreditAvailability(channelNameEnum channelNameEnumHandle);
 endclass
 
-function bit chiRequestNodeDriverProxy :: checkForCreditAvailability(channelNameEnum channelNameEnumHandle);
+function bit chiRequestNodeDriverProxy :: checkForCreditAvailability(channelNameEnum channelNameEnumHandle); //use for req and resp 
   for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
     for(int j=0;j<NUM_RP_SNP;j++) begin 
         if(creditReserve[channelNameEnumHandle][i].is_exist(j)==0) begin
@@ -317,7 +322,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
           fork
             begin  //req 
               processReqThread = process :: self();
-              chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);                
+              if(checkForCreditAvailability(txReq)==0) begin
+                txReqLcrdThread.await();
+              end 
+              //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);               //not a good idea as for req resource plane is not considered  
               if(chiRequestNodeTxHandle.writeOrRead == 1) begin 
                 chiRequestNodeTx chiRequestNodeTxReqFlitHandle;
                 chiRequestNodeTxDataBuffer.get(chiRequestNodeTxReqFlitHandle);
@@ -341,7 +349,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
     
                       if(chiRequestNodeTxHandle.rspOpcode == 'h 6) begin  //5 or 6 
                          //drive the data here 
-                        chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
+               //         chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
+                        if(creditReserve[txData][0].is_exist(0)==0) begin 
+                          txdatalcrdthread.await();
+                        end 
                         chiRequestNodeTxHandle.dataOpcode = 'h2;
                         if(chiRequestNodeTxReqFlitHandle.reqOpcode == writeCleanFull) begin 
                           chiStateEnum chiStateEnumHandle;
@@ -374,14 +385,20 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                             chiRequestNodeTxHandle.rspResp =0;
                           end 
                           chiRequestNodeTxHandle.rspOpcode = 'h2; 
-                          chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txResp,creditCountForOutboundLink[txResp]);
+                          if(creditReserve[txResp][0].is_exist(0)==0) begin 
+                            txResplcrdthread.await();
+                          end 
+                          //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txResp,creditCountForOutboundLink[txResp]);
                           chiRequestNodeSeqItemConverter::fromClassRespFlit(chiRequestNodeTxHandle,chiStructHandle);
                           chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
                         end 
                       end 
                       else begin  //4 
                         chiStateEnum chiStateEnumHandle;
-                        chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txResp,creditCountForOutboundLink[txResp]);
+                        //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txResp,creditCountForOutboundLink[txResp]);
+                        if(creditReserve[txResp][0].is_exist(0)==0) begin 
+                            txResplcrdthread.await();
+                        end 
                         chiStateEnumHandle= chiRequestNodeLocalProcessorHandle.getCacheState(evictionAddress); // need to check alignment 
                         if(chiStateEnumHandle == chiStateI) begin
                           chiRequestNodeTxHandle.rspResp =0;
@@ -408,7 +425,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 
                 if(needAuthority == 1) begin
                   constructSequenceItemHandle(chiRequestNodeTxReqFlitHandle,physicalAddress,,needAuthority,,writeThrough);
-                  chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);
+                  //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);
+                  if(checkForCreditAvailability(txReq)==0) begin
+                    txReqLcrdThread.await();
+                  end 
+
                   chiRequestNodeSeqItemConverter :: fromClassReqFlit(chiRequestNodeTxReqFlitHandle,chiStructHandle);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
                   fork 
@@ -422,7 +443,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
 
                 if( writeMiss== 1) begin 
                   constructSequenceItemHandle(chiRequestNodeTxHandle,physicalAddress,,,writeMiss,writeThrough);
-                  chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);
+                  //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);
+                  if(checkForCreditAvailability(txReq)==0) begin
+                    txReqLcrdThread.await();
+                  end 
+
                   chiRequestNodeSeqItemConverter :: fromClassReqFlit(chiRequestNodeTxReqFlitHandle,chiStructHandle);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
                   fork 
@@ -445,7 +470,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 if(writeThrough inside {0,2}) begin
                   chiStateEnum chiStateEnumHandle;
                   constructSequenceItemHandle(chiRequestNodeTxHandle,physicalAddress,,,,writeThrough); //wrte through not write back hit policy
-                  chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);
+                  //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txReq,creditCountForOutboundLink[txReq]);
+                  if(checkForCreditAvailability(txReq)==0) begin
+                   txReqLcrdThread.await();
+                  end 
+
                   chiRequestNodeSeqItemConverter :: fromClassReqFlit(chiRequestNodeTxReqFlitHandle,chiStructHandle);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
                   fork 
@@ -455,7 +484,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                     if((chiRequestNodeTxHandle.rspOpcode == 'h 6 || chiRequestNodeTxHandle.rspOpcode== 'h 5 ) && (chiRequestNodeTxHandle.rspErr ==0) ) begin
                       fork
                         begin 
-                         chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
+                        // chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
+                         if(creditReserve[txData][0].is_exist(0)==0) begin 
+                          txdatalcrdthread.await();
+                         end 
                          chiRequestNodeTxHandle.dataOpcode = 'h3;
                          chiStateEnumHandle= chiRequestNodeLocalProcessorHandle.getCacheState(evictionAddress);
                          if(chiStateEnumHandle == chiStateI) begin //must be i,sc or uc 
@@ -480,7 +512,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                          chiStruct chiStructHandle;
                          if((chiRequestNodeTxReqFlitHandle.reqOpcode = writeUniqueFull || chiRequestNodeTxReqFlitHandle.reqOpcode==writeNoSnpFull) && (chiRequestNodeTxReqFlitHandle.ExpCompAck) )begin 
                            chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("rsp tx"); 
-                           chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
+                           if(creditReserve[txData][0].is_exist(0)==0) begin 
+                             txdatalcrdthread.await();
+                           end 
+                           
+                           //chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
                            chiRequestNodeTxHandle.rspOpcode = 'h2;
                            chiRequestNodeSeqItemConverter::fromClassRespFlit(chiRequestNodeTxHandle,chiStructHandle);
                            chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
@@ -513,111 +549,176 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
         end        
       end //mainly for boot support and also to initialize hn sam 
       begin : snpThreading  
-        process snpLcrdDistribution;
-        process rxSnpThread;
-        fork
-          forever begin
-            snpLcrdDistribution = process::self;
-            if(checkForCreditAvailability(rxSnp)==0)begin 
-              snpLcrdDistribution.suspend();
-            end 
-            for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
-              for(int j=0;j<NUM_RP_SNP;j++) begin 
-                if(creditReserve[rxSnp][j].is_exist(i)==1) begin
-                  continue;
-                end 
-                else begin 
-                  chiRequestNodeDriverBfmHandle.chiRequestNodeSnpDriveLcrd(j,numOfCyclesPerCreditRelease);
-                  creditReserve[rxSnp][j][i]=1;
-                  if(rxSnpThread.status ==SUSPENDED) begin 
-                     rxSnpThread.resume();
+        forever begin
+          fork
+            begin 
+              snpLcrdDistribution = process::self;
+              if(checkForCreditAvailability(rxSnp)==0)begin 
+                snpLcrdDistribution.suspend();
+              end 
+              for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
+                for(int j=0;j<NUM_RP_SNP;j++) begin 
+                  if(creditReserve[rxSnp][j].is_exist(i)==1) begin
+                    continue;
+                  end 
+                  else begin 
+                    chiRequestNodeDriverBfmHandle.chiRequestNodeSnpDriveLcrd(j,numOfCyclesPerCreditRelease);
+                    creditReserve[rxSnp][j][i]=1;
+                    if(rxSnpThread.status ==SUSPENDED) begin 
+                       rxSnpThread.resume();
+                    end 
                   end 
                 end 
-              end 
-            end 
-          end 
-          forever begin 
-            chiStruct chiStructHandle;
-            chiRequestNodeTx chiRequestNodeTxHandle;
-            int resourcePlane;
-            chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("respTx");
-            rxSnpThread = process::self;
-            if(checkForCreditAvailability(rxSnp) == 0) begin 
-              rxSnpThread.suspend();
-            end 
-            chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle); 
-
-            for(int i=0;i<NUM_RP_SNP;i++) begin 
-              if(chiStructHandle.RXSNPFLITRP[i]==1) begin 
-                resourcePlane = i;
               end
             end 
-            for(int i=0;i<15;i++) begin 
-              if(creditReserve[rxSnp][resourcePlane].is_exist(i)==1) begin
-                creditReserve[rxSnp][resourcePlane].delete(i);
-                break;
+          join 
+        end 
+      end 
+      begin 
+        forever begin
+          fork 
+            begin
+              chiStruct chiStructHandle;
+              chiRequestNodeTx chiRequestNodeTxHandle;
+              int resourcePlane;
+              chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("respTx");
+              rxSnpThread = process::self;
+              if(checkForCreditAvailability(rxSnp) == 0) begin 
+                rxSnpThread.suspend();
+              end 
+              chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle); 
+              for(int i=0;i<NUM_RP_SNP;i++) begin 
+                if(chiStructHandle.RXSNPFLITRP[i]==1) begin 
+                  resourcePlane = i;
+                end
+              end 
+              for(int i=0;i<15;i++) begin 
+                if(creditReserve[rxSnp][resourcePlane].is_exist(i)==1) begin
+                  creditReserve[rxSnp][resourcePlane].delete(i);
+                  break;
+                end 
+              end 
+              chiRequestNodeSeqItemConverter::toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
+              if(snpLcrdDistribution.status == SUSPENDED) begin 
+                snpLcrdDistribution.resume();
               end 
             end 
-            chiRequestNodeSeqItemConverter::toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
-            if(snpLcrdDistribution.status == SUSPENDED) begin 
-              snpLcrdDistribution.resume();
-          end 
-        join             //start snp thread 
-
-       
+          join
+        end 
       end 
-
       begin  
-        process respLcrdDistribution;
-        process rxRespThread;
-        fork
-          forever begin
-            respLcrdDistribution = process::self;
-            if(creditReserve[rxResp][0].is_exist(0)==1) begin
-              respLcrdDistribution.suspend();
+        forever begin
+          fork
+            begin 
+              respLcrdDistribution = process::self;
+              if(creditReserve[rxResp][0].is_exist(0)==1) begin
+                respLcrdDistribution.suspend();
+              end 
+              chiRequestNodeDriverBfmHandle.chiRequestNodeSnpDriveLcrd(numOfCyclesPerCreditRelease);
+              creditReserve[rxSnp][0][0]=1;
+              if(rxRespThread.status ==SUSPENDED) begin 
+                rxRespThread.resume();
+              end 
             end 
-            chiRequestNodeDriverBfmHandle.chiRequestNodeSnpDriveLcrd(numOfCyclesPerCreditRelease);
-            creditReserve[rxSnp][0][0]=1;
-            if(rxRespThread.status ==SUSPENDED) begin 
-              rxRespThread.resume();
+          join
+        end
+      end 
+      begin
+        forever begin
+          fork
+            begin 
+              chiStruct chiStructHandle;
+              chiRequestNodeTx chiRequestNodeTxHandle;
+              int resourcePlane;
+              chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("respTx");
+              rxSnpThread = process::self;
+              if(creditReserve[rxResp][0].is_exist(0)==0) begin
+                rxRespThread.suspend();
+              end 
+              chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle); 
+
+              creditReserve[rxSnp][0].delete(0);
+              chiRequestNodeSeqItemConverter::toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
+              if(respLcrdDistribution.status == SUSPENDED) begin 
+                respLcrdDistribution.resume();
             end 
-          end 
-          forever begin 
-            chiStruct chiStructHandle;
-            chiRequestNodeTx chiRequestNodeTxHandle;
-            int resourcePlane;
-            chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("respTx");
-            rxSnpThread = process::self;
-            if(creditReserve[rxResp][0].is_exist(0)==0) begin
-              rxRespThread.suspend();
-            end 
-            chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle); 
-
-            creditReserve[rxSnp][0].delete(0);
-
-            chiRequestNodeSeqItemConverter::toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
-            if(respLcrdDistribution.status == SUSPENDED) begin 
-              respLcrdDistribution.resume();
-          end 
-        join             //start snp thread 
-
-       
+          join
+        end 
       end
-
       begin 
         process rxDataThread;
-        fork
-          forever begin
-            rxDataLcrdDistribution = process::self;
-            if(creditReserve[rxData][0].is_exist(0)==1) begin
-              rxDataLcrdDistribution.suspend();
+        forever begin
+          fork
+            begin     
+              rxDataLcrdDistribution = process::self;
+              if(creditReserve[rxData][0].is_exist(0)==1) begin
+                rxDataLcrdDistribution.suspend();
+              end 
+              chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveLcrd(numOfCyclesPerCreditRelease);
+              creditReserve[rxData][0][0]=1;
             end 
-            chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveLcrd(numOfCyclesPerCreditRelease);
-            creditReserve[rxData][0][0]=1;
-          end 
-        join             //start snp thread 
+          join
+        end //start snp thread 
+      end
+      begin 
+        forever begin 
+          fork 
+            begin 
+              txReqLcrdThread = process:: self();
+              chiRequestNodeTx chiRequestNodeTxHandle;
+              chiStruct chiStructHandle;
+              int resourcePlane;
+              chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("reqlcrdact");
+              if(checkForCreditAvailability(rxSnp) == 0) begin            
+                txReqLcrdThread.suspend();
+              end 
+              chiRequestNodeDriverBfmHandle.chiRequestNodeReqGetLcrd(chiStructHandle);
+              for(int i=0;i<NUM_RP_REQ;i++) begin 
+                if(chiStructHandle.TXREQLCRDV[i]==1) begin
+                  resourcePlane=i;
+                  break;
+                end 
+              end 
+              for(int i=0;i<15;i++) begin
+                if(creditReserve[txReq][resourcePlane].is_exist(i) ==0) begin
+                  creditReserve[txReq][resourcePlane][i]=1;
+                  break;
+                end 
+              end 
+            end 
+          join
+        end 
       end 
-
+      begin 
+        forever begin 
+          fork
+            begin 
+              txdatalcrdthread = process ::self();
+              chistruct chistructhandle;
+              if(creditreserve[txdata][0].is_exist(1) == 1) begin            
+                txdatalcrdthread.suspend();
+              end 
+              chirequestnodedriverbfmhandle.chirequestnodedatagetlcrd(chistructhandle);
+              creditreserve[txdata][0][0]=1;
+            end 
+          join
+        end 
+      end 
+      begin
+        forever begin
+          fork 
+            begin 
+              txResplcrdthread = process ::self();
+              chistruct chistructhandle;
+              if(creditreserve[txResp][0].is_exist(1) == 0) begin            
+                txresplcrdthread.suspend();
+              end 
+              chirequestnodedriverbfmhandle.chirequestnoderespgetlcrd(chistructhandle);
+              creditreserve[txresp][0][0]=1;
+            end 
+          join
+        end
+      end 
     join
   end 
 endtask 
