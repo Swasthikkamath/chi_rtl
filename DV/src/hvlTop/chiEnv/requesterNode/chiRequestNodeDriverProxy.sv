@@ -546,7 +546,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
                   fork 
                    begin 
-                   rxRespThread.await();
+                    rxRespThread.await();
                     chiRequestNodeTxHandle =  chiRespQueue.pop_front();
                     if((chiRequestNodeTxHandle.rspOpcode == 'h 6 || chiRequestNodeTxHandle.rspOpcode== 'h 5 ) && (chiRequestNodeTxHandle.rspErr ==0) ) begin
                       fork
@@ -638,7 +638,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 
                 if(deviceOrNormal ==0 ) begin 
                   chiRequestNodeTxHandle.MemAttr[1] =1;
-                en
+                end
                   
                 chiRequestNodeTxHandle.MemAttr[0] =1;
                   
@@ -649,6 +649,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 end
                 chiRequestNodeSeqItemConverter::fromClassReqFlit(chiRequestNodeTxHandle,chiStructHandle);
                 chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                
                 fork 
                   begin
                       automatic reqOpcodeEnum reqOpcode = chiRequestNodeTxHandle.reqOpcode;
@@ -669,6 +670,42 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                     end  
                 join_none 
               end 
+              else if (chiRequestNodeTxHandle.transTypeEnumHandle==cmo) begin
+                //here the current state of the requested copy too matters hm 
+                chiStateEnum chiStateEnumHandle;
+                int resourcePlane;
+                chiStateEnumHandle = chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].getCacheState(physicalAddress);
+                if(chiStateEnumHandle == chiStateUc || chiStateEnumHandle == chiStateSc) begin 
+                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside{cleanShared}}; //should we consider persist here ??
+                end 
+                else if(chiStateEnumHandle == chiStateI) begin
+                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside{cleanInvalid}};
+                end 
+                chiRequestNodeTxHandle.MemAttr=4'd 7; 
+                chiRequestNodeTxHandle.snpAttr =1;
+                chiRequestNodeSeqItemConverter::fromClassReqFlit(chiRequestNodeTxHandle,chiStructHandle);
+                for(int i=0;i<15;i++) begin 
+                  for(int j=0;j<NUM_RP_REQ;j++) begin 
+                    if(creditReserve[txReq][j].is_exist(i)==1) begin 
+                      resourcePlane =j;
+                      break;
+                    end 
+                  end 
+                end 
+                chiStructHandle.TXREQFLITRP[resourcePlane]=1;
+                chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                for(int i=0;i<15;i++) begin 
+                  if(creditReserve[txReq][resourcePlane].is_exist(i)==1) begin 
+                    creditReserve[txReq][resourcePlane].delete(i);
+                    break;
+                  end 
+                end 
+                rxRespThread.await();
+                chiRequestNodeTxHandle =  chiRespQueue.pop_front();
+                if()begin //based on opcode do some work 
+
+                end 
+              end  
             end 
           join_any 
         end 
