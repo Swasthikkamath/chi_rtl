@@ -705,7 +705,129 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 if()begin //based on opcode do some work 
 
                 end 
-              end  
+              end 
+              else if(chiRequestNodeTxHandle.transTypeEnumHandle==atomic) begin 
+                //randommizr the opcode and then decide whether to wait for read data 
+              end 
+              else if(chiRequestNodeTxHandle.transTypeEnumHandle==dvm)begin
+                //this is going to be tough as address as well data should be altered 
+              end 
+              else if (chiRequestNodeTxHandle.transTypeEnumHandle==stash)begin
+                //this is write + opcode deciding 
+                chiStruct chiStructHandle;
+                chiRequestNodeTx chiRespTxHandle;
+                // should it be independent stash or write combined interesting 
+                //if it is write combined then if that address is present in lp's cache then that should be invalidated right hm so should check the ownership too right if not snp will handle invalidation at outer env 
+                //std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {writeUniqueFullStash,stashOnceSepShared,stashOnceSepUnique}};
+                //thinking correctly i feel we can make use of randomized block rather than using cached block hm its up to us to choose 
+                //other option is to decide the opcode is based on presence of data in lp core if lp core has the required core block then lets use writeUniqueFullStash else use independent hmm
+                foreach(chiRequestNodeLocalProcessorHandle[i]) begin 
+                  chiStateEnum chiStateEnumHandle;
+                  chiStateEnumHandle = chiRequestNodeLocalProcessorHandle[i].getCacheState(physicalAddress);
+                  if(chiStateEnumHandle == chiStateUd || chiStateEnumHandle==chiStateUc) begin 
+                    std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {writeUniqueFullStash}}; 
+                    break;
+                  end 
+                  else begin
+                    std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {stashOnceSepShared,stashOnceSepUnique}};
+                  end 
+                end 
+                if(chiRequestNodeTxHandle.reqOpcode inside {writeUniqueFullStash})begin 
+                  chiRequestNodeSeqItemConverter::fromClassReqFlit(chiRequestNodeTxHandle,chiStructHandle);
+                  for(int i=0;i<15;i++) begin 
+                    for(int j=0;j<NUM_RP_REQ;j++) begin 
+                      if(creditReserve[txReq][j].is_exist(i)==1) begin 
+                        resourcePlane =j;
+                        break;
+                      end 
+                    end 
+                  end 
+                  chiStructHandle.TXREQFLITRP[resourcePlane]=1;
+                  chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                  for(int i=0;i<15;i++) begin 
+                    if(creditReserve[txReq][resourcePlane].is_exist(i)==1) begin 
+                      creditReserve[txReq][resourcePlane].delete(i);
+                      break;
+                    end 
+                  end 
+                  fork 
+                    begin 
+                      rxRespThread.await(); //here its dbid resp right as write is considered 
+                      chiRespTxHandle = chiRespQueue.pop_front;
+                      if(chiRespTxHandle.rspOpcode == 6) begin 
+                      //here data + wait for comp + compack if applicable
+                        fork
+                          begin 
+                            rxRespThread.await();
+                            chiRespTxHandle = chiRespQueue.pop_front;
+                            if(chiRespTxHandle.rspOpcode == 'h4)  begin 
+                              `uvm_info("RN","RECIEVED COMPLETION")
+                            end 
+                            //get here comp as previously we got only dbid resp 
+                          end 
+                        join_none
+                        if(creditReserve[txData][0].is_exist(0)==0) begin 
+                          txdatalcrdthread.await();
+                        end 
+                        //chiRequestNodeTxHandle.dataOpcode = 'h3;
+                        chiStateEnumHandle= chiRequestNodeLocalProcessorHandle.getCacheState(evictionAddress);
+                        chiRequestNodeTxHandle.dataResp =0;
+                        //invalid that lp copy and get that blcok out kind of like eviction 
+                        creditReserve[txData][0].delete(0);
+                        if(txDatalcrdthread.status==SUSPENDED) begin 
+                          txDataLcrdThread.resume();
+                        end
+                        chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiStructHandle);
+
+                      end  
+                      else begin  
+                       //start data thread sufficient + compack if applicable need to check 
+                        if(creditReserve[txData][0].is_exist(0)==0) begin 
+                          txdatalcrdthread.await();
+                        end 
+                        //chiRequestNodeTxHandle.dataOpcode = 'h3;
+                        chiStateEnumHandle= chiRequestNodeLocalProcessorHandle.getCacheState(evictionAddress);
+                        chiRequestNodeTxHandle.dataResp =0;
+                        //invalid that lp copy and get that blcok out kind of like eviction 
+                        creditReserve[txData][0].delete(0);
+                        if(txDatalcrdthread.status==SUSPENDED) begin 
+                          txDataLcrdThread.resume();
+                        end
+                        chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiStructHandle);
+                      end
+                    end 
+                    
+                  join_none
+                end 
+                else if(chiRequestNodeTxHandle.reqOpcode inside {stashOnceSepShared,stashOnceSepUnique}) begin 
+                  chiRequestNodeSeqItemConverter::fromClassReqFlit(chiRequestNodeTxHandle,chiStructHandle);
+                  for(int i=0;i<15;i++) begin 
+                    for(int j=0;j<NUM_RP_REQ;j++) begin 
+                      if(creditReserve[txReq][j].is_exist(i)==1) begin 
+                        resourcePlane =j;
+                        break;
+                      end 
+                    end 
+                  end 
+                  chiStructHandle.TXREQFLITRP[resourcePlane]=1;
+                  chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                  for(int i=0;i<15;i++) begin 
+                    if(creditReserve[txReq][resourcePlane].is_exist(i)==1) begin 
+                      creditReserve[txReq][resourcePlane].delete(i);
+                      break;
+                    end 
+                  end 
+                  fork 
+                    begin 
+                      rxRespThread.await();
+                      chiRespTxHandle = chiRespQueue.pop_front;
+                      if(chiRespTxHandle.rspOpcode == 'h4)  begin 
+                        `uvm_info("RN","RECIEVED COMPLETION")
+                      end 
+                    end 
+                  join_none 
+                end 
+              end 
             end 
           join_any 
         end 
