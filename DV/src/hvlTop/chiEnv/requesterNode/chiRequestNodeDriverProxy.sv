@@ -707,7 +707,97 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 end 
               end 
               else if(chiRequestNodeTxHandle.transTypeEnumHandle==atomic) begin 
-                //randommizr the opcode and then decide whether to wait for read data 
+                int localProcesor;
+                chiStateEnum chiStateEnumHandle;
+                //randommizr the opcode and then decide whether to wait for read data
+               //hm here we should when to capture the read data right i think except for store all will have read thread so we should take care of that too 
+               //based on decided opcode lets work out spawning/forking of threads // and also invalidate the local copy if present and use it as data if necessary if not present use data from randomized part 
+                std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {atomicStoreAdd,atomicStoreClr,atomicStoreEor,atomicStoreSet,atomicStoreSmax,atomicStoreSmin,atomicStoreMax,atomicStoreMin, atomicLoadAdd,atomicLoadClr,atomicLoadEor,atomicLoadSet,atomicLoadSmax,atomicLoadSmin,atomicLoadMax,atomicLoadMin,atomicSwap,atomicCompare}};
+                foreach(chiRequestNodeLocalProcessorHandle[i]) begin 
+                  chiStateEnumHandle = chiRequestNodeLocalProcessorHandle[i].getCacheState(physicalAddress);
+                  if(chiStateEnumHandle == chiStateUd || chiStateEnumHandle == chiStateUc) begin 
+                    //get the data out of that cache and invalidate it 
+                    break;
+                  end 
+                  //else make use of randomized data 
+                end 
+                chiRequestNodeSeqItemConverter::fromClassReqFlit(chiRequestNodeTxHandle,chiStructHandle);
+                  for(int i=0;i<15;i++) begin 
+                    for(int j=0;j<NUM_RP_REQ;j++) begin 
+                      if(creditReserve[txReq][j].is_exist(i)==1) begin 
+                        resourcePlane =j;
+                        break;
+                      end 
+                    end 
+                  end 
+                chiStructHandle.TXREQFLITRP[resourcePlane]=1;
+                chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                for(int i=0;i<15;i++) begin 
+                  if(creditReserve[txReq][resourcePlane].is_exist(i)==1) begin 
+                    creditReserve[txReq][resourcePlane].delete(i);
+                    break;
+                  end 
+                end 
+                fork 
+                  begin 
+                    if(RequestNodeTxHandle.reqOpcode inside {atomicStoreAdd,atomicStoreClr,atomicStoreEor,atomicStoreSet,atomicStoreSmax,atomicStoreSmin     ,atomicStoreMax,atomicStoreMin}) begin 
+                      rxRespThread.await();
+                      chiRequestNodeTxHandle =  chiRespQueue.pop_front();
+                      if((chiRequestNodeTxHandle.rspOpcode == 'h 6 || chiRequestNodeTxHandle.rspOpcode== 'h 5 ) && (chiRequestNodeTxHandle.rspErr ==0) ) begin
+                            if(chiRequestNodeTxHandle.rspOpcode == 'h 6) begin 
+                              fork
+                                begin 
+                                  rxRespThread.await();
+                                end 
+                              join_none
+                            end 
+                            // chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
+                            if(creditReserve[txData][0].is_exist(0)==0) begin 
+                              txdatalcrdthread.await();
+                            end 
+                            creditReserve[txData][0].delete(0);
+                            if(txDatalcrdthread.status==SUSPENDED) begin 
+                               txDataLcrdThread.resume();
+                            end
+                            chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiRequestNodeTxHandle);
+                             if(creditReserve[rxData][0].is_exist(0)==0)begin 
+                               if(rxDataLcrdDistribution.status==SUSPENDED) begin 
+                                 rxDataLcrdDistribution.resume();     
+                               end 
+                               else begin 
+                                 rxDataLcrdDistribution.await();
+                               end 
+                             end 
+                             chiRequestNodeDriverBfmHandle.chiRequestNodeReqDataDriveFlit(chiStructHandle);
+                      
+                      end 
+
+                      
+                    end 
+                    else begin 
+                       rxRespThread.await();
+                      chiRequestNodeTxHandle =  chiRespQueue.pop_front();
+                      if((chiRequestNodeTxHandle.rspOpcode == 'h 6 || chiRequestNodeTxHandle.rspOpcode== 'h 5 ) && (chiRequestNodeTxHandle.rspErr ==0) ) begin
+                            if(chiRequestNodeTxHandle.rspOpcode == 'h 6) begin 
+                              fork
+                                begin 
+                                  rxRespThread.await();
+                                end 
+                              join_none
+                            end 
+                            // chiRequestNodeDriverBfmHandle.checkForCreditAvailability(txData,creditCountForOutboundLink[txData]);
+                            if(creditReserve[txData][0].is_exist(0)==0) begin 
+                              txdatalcrdthread.await();
+                            end 
+                            creditReserve[txData][0].delete(0);
+                            if(txDatalcrdthread.status==SUSPENDED) begin 
+                               txDataLcrdThread.resume();
+                            end
+                            chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiRequestNodeTxHandle);
+                       
+                    end
+                  end 
+                join_none
               end 
               else if(chiRequestNodeTxHandle.transTypeEnumHandle==dvm)begin
                 //this is going to be tough as address as well data should be altered 
