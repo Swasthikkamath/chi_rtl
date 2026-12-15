@@ -10,9 +10,10 @@ package chiEnvPkg;
   import chiSubordinateNodePkg::*;
   import chiGlobalsPkg::*;
   `include "chiEnvConfig.sv"
+  `include "chiVirtualSequencer/chiVirtualSequencer.sv"
   `include "chiScoreboard.sv"
   `include "chiEnv.sv"
-
+  
 
 endpackage
 `endif

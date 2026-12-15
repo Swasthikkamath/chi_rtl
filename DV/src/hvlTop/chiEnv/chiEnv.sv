@@ -8,6 +8,7 @@ class chiEnv extends uvm_env;
   chiSubordinateNodeAgent chiSubordinateNodeAgentHandle[];
   chiEnvConfig chiEnvConfigHandle;
   chiScoreboard chiScoreboardHandle;
+  chiVirtualSequencer chiVirtualSequencerHandle;
   extern function new(string name="chiEnv",uvm_component parent=null);
   extern virtual function void build_phase(uvm_phase phase);
   extern virtual function void connect_phase(uvm_phase phase);
@@ -27,6 +28,7 @@ function void chiEnv::build_phase(uvm_phase phase);
   if(chiEnvConfigHandle.hasScoreboard==1) begin 
     chiScoreboardHandle = chiScoreboard :: type_id :: create("chiScoreboardHandle",this);
   end 
+  chiVirtualSequencerHandle = chiVirtualSequencer :: type_id :: create("virtual sequencer handle",this);
   foreach(chiRequestNodeAgentHandle[i]) begin 
      chiRequestNodeAgentHandle[i] = chiRequestNodeAgent :: type_id ::create($sformatf("chiRequestNodeAgentHandle[%d]",i),this);
      chiRequestNodeAgentHandle[i].requestNodeId = i;
@@ -39,6 +41,23 @@ function void chiEnv::build_phase(uvm_phase phase);
   end
 endfunction
 function void chiEnv::connect_phase(uvm_phase phase);
+  foreach(chiRequestNodeAgentHandle[i])begin 
+    if(chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[i].is_active ==1) begin 
+      chiVirtualSequencerHandle.chiRequestNodeSequencerHandle[i] = chiRequestNodeAgentHandle[i].chiRequestNodeSequencerHandle;
+    end 
+
+  end 
+
+  foreach(chiSubordinateNodeAgentHandle[i])begin 
+    if(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[i].is_active ==1) begin 
+      chiVirtualSequencerHandle.chiSubordinateNodeSequencerHandle[i] = chiSubordinateNodeAgentHandle[i].chiSubordinateNodeSequencerHandle;
+    end 
+
+  end 
+ 
+
+     
+  
   if(chiEnvConfigHandle.hasScoreboard==1) begin
     for(int i=0;i<NUMOFREQUESTNODE;i++) begin
       //chiRequestNodeAgentHandle[i].chiRequestNodeAnalysisPort.connect(chiScoreboardHandle.chiRequestNodeAnalysisFifo[i].analysis_export);

@@ -5,6 +5,7 @@
 +incdir+../../src/hvlTop/chiTest/
 +incdir+../../src/hvlTop/chiTest/sequences/requestNode/
 +incdir+../../src/hvlTop/chiTest/sequences/subordinateNode/
++incdir+../../src/hvlTop/chiEnv/chiVirtualSequencer/
 +incdir+../../src/hvlTop/chiTest/virtualSequences/
 ../../src/globals/chiGlobalsPkg.sv
 ../../src/hvlTop/chiEnv/requesterNode/chiRequestNodePkg.sv

@@ -9,6 +9,7 @@ class chiRequestNodeAgent extends uvm_agent;
   chiRequestNodeMonitorProxy chiRequestNodeMonitorProxyHandle;
   uvm_analysis_port#(chiRequestNodeTx) chiRequestNodeAnalysisPort;
   uvm_sequencer#(chiRequestNodeTx) chiRequestNodeSequencerHandle;
+  //chiRequestNodeSequencer chiRequestNodeSequencerHandle;
   extern function new(string name="chiRequestNodeAgent",uvm_component parent=null);
   extern virtual function void build_phase(uvm_phase phase);
   extern virtual function void connect_phase(uvm_phase phase);

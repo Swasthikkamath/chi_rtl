@@ -14,7 +14,7 @@ class chiSubordinateNodeAgentConfig extends uvm_object;
  
   addressRangeTlbInfoStruct addressRangeTlbInfoStructHandle[];
 
-  longint programBasedBaseAddress[bit[15:0]];
+  longint programBasedBaseAddress[numOfProcess];
 
   uvm_active_passive_enum is_active;
 

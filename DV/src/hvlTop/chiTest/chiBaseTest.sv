@@ -88,12 +88,12 @@ endfunction
 function void chiBaseTest :: setUpAsidBaseAddress();
   for(int subordinate=0;subordinate < chiEnvConfigHandle.numOfSubordinateNode ; subordinate++)begin
     if(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].mainMemory ==1) begin 
-      for(int process=0;process<numOfProcess ;process++) begin 
-        std::randomize(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process]) with{chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process] inside{pageStartingAddress};};
-        for(int i=0 ; i < pageStartingAddress.size() ;i++) begin 
-          if(pageStartingAddress[i] == chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process])begin 
+      std::randomize(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress) with{foreach(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process1])chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process1] inside{pageStartingAddress};};
+      for(int i=0 ; i < pageStartingAddress.size() ;i++) begin 
+        for(int j=0;j<numOfProcess;j++) begin 
+          if(pageStartingAddress[i] == chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[j])begin 
             pageStartingAddress.delete(i);
-            break;
+            //break;
           end 
         end 
       end 
@@ -223,11 +223,7 @@ task chiBaseTest::run_phase(uvm_phase phase);
   phase.raise_objection(this,"raised objection from the test");
   chiVirtualBaseSequenceHandle = chiVirtualBaseSequence :: type_id :: create("chiVirtualBaseSequenceHandle");
   chiVirtualBaseSequenceHandle.chiEnvConfigHandle = chiEnvConfigHandle;
-  chiVirtualBaseSequenceHandle.requestNodeSequencerHandle = new[chiEnvConfigHandle.numOfRequestNode];
-  foreach(chiVirtualBaseSequenceHandle.requestNodeSequencerHandle[i]) begin 
-    chiVirtualBaseSequenceHandle.requestNodeSequencerHandle[i] = chiEnvHandle.chiRequestNodeAgentHandle[i].chiRequestNodeSequencerHandle;
-  end 
-  chiVirtualBaseSequenceHandle.start(null);
+  chiVirtualBaseSequenceHandle.start(chiEnvHandle.chiVirtualSequencerHandle);
   phase.drop_objection(this,"drop objection from the test");
 endtask 
 
