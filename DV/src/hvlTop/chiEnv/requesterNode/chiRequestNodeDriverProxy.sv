@@ -12,7 +12,7 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   int numOfAddressPerType[homeNodeTypeEnum][numOfHnf];
   chiRequestNodeAgentConfig chiRequestNodeAgentConfigHandle;
   chiRequestNodeLocalProcessor chiRequestNodeLocalProcessorHandle[]; 
-  semaphore chiTxDatChannelSemaphore,chiRxDatChannelSemaphore,chiTxRespChannelSemaphore;
+  semaphore chiTxDatChannelSemaphore,chiRxDatChannelSemaphore,chiTxRespChannelSemaphore,chiTxReqChannelSemaphore;
   semaphore chiRxRespChannelSemaphore;
   uvm_tlm_fifo #(chiRequestNodeTx) chiRequestNodeTxDataBuffer;
   int creditCountForOutboundLink[channelNameEnum];
@@ -112,7 +112,9 @@ function void implementSnoop(chiRequestNodeTx chiRequestNodeTxHandle);
     if(txResplcrdthread.status == SUSPENDED) begin 
       txResplcrdthread.resume();
     end 
+    chiTxRespChannelSemaphore.get(1);
     chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
+    chiTxRespChannelSemaphore.put(1);
   end 
 
 
@@ -542,6 +544,12 @@ function void chiRequestNodeDriverProxy::build_phase(uvm_phase phase);
     end 
   end 
   chiRequestNodeTxDataBuffer = new("txDataBuffer",NUMOFOUTSTANDINGTRANSACTION);
+  chiTxReqChannelSemaphore  = new(1);
+  chiTxDatChannelSemaphore  = new(1);
+  chiTxRespChannelSemaphore = new(1);
+  chiRxSnpChannelSemaphore  = new(1);
+  chiRxDatChannelSemaphore  = new(1);
+  chiRxRespChannelSemaphore = new(1);
 endfunction 
 
 task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
@@ -631,8 +639,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   end 
                   if(txReqLcrdThread.status==SUSPENDED) begin
                     txReqLcrdThread.resume();
-                  end 
+                  end
+                  chiTxReqChannelSemaphore.get(1);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle); //now assume it has accepted the request flit but based on resp we can decide what to do if its dbid resp data is sent if not only resp is sent right 
+                  chiTxReqChannelSemaphore.put(1);
 
                   fork 
                     begin
@@ -640,8 +650,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                       processTxDataThread = process::self();
 
                       rxRespThread.await();
-                      chiTxDatChannelSemaphore.get(1);
-                      
+
                        
                       chiRequestNodeTxHandle =  chiRespQueue.pop_front();
     
@@ -679,7 +688,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                         if(txDatalcrdthread.status==SUSPENDED) begin 
                           txDataLcrdThread.resume();
                         end 
-
+                        chiTxDatChannelSemaphore.get(1); 
                         chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiStructHandle);
                         chiTxDatChannelSemaphore.put(1);
                         if(chiRequestNodeTxReqFlitHandle.ExpCompAck ==1 && chiRequestNodeTxReqFlitHandle.reqOpcode == writeEvictOrEvict ) begin
@@ -697,7 +706,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                           if(txResplcrdthread.status == SUSPENDED) begin 
                             txResplcrdthread.resume();
                           end 
+                          chiTxRespChannelSemaphore.get(1);
                           chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
+                          chiTxRespChannelSemaphore.put(1);
                         end 
                       end 
                       else begin  //4 
@@ -727,8 +738,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                         creditReserve[txresp][0].delete(0);
                         if(txResplcrdthread.status == SUSPENDED) begin 
                             txResplcrdthread.resume();
-                        end 
+                        end
+                        chiTxRespChannelSemaphore.get(1);
                         chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
+                        chiTxRespChannelSemaphore.put(1);
                       end 
                     end 
                   join_none 
@@ -754,8 +767,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   if(txReqLcrdThread.status==SUSPENDED) begin
                     txReqLcrdThread.resume();
                   end 
-
+                  chiTxReqChannelSemaphore.get(1);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                  chiTxReqChannelSemaphore.put(1);
                   fork 
                     rxRespThread.await(); // this is resp acceptance + credit deletion 
                     chiRequestNodeTxHandle =  chiRespQueue.pop_front();
@@ -788,8 +802,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   if(txReqLcrdThread.status==SUSPENDED) begin
                     txReqLcrdThread.resume();
                   end 
-
+                  chiTxReqChannelSemaphore.get(1);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                  chiTxReqChannelSemaphore.put(1);
                   fork 
                     begin
                       if(creditReserve[rxData][0].is_exist(0)==0)begin 
@@ -799,8 +814,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                         else begin 
                           rxDataLcrdDistribution.await();
                         end 
-                      end 
+                      end
+                      chiRxDatChannelSemaphore.get(1);
                       chiRequestNodeDriverBfmHandle.chiRequestNodeReqDataDriveFlit(chiStructHandle);
+                      chiRxDatChannelSemaphore.put(1);
                       //cache update here for lpid 
                       //call updation task how to update the blco (4 bytes);
                       //call wrute task
@@ -830,8 +847,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   if(txReqLcrdThread.status==SUSPENDED) begin
                     txReqLcrdThread.resume();
                   end 
-
+                  chiTxReqChannelSemaphore.get(1);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                  chiTxReqChannelSemaphore.put(1);
                   fork 
                    begin 
                     rxRespThread.await();
@@ -864,7 +882,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                          if(txDatalcrdthread.status==SUSPENDED) begin 
                             txDataLcrdThread.resume();
                          end
+                        chiTxDatChannelSemaphore.get(1);
                         chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiRequestNodeTxHandle);
+                        chiTxDatChannelSemaphore.put(1);
                        end 
                        begin
                          chiRequestNodeTx chiRequestNodeTxHandle;
@@ -882,7 +902,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                            if(txDatalcrdthread.status==SUSPENDED) begin 
                             txDataLcrdThread.resume();
                            end
+                           chiTxRespChannelSemaphore.get(1);
                            chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
+                           chiTxRespChannelSemaphore.put(1);
                          end 
                        end 
                       join
@@ -917,8 +939,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   end 
                   if(txReqLcrdThread.status==SUSPENDED) begin
                     txReqLcrdThread.resume();
-                  end 
+                  end
+                  chiTxReqChannelSemaphore.get(1);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle); //now assume it has accepted the request flit but based on resp we can decide what to do if its dbid resp data is sent if not only resp is sent right 
+                  chiTxReqChannelSemaphore.put(1);
 
                   fork 
                     begin
@@ -926,9 +950,6 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                       processTxDataThread = process::self();
 
                       rxRespThread.await();
-                      chiTxDatChannelSemaphore.get(1);
-                      
-                       
                       chiRequestNodeTxHandle =  chiRespQueue.pop_front();
     
                       if(chiRequestNodeTxHandle.rspOpcode == 'h 6) begin  //5 or 6 
@@ -965,7 +986,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                         if(txDatalcrdthread.status==SUSPENDED) begin 
                           txDataLcrdThread.resume();
                         end 
-
+                        chiTxDatChannelSemaphore.get(1);
                         chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiStructHandle);
                         chiTxDatChannelSemaphore.put(1);
                         if(chiRequestNodeTxReqFlitHandle.ExpCompAck ==1 && chiRequestNodeTxReqFlitHandle.reqOpcode == writeEvictOrEvict ) begin
@@ -983,7 +1004,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                           if(txResplcrdthread.status == SUSPENDED) begin 
                             txResplcrdthread.resume();
                           end 
+                          chiTxRespChannelSemaphore.get(1);
                           chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
+                          chiTxRespChannelSemaphore.put(1);
                         end 
                       end 
                       else begin  //4 
@@ -1014,7 +1037,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                         if(txResplcrdthread.status == SUSPENDED) begin 
                             txResplcrdthread.resume();
                         end 
+                        chiTxRespChannelSemaphore.get(1);
                         chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveFlit(chiStructHandle);
+                        chiTxRespChannelSemaphore.put(1);
                       end 
                 
                     end
@@ -1060,7 +1085,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   txReqLcrdThread.await();
                 end
                 chiRequestNodeSeqItemConverter::fromClassReqFlit(chiRequestNodeTxHandle,chiStructHandle);
+                chiTxReqChannelSemaphore.get(1);
                 chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                chiTxReqChannelSemaphore.put(1);
                 
                 fork 
                   begin
@@ -1073,8 +1100,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                       else begin 
                         rxDataLcrdDistribution.await();
                       end 
-                    end 
+                    end
+                    chiRxDatChannelSemaphore.get(1);
                     chiRequestNodeDriverBfmHandle.chiRequestNodeReqDataDriveFlit(chiStructHandle);
+                    chiRxDatChannelSemaphore.put(1);
                         //call to class 
                         //cache update here for lpid 
                     if(!(reqOpcode==readOnce || reqOpcode==readNoSnp)) begin 
@@ -1109,7 +1138,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   end 
                 end 
                 chiStructHandle.TXREQFLITRP[resourcePlane]=1;
+                chiTxReqChannelSemaphore.get(1);
                 chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                chiTxReqChannelSemaphore.put(1);
                 for(int i=0;i<15;i++) begin 
                   if(creditReserve[txReq][resourcePlane].is_exist(i)==1) begin 
                     creditReserve[txReq][resourcePlane].delete(i);
@@ -1147,7 +1178,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                     end 
                   end 
                 chiStructHandle.TXREQFLITRP[resourcePlane]=1;
+                chiTxReqChannelSemaphore.get(1);
                 chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                chiTxReqChannelSemaphore.put(1);
                 for(int i=0;i<15;i++) begin 
                   if(creditReserve[txReq][resourcePlane].is_exist(i)==1) begin 
                     creditReserve[txReq][resourcePlane].delete(i);
@@ -1175,7 +1208,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                             if(txDatalcrdthread.status==SUSPENDED) begin 
                                txDataLcrdThread.resume();
                             end
+                            chiTxDatChannelSemaphore.get(1);
                             chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiRequestNodeTxHandle);
+                            chiTxDatChannelSemaphore.put(1);
                              if(creditReserve[rxData][0].is_exist(0)==0)begin 
                                if(rxDataLcrdDistribution.status==SUSPENDED) begin 
                                  rxDataLcrdDistribution.resume();     
@@ -1184,7 +1219,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                                  rxDataLcrdDistribution.await();
                                end 
                              end 
+                             chiRxDatChannelSemaphore.get(1);
                              chiRequestNodeDriverBfmHandle.chiRequestNodeReqDataDriveFlit(chiStructHandle); //read bfm task name change 
+                             chiRxDatChannelSemaphore.put(1);
                       
                       end 
 
@@ -1209,7 +1246,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                             if(txDatalcrdthread.status==SUSPENDED) begin 
                                txDataLcrdThread.resume();
                             end
+                            chiTxDatChannelSemaphore.get(1);
                             chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiRequestNodeTxHandle);
+                            chiTxDatChannelSemaphore.put(1);
                        
                     end
                   end 
@@ -1250,7 +1289,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                     end 
                   end 
                   chiStructHandle.TXREQFLITRP[resourcePlane]=1;
+                  chiTxReqChannelSemaphore.get(1);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                  chiTxReqChannelSemaphore.put(1);
                   for(int i=0;i<15;i++) begin 
                     if(creditReserve[txReq][resourcePlane].is_exist(i)==1) begin 
                       creditReserve[txReq][resourcePlane].delete(i);
@@ -1284,7 +1325,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                         if(txDatalcrdthread.status==SUSPENDED) begin 
                           txDataLcrdThread.resume();
                         end
+                        chiTxDatChannelSemaphore.get(1);
                         chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiStructHandle);
+                        chiTxDatChannelSemaphore.put(1);
 
                       end  
                       else begin  
@@ -1300,7 +1343,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                         if(txDatalcrdthread.status==SUSPENDED) begin 
                           txDataLcrdThread.resume();
                         end
+                        chiTxDatChannelSemaphore.get(1);
                         chiRequestNodeDriverBfmHandle.chiRequestNodeDataDriveFlit(chiStructHandle);
+                        chiTxDatChannelSemaphore.put(1);
                       end
                     end 
                     
@@ -1317,7 +1362,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                     end 
                   end 
                   chiStructHandle.TXREQFLITRP[resourcePlane]=1;
+                  chiTxReqChannelSemaphore.get(1);
                   chiRequestNodeDriverBfmHandle.chiRequestNodeReqDriveFlit(chiStructHandle);
+                  chiTxReqChannelSemaphore.put(1);
                   for(int i=0;i<15;i++) begin 
                     if(creditReserve[txReq][resourcePlane].is_exist(i)==1) begin 
                       creditReserve[txReq][resourcePlane].delete(i);
@@ -1362,7 +1409,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                     continue;
                   end 
                   else begin 
+                    chiRxSnpChannelSemaphore.get(1);
                     chiRequestNodeDriverBfmHandle.chiRequestNodeSnpDriveLcrd(j,numOfCyclesPerCreditRelease);
+                    chiRxSnpChannelSemaphore.put(1);
                     creditReserve[rxSnp][j][i]=1;
                     if(rxSnpThread.status ==SUSPENDED) begin 
                        rxSnpThread.resume();
@@ -1437,7 +1486,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
               if(creditReserve[rxResp][0].is_exist(0)==0) begin
                 rxRespThread.suspend();
               end 
-              chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle); 
+              chiRxRespChannelSemaphore.get(1);
+              chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle);
+              chiRxRespChannelSemaphore.put(1);
 
               creditReserve[rxSnp][0].delete(0);
               chiRequestNodeSeqItemConverter::toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
