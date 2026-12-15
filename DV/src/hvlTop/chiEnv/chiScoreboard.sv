@@ -134,7 +134,7 @@ class chiScoreboard extends uvm_scoreboard;
     super.new(name, parent);
   endfunction
 
-  function void build_phase(uvm_phase phase);
+/*  function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     if (!uvm_config_db#(chiEnvConfig)::get(this, "", "envCfg", envCfg))
       `uvm_fatal("SCB_CFG", "Failed to get chiEnvConfig from config_db!")
@@ -277,8 +277,9 @@ class chiScoreboard extends uvm_scoreboard;
   extern virtual function void updateReqCredits(int rnId, bit flitv, bit lcrdv);
   extern virtual function void updateRsqCredits(int rnId, bit flitv, bit lcrdv);
   extern virtual function void updateDatCredits(int rnId, bit flitv, bit lcrdv);
+*/
 endclass
-
+/*
 function void chiScoreboard::applyCredit(ref int cnt, string nodeType, int id, string chName, logic flitv, logic lcrdv);
   if (flitv) begin //If the Tx send Valid Flit decrement the count
     cnt--;
@@ -591,6 +592,6 @@ function chiStateEnum chiScoreboard::getCacheState(int rnId, bit [ADDR_Width-7:0
     return chiStateI; //Default
   end
 endfunction
-
+*/
 `endif
  

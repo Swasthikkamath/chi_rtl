@@ -167,7 +167,7 @@ package chiGlobalsPkg;
     homeNodeTypeEnum homeNodeTypeEnumHandle;
   }samConfigureStruct;
 
-  typedef enum{
+  typedef enum bit[2:0]{
         chiStateI=3'b000,
         chiStateUC=3'b001,
         chiStateUD=3'b010,

@@ -122,8 +122,8 @@ task chiRequestNodeDriverProxy::implementSnoop(chiRequestNodeTx chiRequestNodeTx
   end 
 
 
-  lpidIndexQueue =  lpidStates.find_index with{item inside {chiStateSD,chiStateSC,chiStateUD,chiStateUC}};
-  lpidDirtyIndex = lpidStates.find_index with{item inside{chiStateUD,chiStateSD}};
+  lpidIndexQueue =  lpidStates.find_index with(item inside {chiStateSD,chiStateSC,chiStateUD,chiStateUC});
+  lpidDirtyIndex = lpidStates.find_index with(item inside {chiStateUD,chiStateSD});
 
   std::randomize(dirtyRespToHn);
 
@@ -390,7 +390,7 @@ function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiReques
   if(evict ==1) begin 
     // COMPILE-FIX (name): the argument "evict" hides the opcode label evict here,
     // so the list held the flag's value; chiGlobalsPkg::evict names the opcode.
-    std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside{writeEvictFull,chiGlobalsPkg::evict,writeBackFull,writeCleanFull}}; //ptl will add later 
+    std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside {writeEvictFull,chiGlobalsPkg::evict,writeBackFull,writeCleanFull};}; //ptl will add later 
     if(writeThrough inside {0,1}) begin 
       chiRequestNodeTxHandle.MemAttr[0] =1;
     end
@@ -410,13 +410,13 @@ function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiReques
     chiStateEnum chiStateEnumHandle;
     chiStateEnumHandle= chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].getCacheState(address); // COMPILE-FIX: the handle is an array; index by the tx's LPID
     if(chiStateEnumHandle inside {chiStateSD,chiStateSC}) begin 
-      std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside{readUnique,cleanUnique,makeUnique}};
+      std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside {readUnique,cleanUnique,makeUnique};};
     end 
     if(chiStateEnumHandle inside {chiStateI}) begin 
       if(innerWriteAllocate==1)
-        std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside{readUnique}};
+        std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside {readUnique};};
       else 
-        std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside{readOnce}};
+        std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside {readOnce};};
     end 
 
     if(writeThrough inside {0,1}) begin 
@@ -435,7 +435,7 @@ function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiReques
     end 
   end  
   else begin 
-    std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside{writeThrough}};
+    std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside {writeThrough};};
     if(writeThrough inside {0,1}) begin 
       chiRequestNodeTxHandle.MemAttr[0] =1;
     end
@@ -1092,11 +1092,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                     end       
                 
                 if(innerReadAllocate==1) begin 
-                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside{readClean,readShared}};
+                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside {readClean,readShared};};
                   //chiRequestNodeTxHandle.MemAttr // COMPILE-FIX: unfinished statement, commented out
                 end  
                 else begin
-                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside{readOnce}};
+                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside {readOnce};};
                 end
                 if(readAllocateOnMiss == 1) begin
                   chiRequestNodeTxHandle.MemAttr[3:2] = '1;
@@ -1155,10 +1155,10 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 int resourcePlane;
                 chiStateEnumHandle = chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].getCacheState(physicalAddress);
                 if(chiStateEnumHandle == chiStateUC || chiStateEnumHandle == chiStateSC) begin 
-                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside{cleanShared}}; //should we consider persist here ??
+                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {cleanShared};}; //should we consider persist here ??
                 end 
                 else if(chiStateEnumHandle == chiStateI) begin
-                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside{cleanInvalid}};
+                  std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {cleanInvalid};};
                 end 
                 chiRequestNodeTxHandle.MemAttr=4'd 7; 
                 chiRequestNodeTxHandle.SnpAttr =1; // COMPILE-FIX: field is SnpAttr
@@ -1194,7 +1194,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 //randommizr the opcode and then decide whether to wait for read data
                //hm here we should when to capture the read data right i think except for store all will have read thread so we should take care of that too 
                //based on decided opcode lets work out spawning/forking of threads // and also invalidate the local copy if present and use it as data if necessary if not present use data from randomized part 
-                std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {atomicStoreAdd,atomicStoreClr,atomicStoreEor,atomicStoreSet,atomicStoreSmax,atomicStoreSmin,atomicStoreMax,atomicStoreMin, atomicLoadAdd,atomicLoadClr,atomicLoadEor,atomicLoadSet,atomicLoadSmax,atomicLoadSmin,atomicLoadMax,atomicLoadMin,atomicSwap,atomicCompare}};
+                std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {atomicStoreAdd,atomicStoreClr,atomicStoreEor,atomicStoreSet,atomicStoreSmax,atomicStoreSmin,atomicStoreMax,atomicStoreMin, atomicLoadAdd,atomicLoadClr,atomicLoadEor,atomicLoadSet,atomicLoadSmax,atomicLoadSmin,atomicLoadMax,atomicLoadMin,atomicSwap,atomicCompare};};
                 foreach(chiRequestNodeLocalProcessorHandle[i]) begin 
                   chiStateEnumHandle = chiRequestNodeLocalProcessorHandle[i].getCacheState(physicalAddress);
                   if(chiStateEnumHandle == chiStateUD || chiStateEnumHandle == chiStateUC) begin 
@@ -1311,11 +1311,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                   chiStateEnum chiStateEnumHandle;
                   chiStateEnumHandle = chiRequestNodeLocalProcessorHandle[i].getCacheState(physicalAddress);
                   if(chiStateEnumHandle == chiStateUD || chiStateEnumHandle==chiStateUC) begin 
-                    std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {writeUniqueFullStash}}; 
+                    std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {writeUniqueFullStash};}; 
                     break;
                   end 
                   else begin
-                    std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {stashOnceSepShared,stashOnceSepUnique}};
+                    std::randomize(chiRequestNodeTxHandle.reqOpcode) with{chiRequestNodeTxHandle.reqOpcode inside {stashOnceSepShared,stashOnceSepUnique};};
                   end 
                 end 
                 if(chiRequestNodeTxHandle.reqOpcode inside {writeUniqueFullStash})begin 

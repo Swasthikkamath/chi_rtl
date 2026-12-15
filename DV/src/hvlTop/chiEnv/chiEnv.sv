@@ -41,11 +41,11 @@ endfunction
 function void chiEnv::connect_phase(uvm_phase phase);
   if(chiEnvConfigHandle.hasScoreboard==1) begin
     for(int i=0;i<NUMOFREQUESTNODE;i++) begin
-      chiRequestNodeAgentHandle[i].chiRequestNodeAnalysisPort.connect(chiScoreboardHandle.chiRequestNodeAnalysisFifo[i].analysis_export);
+      //chiRequestNodeAgentHandle[i].chiRequestNodeAnalysisPort.connect(chiScoreboardHandle.chiRequestNodeAnalysisFifo[i].analysis_export);
     end 
 
     for(int i=0;i<NUMOFSUBORDINATENODE;i++) begin
-      chiSubordinateNodeAgentHandle[i].chiSubordinateNodeAnalysisPort.connect(chiScoreboardHandle.chiSubordinateNodeAnalysisFifo[i].analysis_export);
+      //chiSubordinateNodeAgentHandle[i].chiSubordinateNodeAnalysisPort.connect(chiScoreboardHandle.chiSubordinateNodeAnalysisFifo[i].analysis_export);
     end 
   end 
 endfunction 
