@@ -9,6 +9,7 @@ package chiTestPkg;
   import chiGlobalsPkg::*;
   import chiRequestNodePkg::*;
   import chiSubordinateNodePkg::*;
+  import chiVirtualSequencePkg::*; // SIM-FIX: run_phase starts chiVirtualBaseSequence
   `include "chiBaseTest.sv"
 endpackage 
 

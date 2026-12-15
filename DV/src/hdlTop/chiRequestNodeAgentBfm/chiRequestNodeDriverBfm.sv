@@ -12,10 +12,48 @@ clocking chiRequestNodeCb@(posedge chiInterfaceHandle.clk);
   input txReqLcrdv = chiInterfaceHandle.TXREQLCRDV;
   input txRspLcrdv = chiInterfaceHandle.TXRSPLCRDV;
   input txDataLcrdv = chiInterfaceHandle.TXDATLCRDV;
-  output txRespLcrdv = chiInterfaceHandle.TXRSPLCRDV;
+  // COMPILE-FIX: was "output"; chiRequestNodeRespGetLcrd reads it, and an
+  // output clockvar cannot be read. TXRSPLCRDV is driven by the receiver.
+  input txRespLcrdv = chiInterfaceHandle.TXRSPLCRDV;
   //here heirarchicak mapping of signals must be done to clocking block variables 
+  // COMPILE-FIX: every clockvar below is used by a task in this file but was
+  // never declared.
+  output txLinkActiveReq = chiInterfaceHandle.TXLINKACTIVEREQ;
+  input  txLinkActiveAck = chiInterfaceHandle.TXLINKACTIVEACK;
+  input  rxLinkActiveReq = chiInterfaceHandle.RXLINKACTIVEREQ;
+  output rxLinkActiveAck = chiInterfaceHandle.RXLINKACTIVEACK;
+  input  txReqLcrdShv    = chiInterfaceHandle.TXREQLCRDSHV;
+  output txReqFlitPend   = chiInterfaceHandle.TXREQFLITPEND;
+  output txReqFlitV      = chiInterfaceHandle.TXREQFLITV;
+  output txReqFlitRp     = chiInterfaceHandle.TXREQFLITRP;
+  output txReqSharedCrd  = chiInterfaceHandle.TXREQSHAREDCRD;
+  output txReqFlit       = chiInterfaceHandle.TXREQFLIT;
+  output txDataFlitPend  = chiInterfaceHandle.TXDATFLITPEND;
+  output txDataFlitV     = chiInterfaceHandle.TXDATFLITV;
+  output txDataFlit      = chiInterfaceHandle.TXDATFLIT;
+  output txRespFlitPend  = chiInterfaceHandle.TXRSPFLITPEND;
+  output txRespFlitV     = chiInterfaceHandle.TXRSPFLITV;
+  output txRespFlit      = chiInterfaceHandle.TXRSPFLIT;
+  output rxSnpLcrdShv    = chiInterfaceHandle.RXSNPLCRDSHV;
+  output rxSnpLcrdv      = chiInterfaceHandle.RXSNPLCRDV;
+  input  rxSnpFlitPend   = chiInterfaceHandle.RXSNPFLITPEND;
+  input  rxSnpFlitRP     = chiInterfaceHandle.RXSNPFLITRP;
+  input  rxSnpSharedCrd  = chiInterfaceHandle.RXSNPSHAREDCRD;
+  input  rxSnpFlit       = chiInterfaceHandle.RXSNPFLIT;
+  output rxDataLcrdv     = chiInterfaceHandle.RXDATLCRDV;
+  input  rxDataFlitPend  = chiInterfaceHandle.RXDATFLITPEND;
+  input  rxDataFlitV     = chiInterfaceHandle.RXDATFLITV;
+  input  rxDataFlit      = chiInterfaceHandle.RXDATFLIT;
+  output rxRespLcrdv     = chiInterfaceHandle.RXRSPLCRDV;
+  input  rxRespFlitPend  = chiInterfaceHandle.RXRSPFLITPEND;
+  input  rxRespFlitV     = chiInterfaceHandle.RXRSPFLITV;
+  input  rxRespFlit      = chiInterfaceHandle.RXRSPFLIT;
 endclocking 
 
+// COMPILE-FIX: this task did not parse ("end @(chiRequestNodeCb);" is not a
+// do-while terminator, and it had one "end" too many). Nothing calls it: every
+// call in chiRequestNodeDriverProxy is commented out. Body kept as a comment.
+/*
 task checkForCreditAvailability(input channelNameEnum channelNameEnumHandle,int count);
   if(count ==0) begin 
     do begin 
@@ -32,11 +70,20 @@ task checkForCreditAvailability(input channelNameEnum channelNameEnumHandle,int 
    end 
   end
 endtask
+*/
 
 task chiRequesterNodeWaitForReset();
   do begin 
     @(chiRequestNodeCb);
   end while(chiRequestNodeCb.reset==1);
+endtask 
+
+// SIM-FIX: added for the driver proxy's reset thread. It must first see reset
+// asserted; waiting only for "reset == 0" returned on the first clock.
+task chiRequesterNodeWaitForResetAssert();
+  do begin 
+    @(chiRequestNodeCb);
+  end while(chiRequestNodeCb.reset==0);
 endtask 
 
 task chiRequestNodeReqGetLcrd(output chiStruct chiStructHandle);
@@ -60,29 +107,32 @@ task chiRequestNodeReqDriveFlit(input chiStruct chiStructHandle);
     @(chiRequestNodeCb);
   end while(!chiRequestNodeCb.txLinkActiveAck);
 
-  chiRequestNodeCb.txReqFlitPend =1;
+  // COMPILE-FIX: clockvar drives must use "<=", not "=" (all of them below)
+  chiRequestNodeCb.txReqFlitPend <=1;
   @(chiRequestNodeCb);
-  chiRequestNodeCb.txReqFlitV=1;
-  chiRequestNodeCb.txReqFlitRp = chiStructHandle.TXREQFLITRP;
-  chiRequestNodeCb.txReqSharedCrd = chiStructHandle.TXREQSHAREDCRD;
-  chiRequestNodeCb.txReqFlit = chiStructHandle.TXREQFLIT;
+  chiRequestNodeCb.txReqFlitV<=1;
+  chiRequestNodeCb.txReqFlitRp <= chiStructHandle.TXREQFLITRP;
+  chiRequestNodeCb.txReqSharedCrd <= chiStructHandle.TXREQSHAREDCRD;
+  chiRequestNodeCb.txReqFlit <= chiStructHandle.TXREQFLIT;
   @(chiRequestNodeCb);
-  chiRequestNodeCb.txReqFlitV=0;
-  chiRequestNodeCb.txReqFlitPend =0;
+  chiRequestNodeCb.txReqFlitV<=0;
+  chiRequestNodeCb.txReqFlitPend <=0;
 endtask 
 
-task chiRequestNodeDataGetLcrd();
+task chiRequestNodeDataGetLcrd(output chiStruct chiStructHandle); // COMPILE-FIX: chiStructHandle was written but not declared; the proxy passes one
   chiRequestNodeCb.txLinkActiveReq<=1;
   do begin 
     @(chiRequestNodeCb);
   end while(!chiRequestNodeCb.txLinkActiveAck);
 
   
-  while(|(chiRequestNodeCb.txDataLcrdv)==0 && |(chiRequestNodeCb.txDataLcrdShv)==0) begin  
+  // COMPILE-FIX: chiInterface has no TXDATLCRDSHV (shared credits exist only
+  // on REQ and SNP), so the txDataLcrdShv term and its copy are removed.
+  while(|(chiRequestNodeCb.txDataLcrdv)==0 /*&& |(chiRequestNodeCb.txDataLcrdShv)==0*/) begin  
     @(chiRequestNodeCb); 
   end 
   chiStructHandle.TXDATALCRDV = chiRequestNodeCb.txDataLcrdv;
-  chiStructHandle.TXDATALCRDSHV = chiRequestNodeCb.txDataLcrdShv;
+  //chiStructHandle.TXDATALCRDSHV = chiRequestNodeCb.txDataLcrdShv;
   
 endtask 
 
@@ -92,27 +142,29 @@ task chiRequestNodeDataDriveFlit(input chiStruct chiStructHandle);
     @(chiRequestNodeCb);
   end while(!chiRequestNodeCb.txLinkActiveAck);
   
-  chiRequestNodeCb.txDataFlitPend =1;
+  chiRequestNodeCb.txDataFlitPend <=1;
   @(chiRequestNodeCb);
-  chiRequestNodeCb.txDataFlitV=1;
-  chiRequestNodeCb.txDataFlit = chiStructHandle.TXDATAFLIT;
+  chiRequestNodeCb.txDataFlitV<=1;
+  chiRequestNodeCb.txDataFlit <= chiStructHandle.TXDATAFLIT;
   @(chiRequestNodeCb);
-  chiRequestNodeCb.txDataFlitV=0;
-  chiRequestNodeCb.txDataFlitPend =0;
+  chiRequestNodeCb.txDataFlitV<=0;
+  chiRequestNodeCb.txDataFlitPend <=0;
 
 endtask 
 
-task chiRequestNodeRespGetLcrd();
+task chiRequestNodeRespGetLcrd(output chiStruct chiStructHandle); // COMPILE-FIX: chiStructHandle was written but not declared; the proxy passes one
   chiRequestNodeCb.txLinkActiveReq<=1;
   do begin 
     @(chiRequestNodeCb);
   end while(!chiRequestNodeCb.txLinkActiveAck);
 
-  while(|(chiRequestNodeCb.txRespLcrdv)==0 && |(chiRequestNodeCb.txRespLcrdShv)==0) begin
+  // COMPILE-FIX: chiInterface has no TXRSPLCRDSHV (shared credits exist only
+  // on REQ and SNP), so the txRespLcrdShv term and its copy are removed.
+  while(|(chiRequestNodeCb.txRespLcrdv)==0 /*&& |(chiRequestNodeCb.txRespLcrdShv)==0*/) begin
     @(chiRequestNodeCb); 
   end 
   chiStructHandle.TXRESPLCRDV = chiRequestNodeCb.txRespLcrdv;
-  chiStructHandle.TXRESPLCRDSHV = chiRequestNodeCb.txRespLcrdShv;
+  //chiStructHandle.TXRESPLCRDSHV = chiRequestNodeCb.txRespLcrdShv;
   
 endtask
 
@@ -122,17 +174,17 @@ task chiRequestNodeRespDriveFlit(input chiStruct chiStructHandle);
     @(chiRequestNodeCb);
   end while(!chiRequestNodeCb.txLinkActiveAck);
   
-  chiRequestNodeCb.txRespFlitPend =1;
+  chiRequestNodeCb.txRespFlitPend <=1;
   @(chiRequestNodeCb);
-  chiRequestNodeCb.txRespFlitV=1;
-  chiRequestNodeCb.txRespFlit = chiStructHandle.TXRSPFLIT;
+  chiRequestNodeCb.txRespFlitV<=1;
+  chiRequestNodeCb.txRespFlit <= chiStructHandle.TXRSPFLIT;
   @(chiRequestNodeCb);
-  chiRequestNodeCb.txRespFlitV=0;
-  chiRequestNodeCb.txRespFlitPend =0;
+  chiRequestNodeCb.txRespFlitV<=0;
+  chiRequestNodeCb.txRespFlitPend <=0;
 endtask 
 
 
-task chiRequestNodeSnpDriveLcrd(input int resourcePlane,input int numOfCycles,bit shared );//we are selecting the resource plane
+task chiRequestNodeSnpDriveLcrd(input int resourcePlane,input int numOfCycles,bit shared=0 ); // COMPILE-FIX: default for shared; the proxy calls it with 2 arguments//we are selecting the resource plane
   do begin 
     @(chiRequestNodeCb);
   end while(!chiRequestNodeCb.rxLinkActiveReq);
@@ -169,8 +221,10 @@ task chiRequestNodeSnpGetFlit(output chiStruct chiStructHandle);
   do begin 
     @(chiRequestNodeCb);
   end while(|chiRequestNodeCb.rxSnpFlitRP==0 && chiRequestNodeCb.rxSnpSharedCrd==0);
-  chiStructHandle.rxSnpFlitRp <= chiRequestNodeCb.rxSnpFlitRP;
-  chiStructHandle.rxSnpSharedCrd <= chiRequestNodeCb.rxSnpSharedCrd;
+  // COMPILE-FIX: "=" not "<=": an output argument is copied out when the task
+  // returns, before a nonblocking update would land, so the caller got stale values.
+  chiStructHandle.rxSnpFlitRp = chiRequestNodeCb.rxSnpFlitRP;
+  chiStructHandle.rxSnpSharedCrd = chiRequestNodeCb.rxSnpSharedCrd;
   chiStructHandle.rxSnpFlit = chiRequestNodeCb.rxSnpFlit;
   chiRequestNodeCb.rxLinkActiveAck <=0;     
 endtask
@@ -199,7 +253,7 @@ task chiRequestNodeDataGetFlit(output chiStruct chiStructHandle);
   
   chiRequestNodeCb.rxLinkActiveAck <=1;
 
-  while(chiRequestNodeCb.rxDataFliPend==0) begin 
+  while(chiRequestNodeCb.rxDataFlitPend==0) begin // COMPILE-FIX: was rxDataFliPend 
     @(chiRequestNodeCb);
   end 
  
@@ -207,10 +261,10 @@ task chiRequestNodeDataGetFlit(output chiStruct chiStructHandle);
     @(chiRequestNodeCb);
   end while(chiRequestNodeCb.rxDataFlitV);
   chiStructHandle.rxDataFlit = chiRequestNodeCb.rxDataFlit;
-  chiRequestNodeCb.rxDataActiveAck <=0;     
+  chiRequestNodeCb.rxLinkActiveAck <=0; // COMPILE-FIX: was rxDataActiveAck, no such signal     
 endtask
 
-task chiRequestNodeRespDriveLcrd();
+task chiRequestNodeRespDriveLcrd(input int numOfCycles); // COMPILE-FIX: numOfCycles was used but not declared (same signature as chiRequestNodeDataDriveLcrd)
   do begin 
     @(chiRequestNodeCb);
   end while(!chiRequestNodeCb.rxLinkActiveReq);
@@ -234,7 +288,7 @@ task chiRequestNodeRespGetFlit(output chiStruct chiStructHandle);
   
   chiRequestNodeCb.rxLinkActiveAck <=1;
 
-  while(chiRequestNodeCb.rxRespFliPend==0) begin 
+  while(chiRequestNodeCb.rxRespFlitPend==0) begin // COMPILE-FIX: was rxRespFliPend 
     @(chiRequestNodeCb);
   end 
  

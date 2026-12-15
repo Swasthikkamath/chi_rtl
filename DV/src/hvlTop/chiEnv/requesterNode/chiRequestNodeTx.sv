@@ -8,7 +8,7 @@ class chiRequestNodeTx extends uvm_sequence_item;
   transTypeEnum                  transTypeEnumHandle;
   int                             LPID; 
   int                             pas;
-  bit[MAXGRANULESIZE-1:0]         data;
+  bit[CACHELINEWIDTH-1:0]         data; // SIM-FIX: a full cache line, the same width as the local processor's dataCache (was 6 bits)
   longint addr;
   bit[15:0]selectedAsid;
 //REQ Flit
@@ -252,11 +252,11 @@ class chiRequestNodeTx extends uvm_sequence_item;
     logic [DAT_FLIT_WIDTH-1:0]     RXDATFLIT;
     logic                          RXDATLCRDV;
 
-  extern virtual function void do_pack(uvm_packer packer=null);
+  extern virtual function void do_pack(uvm_packer packer); // COMPILE-FIX: no "=null" default, to match uvm_object::do_pack exactly
   
 endclass
 
-function void do_pack(uvm_packer packer=null);
+function void chiRequestNodeTx::do_pack(uvm_packer packer); // COMPILE-FIX: class scope was missing, so this was a stray package function
   super.do_pack(packer);
   packer.pack_field_int(reqQoS,$bits(reqQoS));
   packer.pack_field_int(reqTgtID,$bits(reqTgtID));
@@ -266,10 +266,10 @@ function void do_pack(uvm_packer packer=null);
   if(reqOpcode == stashOnceShared || reqOpcode == stashOnceUnique || reqOpcode == writeUniqueFullStash || reqOpcode == stashOnceSepShared || reqOpcode == stashOnceSepUnique ) begin 
      packer.pack_field_int(StashNIDValid,$bits(StashNIDValid)); 
   end 
-  else if(reqOpcode == cleanSharedPersistSep || reqOpcode == cleanSharedPersist || reqOpcode == writeNoSnpFullCleanSharedPerSep || reqOpcode == writeUniqueFullCleanSharedPerSep || reqOpcode == writeBackFullCleanSharedPerSep || reqOpcode == writeCleanFullCleanSharedPerSep )begin 
+  else if(reqOpcode == cleanSharedPersistSep || reqOpcode == cleanSharedPersist || reqOpcode == writeNoSnpFullCleanShPerSep || reqOpcode == writeUniqueFullCleanShPerSep || reqOpcode == writeBackFullCleanShPerSep || reqOpcode == writeCleanFullCleanShPerSep )begin // COMPILE-FIX: *CleanSharedPerSep -> *CleanShPerSep (the reqOpcodeEnum names)
     packer.pack_field_int(Deep,$bits(Deep));
   end 
-  else if(reqOpcode == PrefetchTgt) begin 
+  else if(reqOpcode == prefetchTgt) begin // COMPILE-FIX: was PrefetchTgt 
     packer.pack_field_int(PrefetchTgtHint,$bits(PrefetchTgtHint));
   end 
   else begin 
@@ -293,7 +293,7 @@ function void do_pack(uvm_packer packer=null);
   packer.pack_field_int(reqPCrdType,$bits(reqPCrdType));
   packer.pack_field_int(MemAttr,$bits(MemAttr));
   packer.pack_field_int(SnpAttr,$bits(SnpAttr));
-  if(reqOpcode == cleanSharedPersistSep || reqOpcode == cleanSharedPersist || reqOpcode == writeNoSnpFullCleanSharedPerSep || reqOpcode == writeUniqueFullCleanSharedPerSep || reqOpcode == writeBackF    ullCleanSharedPerSep || reqOpcode == writeCleanFullCleanSharedPerSep)begin 
+  if(reqOpcode == cleanSharedPersistSep || reqOpcode == cleanSharedPersist || reqOpcode == writeNoSnpFullCleanShPerSep || reqOpcode == writeUniqueFullCleanShPerSep || reqOpcode == writeBackFullCleanShPerSep || reqOpcode == writeCleanFullCleanShPerSep)begin // COMPILE-FIX: enum names, and "writeBackF    ullClean..." was split by spaces
     packer.pack_field_int(reqPGroupID,$bits(reqPGroupID));
   end
   else if(reqOpcode == stashOnceShared || reqOpcode == stashOnceUnique || reqOpcode == writeUniqueFullStash || reqOpcode == stashOnceSepShared || reqOpcode == stashOnceSepUnique )begin
@@ -347,14 +347,15 @@ function void do_pack(uvm_packer packer=null);
   //added
 
   if(PB != 0)begin
-    packer.pack_field_int({(NodeID_Width - 5)'b0,MismatchedMECID,dataPBHA},$bits({(NodeID_Width - 5)'b0,MismatchedMECID,dataPBHA})); //d
+    // COMPILE-FIX: NodeID_Width -> NODEID_Width; "(expr)'b0" is not a literal, "(expr)'(1'b0)" is the sized cast
+    packer.pack_field_int({(NODEID_Width - 5)'(1'b0),MismatchedMECID,dataPBHA},$bits({(NODEID_Width - 5)'(1'b0),MismatchedMECID,dataPBHA})); //d
   end
   
   packer.pack_field_int(dataOpcode,$bits(dataOpcode));
   packer.pack_field_int(dataRespErr,$bits(dataRespErr));
   packer.pack_field_int(dataResp,$bits(dataResp));
   packer.pack_field_int(DataSource,$bits(DataSource));
-  packer.pack_field_int({5'b0,dataFwdState},$bits({5'b0,dataFwdState});//d
+  packer.pack_field_int({5'b0,dataFwdState},$bits({5'b0,dataFwdState}));//d  COMPILE-FIX: missing ')'
   packer.pack_field_int(dataDataPull,$bits(dataDataPull));
   packer.pack_field_int(dataCBusy,$bits(dataCBusy));
 
@@ -362,7 +363,7 @@ function void do_pack(uvm_packer packer=null);
     packer.pack_field_int(dataMECID,$bits(dataMECID));
   end
 
-  packer.pack_field_int({4'b0,dataDBID},$bits({4'b0,dataDBID));
+  packer.pack_field_int({4'b0,dataDBID},$bits({4'b0,dataDBID})); // COMPILE-FIX: missing '}'
   packer.pack_field_int(CCID,$bits(CCID));
   packer.pack_field_int(DataID,$bits(DataID));
   packer.pack_field_int(dataCacheLineID,$bits(dataCacheLineID));
@@ -409,14 +410,14 @@ function void do_pack(uvm_packer packer=null);
   packer.pack_field_int(rspCBusy, $bits(rspCBusy));
   packer.pack_field_int(rspDBID, $bits(rspDBID));
 
-   if(rspOpcode == cleanSharedPersistSep || rspOpcode == cleanSharedPersist || rspOpcode == writeNoSnpFullCleanSharedPerSep || rspOpcode == writeUniqueFullCleanSharedPerSep || rspOpcode == writeBackFullCleanSharedPerSep || rspOpcode == writeCleanFullCleanSharedPerSep)begin 
-      packer.pack_field_int({4'b0,rspPGroupID},$bits({4'b0,rspPGroupID});
+   if(rspOpcode == cleanSharedPersistSep || rspOpcode == cleanSharedPersist || rspOpcode == writeNoSnpFullCleanShPerSep || rspOpcode == writeUniqueFullCleanShPerSep || rspOpcode == writeBackFullCleanShPerSep || rspOpcode == writeCleanFullCleanShPerSep)begin // COMPILE-FIX: enum names
+      packer.pack_field_int({4'b0,rspPGroupID},$bits({4'b0,rspPGroupID})); // COMPILE-FIX: missing ')'
   end
   else if(rspOpcode == stashOnceShared || rspOpcode == stashOnceUnique || rspOpcode == writeUniqueFullStash || rspOpcode == stashOnceSepShared || rspOpcode == stashOnceSepUnique )begin
       packer.pack_field_int({4'b0,rspStashGroupID},$bits({4'b0,rspStashGroupID})); 
  end
   else if(rspTagOp == Match |rspTagOp == Fetch)begin
-      packer.pack_field_int({4'b0,rspTagGroupID},$bits({4'b0,rspTagGroupID});
+      packer.pack_field_int({4'b0,rspTagGroupID},$bits({4'b0,rspTagGroupID})); // COMPILE-FIX: missing ')'
   end
 
   packer.pack_field_int(rspPCrdType, $bits(rspPCrdType));

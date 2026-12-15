@@ -103,7 +103,19 @@ interface chiInterface #(
     logic [DAT_FLIT_WIDTH-1:0]     RXDATFLIT;
     logic                          RXDATLCRDV;
 
-  modport chiRequestNodeDriverModport(input qos,input clk,input reset);
+  // COMPILE-FIX: the RN driver BFM reaches every signal below through this
+  // modport; listing only qos/clk/reset made each of those references illegal.
+  modport chiRequestNodeDriverModport(input qos,input clk,input reset,
+    output TXLINKACTIVEREQ, input TXLINKACTIVEACK,
+    input RXLINKACTIVEREQ, output RXLINKACTIVEACK,
+    output TXREQFLITPEND, output TXREQFLITV, output TXREQFLIT, output TXREQFLITRP,
+    output TXREQSHAREDCRD, input TXREQLCRDV, input TXREQLCRDSHV,
+    output TXRSPFLITPEND, output TXRSPFLITV, output TXRSPFLIT, input TXRSPLCRDV,
+    output TXDATFLITPEND, output TXDATFLITV, output TXDATFLIT, input TXDATLCRDV,
+    input RXSNPFLITPEND, input RXSNPFLITV, input RXSNPFLIT, input RXSNPFLITRP,
+    input RXSNPSHAREDCRD, output RXSNPLCRDV, output RXSNPLCRDSHV,
+    input RXRSPFLITPEND, input RXRSPFLITV, input RXRSPFLIT, output RXRSPLCRDV,
+    input RXDATFLITPEND, input RXDATFLITV, input RXDATFLIT, output RXDATLCRDV);
   modport chiRequestNodeMonitorModport(output qos,input clk,input reset);
   modport chiSubordinateNodeDriverModport(input qos,input clk,input reset);
   modport chiSubordinateNodeMonitorModport(output qos,input clk,input reset);

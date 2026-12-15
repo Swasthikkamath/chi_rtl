@@ -18,9 +18,18 @@ package chiGlobalsPkg;
   parameter int ADDRESSWIDTH = 44;
   
   parameter int MAXGRANULESIZE= 6;
+  // SIM-FIX: MAXGRANULESIZE is log2 of the line size in bytes (6 -> 64 B), but it
+  // was used as the line width in bits, so each cached line held 6 bits.
+  parameter int CACHELINEWIDTH = (2**MAXGRANULESIZE)*8;
 
   parameter int numOfCyclesPerCreditRelease =2;
   parameter int NUM_RP_SNP = 2;
+  // COMPILE-FIX: the names below are used by chiRequestNodeTx, the driver proxy
+  // and the seq-item converter but were never declared. Values are the
+  // chiInterface parameter defaults so they match the wires hdlTop builds today.
+  parameter int NUM_RP_REQ = 1;
+  localparam int REQ_RP_WIDTH = (NUM_RP_REQ <= 1) ? 1 : $clog2(NUM_RP_REQ);
+  localparam int SNP_RP_WIDTH = (NUM_RP_SNP <= 1) ? 1 : $clog2(NUM_RP_SNP);
   parameter int NUMOFOUTSTANGTRANSACTION = 1024;
   parameter int NODEID_Width = 7; // Legal values 7 - 16
   parameter int ADDR_Width = 44; // Legal values 44 - 52
@@ -43,6 +52,14 @@ package chiGlobalsPkg;
   localparam int STREAM_WIDTH = (R  == 0) ? 1 : R;
   localparam int RSVDC_WIDTH  = (Y  == 0) ? 1 : Y;
   parameter int REQ_FLIT_WIDTH = 72 + NODEID_Width + NODEID_Width +NODEID_Width +ADDRESSWIDTH+ M + PB+ E+ Y;
+  parameter int RSP_FLIT_WIDTH = 128; // COMPILE-FIX: was undeclared (chiInterface default)
+  parameter int SNP_FLIT_WIDTH = 256; // COMPILE-FIX: was undeclared (chiInterface default)
+  parameter int DAT_FLIT_WIDTH = 128; // COMPILE-FIX: was undeclared (chiInterface default)
+
+  // COMPILE-FIX: TagOp values compared against in chiRequestNodeTx::do_pack
+  // (Match on writes, Fetch on reads; both encode as 2'b11, as in rtl chi_pkg).
+  parameter bit [1:0] Match = 2'b11;
+  parameter bit [1:0] Fetch = 2'b11;
 
   localparam int DataCheck_Width = (DataCheck_W == 0)? 1: DW/8;
   localparam int Poison_Width = (Poison_W == 0)? 1: DW/64; 
@@ -99,6 +116,24 @@ package chiGlobalsPkg;
     SIXTYFOUREGIGABYTES,
     FIVEHUNDREADTWELFGIGABYTES
   }cacheSizeEnum;
+
+  // SIM-FIX: createCache divided the enum (FOUREKILOBYTES = 0, ...) as if it were
+  // a byte count, which gave 0 sets. This returns the size it names, in bytes.
+  function automatic longint cacheSizeInBytes(cacheSizeEnum size);
+    case(size)
+      FOUREKILOBYTES             : return longint'(4)   << 10;
+      SIXTEENKILOBYTES           : return longint'(16)  << 10;
+      SIXTYFOUREKILOBUTES        : return longint'(64)  << 10;
+      TWOMEGABYTES               : return longint'(2)   << 20;
+      THIRTYTWOMEGABYTES         : return longint'(32)  << 20;
+      FIVEHUNDREADTWELFMEGABYTES : return longint'(512) << 20;
+      ONEGIGABYTES               : return longint'(1)   << 30;
+      SIXTEENGIGABYTES           : return longint'(16)  << 30;
+      SIXTYFOUREGIGABYTES        : return longint'(64)  << 30;
+      FIVEHUNDREADTWELFGIGABYTES : return longint'(512) << 30;
+      default                    : return 0;
+    endcase
+  endfunction
 
   parameter longint MAIR = 64'h bb_88_4F_44_FF_08_04_00; 
 
@@ -215,7 +250,7 @@ package chiGlobalsPkg;
     writeNoSnpZero,
     stashOnceSepShared = 'h47,
     stashOnceSepUnique,
-    readPreferUnique = 'hc,
+    readPreferUnique = 'h4c, // COMPILE-FIX: was 'hc, the same value as makeUnique
     cleanInvalidPopa,
     writeNoSnpDef,
     writeNoSnpFullCleanSh = 'h 50,
@@ -223,7 +258,7 @@ package chiGlobalsPkg;
     writeNoSnpFullCleanShPerSep,
     writeUniqueFullCleanSh = 'h54,
     writeUniqueFullCleanShPerSep = 'h56,
-    writeNoSnpFullCleanInvStrg,
+    writeUniqueFullCleanInvStrg, // COMPILE-FIX: was a 2nd writeNoSnpFullCleanInvStrg (0x57 per rtl chi_pkg)
     writeBackFullCleanSh,
     writeBackFullCleanInv,
     writeBackFullCleanShPerSep,
@@ -233,16 +268,45 @@ package chiGlobalsPkg;
     writeNoSnpPtlCleanSh = 'h60,
     writeNoSnpPtlCleanInv,
     writeNoSnpPtlCleanShPerSep,
-    writeUniquePtlCleanSh = '64,
+    writeUniquePtlCleanSh = 'h64, // COMPILE-FIX: '64 is not a legal literal
     writeUniquePtlCleanShPerSep = 'h 66,
     writeNoSnpPtlCleanInvPopa = 'h70,
     writeNoSnpFullCleanInvPopa,
     writeNoSnpFullCleanInvStrg,
-    writeBackFullCleanInvPopa = 'h 79,
+    writeBackFullCleanInvPopa = 'h 79 // COMPILE-FIX: trailing comma removed
 
   }reqOpcodeEnum;
+
+  // COMPILE-FIX: snoop opcodes compared against in the driver proxy's
+  // implementSnoop were never declared. Values per IHI 0050H (rtl chi_pkg).
+  typedef enum bit[4:0]{
+    snpLcrdReturn        = 'h00,
+    snpShared            = 'h01,
+    snpClean             = 'h02,
+    snpOnce              = 'h03,
+    snpNotSharedDirty    = 'h04,
+    snpUniqueStash       = 'h05,
+    snpMakeInvalidStash  = 'h06,
+    snpUnique            = 'h07,
+    snpCleanShared       = 'h08,
+    snpCleanInvalid      = 'h09,
+    snpMakeInvalid       = 'h0a,
+    snpStashUnique       = 'h0b,
+    snpStashShared       = 'h0c,
+    snpDvmOp             = 'h0d,
+    snpQuery             = 'h10,
+    snpSharedFwd         = 'h11,
+    snpCleanFwd          = 'h12,
+    snpOnceFwd           = 'h13,
+    snpNotSharedDirtyFwd = 'h14,
+    snpPreferUnique      = 'h15,
+    snpPreferUniqueFwd   = 'h16,
+    snpUniqueFwd         = 'h17
+  }snpOpcodeEnum;
   //typedef struct{ bit[M-1:0]sharedField1  ,bit[3:0]reqQos}chiStruct;
-  typedef struct{  
+  // COMPILE-FIX: packed, so chiRequestNodeSeqItemConverter can bit-index it
+  // (chiStructHandle[i]); an unpacked struct cannot be indexed.
+  typedef struct packed{
     // ================= RX SNP =================
 
     bit [MECID_WIDTH-1:0]     snpMECID;
@@ -280,7 +344,7 @@ package chiGlobalsPkg;
     bit [3:0]                 rxRspPCrdType;
 
     // Conditional fields for group rspTagGroupID, rspStashGroupID, and rspPGroupID
-    reqOpcodeEnum             rxRspGroupIDOp;
+    reqOpcodeEnum             rxRspGroupIDOp;
 
     bit [11:0]                rxRspDBID;
     bit [2:0]                 rxRspCBusy;
@@ -299,13 +363,13 @@ package chiGlobalsPkg;
     // ================= RX DATA ================
 
     // Conditional optional fields
-    int                       rxPoisonOp;
-    int                       rxDataCheckOp;
+    int                       rxPoisonOp;
+    int                       rxDataCheckOp;
 
     bit [DW-1:0]              rxData;
     bit [DW/8-1:0]            rxBE;
 
-    int                       rxDataRSVDCOp;
+    int                       rxDataRSVDCOp;
 
     bit                       rxReplicate;
     bit [1:0]                 rxNumDat;
@@ -321,7 +385,7 @@ package chiGlobalsPkg;
     bit [1:0]                 rxCCID;
     bit [11:0]                rxDataDBID; //{4’b0, DBID[11:0]}
 
-    int                       rxDataMECIDOp;
+    int                       rxDataMECIDOp;
 
     bit [2:0]                 rxDataCBusy;
     bit                       rxDataDataPull;
@@ -331,13 +395,13 @@ package chiGlobalsPkg;
     bit [1:0]                 rxDataRespErr;
     bit [3:0]                 rxDataOpcode;
 
-    int                       rxDataPBHAOp;
+    int                       rxDataPBHAOp;
 
     bit [NODEID_Width-1:0]    rxHomeNID;
-    bit [11:0]                rxDataTxnID;
-    bit [NODEID_Width-1:0]    rxDataSrcID;
-    bit [NODEID_Width-1:0]    rxDataTgtID;
-    bit [3:0]                 rxDataQoS;
+    bit [11:0]                rxDataTxnID;
+    bit [NODEID_Width-1:0]    rxDataSrcID;
+    bit [NODEID_Width-1:0]    rxDataTgtID;
+    bit [3:0]                 rxDataQoS;
 
 
 
@@ -349,7 +413,7 @@ package chiGlobalsPkg;
     bit [3:0]                 txRspPCrdType;
 
     // Conditional fields for group rspTagGroupID, rspStashGroupID, and rspPGroupID
-    reqOpcodeEnum             txRspGroupIDOp;
+    reqOpcodeEnum             txRspGroupIDOp;
 
     bit [11:0]                txRspDBID;
     bit [2:0]                 txRspCBusy;
@@ -368,13 +432,13 @@ package chiGlobalsPkg;
     // ================= TX DATA ================
 
     // Conditional optional fields
-    int                       txPoisonOp;
-    int                       txDataCheckOp;
+    int                       txPoisonOp;
+    int                       txDataCheckOp;
 
     bit [DW-1:0]              txData;
     bit [DW/8-1:0]            txBE;
 
-    int                       txDataRSVDCOp;
+    int                       txDataRSVDCOp;
 
     bit                       txReplicate;
     bit [1:0]                 txNumDat;
@@ -390,7 +454,7 @@ package chiGlobalsPkg;
     bit [1:0]                 txCCID;
     bit [11:0]                txDataDBID; //{4’b0, DBID[11:0]}
 
-    int                       txDataMECIDOp;
+    int                       txDataMECIDOp;
 
     bit [2:0]                 txDataCBusy;
     bit                       txDataDataPull;
@@ -400,63 +464,81 @@ package chiGlobalsPkg;
     bit [1:0]                 txDataRespErr;
     bit [3:0]                 txDataOpcode;
 
-    int                       txDataPBHAOp;
+    int                       txDataPBHAOp;
 
     bit [NODEID_Width-1:0]    txHomeNID;
-    bit [11:0]                txDataTxnID;
-    bit [NODEID_Width-1:0]    txDataSrcID;
-    bit [NODEID_Width-1:0]    txDataTgtID;
-    bit [3:0]                 txDataQoS;
+    bit [11:0]                txDataTxnID;
+    bit [NODEID_Width-1:0]    txDataSrcID;
+    bit [NODEID_Width-1:0]    txDataTgtID;
+    bit [3:0]                 txDataQoS;
 
 
     // ================= TX REQ =================
 
     // Conditional optional fields
-    int                       reqRSVDCOp;
-    int                       secSID1Op;
-    int                       streamIDOp;
-    int                       reqMECIDOp;
-    int                       reqPBHAOp;
-    int                       reqMPAMOp;
+    int                       reqRSVDCOp;
+    int                       secSID1Op;
+    int                       streamIDOp;
+    int                       reqMECIDOp;
+    int                       reqPBHAOp;
+    int                       reqMPAMOp;
     
-    bit                       reqTraceTag;
-    bit [1:0]                 reqTagOp;
-    bit                       ExpCompAck;
+    bit                       reqTraceTag;
+    bit [1:0]                 reqTagOp;
+    bit                       ExpCompAck;
 
     // Conditional fields for SnoopMe, reqCAH and Excl
-    reqOpcodeEnum             reqSnoopmeCahOp;
-    bit                       exclOp;
+    reqOpcodeEnum             reqSnoopmeCahOp;
+    bit                       exclOp;
 
     // Conditional fields for group reqLPID, reqTagGroupID, reqStashGroupID, and reqPGroupID
-    reqOpcodeEnum             reqGroupIDOp;
+    reqOpcodeEnum             reqGroupIDOp;
 
-    bit                       SnpAttr;
-    bit [3:0]                 MemAttr;
-    bit [3:0]                 reqPCrdType;
-    bit [1:0]                 Order;
-    bit                       AllowRetry;
-    bit                       LikelyShared;
-    bit [2:0]                 reqPAS;
-    bit [ADDR_Width-1:0]      reqAddr;
+    bit                       SnpAttr;
+    bit [3:0]                 MemAttr;
+    bit [3:0]                 reqPCrdType;
+    bit [1:0]                 Order;
+    bit                       AllowRetry;
+    bit                       LikelyShared;
+    bit [2:0]                 reqPAS;
+    bit [ADDR_Width-1:0]      reqAddr;
 
     // Conditional fields for reqSize and NumReq
-    bit                       reqMultiReqOp;
+    bit                       reqMultiReqOp;
 
-    bit                       MultiReq;
-    reqOpcodeEnum             reqOpcode;
+    bit                       MultiReq;
+    reqOpcodeEnum             reqOpcode;
 
-    bit [4:0]                 reqStashLPID;
-    bit                       reqStashLPIDValid;
+    bit [4:0]                 reqStashLPID;
+    bit                       reqStashLPIDValid;
 
 
     // Conditional Endian, PrefetchTgtHint, Deep, StashNIDValid
-    reqOpcodeEnum             reqConditionalOp;
+    reqOpcodeEnum             reqConditionalOp;
 
-    bit [NODEID_Width-1:0]    reqStashNID;
-    bit [11:0]                reqTxnID;
-    bit [NODEID_Width-1:0]    reqSrcID;
-    bit [NODEID_Width-1:0]    reqTgtID;
-    bit [3:0]                 reqQoS;
+    bit [NODEID_Width-1:0]    reqStashNID;
+    bit [11:0]                reqTxnID;
+    bit [NODEID_Width-1:0]    reqSrcID;
+    bit [NODEID_Width-1:0]    reqTgtID;
+    bit [3:0]                 reqQoS;
+
+    // ================= LINK LAYER =================
+    // COMPILE-FIX: the driver BFM and the driver proxy read and write these
+    // members, but chiStruct did not have them.
+    bit [NUM_RP_REQ-1:0]      TXREQLCRDV;
+    bit                       TXREQLCRDSHV;
+    bit [REQ_RP_WIDTH-1:0]    TXREQFLITRP;
+    bit                       TXREQSHAREDCRD;
+    bit [REQ_FLIT_WIDTH-1:0]  TXREQFLIT;
+    bit                       TXDATALCRDV;
+    bit [DAT_FLIT_WIDTH-1:0]  TXDATAFLIT;
+    bit                       TXRESPLCRDV;
+    bit [RSP_FLIT_WIDTH-1:0]  TXRSPFLIT;
+    bit [SNP_RP_WIDTH-1:0]    rxSnpFlitRp;
+    bit                       rxSnpSharedCrd;
+    bit [SNP_FLIT_WIDTH-1:0]  rxSnpFlit;
+    bit [DAT_FLIT_WIDTH-1:0]  rxDataFlit;
+    bit [RSP_FLIT_WIDTH-1:0]  rxRespFlit;
 
   }chiStruct;
   

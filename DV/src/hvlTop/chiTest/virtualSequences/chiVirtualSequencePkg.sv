@@ -8,6 +8,7 @@ package chiVirtualSequencePkg;
   import requestNodeSequencePkg::*;
   import subordinateNodeSequencePkg::*;
   import chiEnvPkg::*;
+  import chiRequestNodePkg::*; // SIM-FIX: the sequence names uvm_sequencer#(chiRequestNodeTx); imports are not transitive
 
   `include "chiVirtualBaseSequence.sv"
 

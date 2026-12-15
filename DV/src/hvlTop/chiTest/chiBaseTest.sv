@@ -218,8 +218,16 @@ function void chiBaseTest::end_of_elaboration_phase(uvm_phase phase);
 endfunction 
 
 task chiBaseTest::run_phase(uvm_phase phase);
+  chiVirtualBaseSequence chiVirtualBaseSequenceHandle; // SIM-FIX: nothing was started, so the test ended at time 0
   super.run_phase(phase);
   phase.raise_objection(this,"raised objection from the test");
+  chiVirtualBaseSequenceHandle = chiVirtualBaseSequence :: type_id :: create("chiVirtualBaseSequenceHandle");
+  chiVirtualBaseSequenceHandle.chiEnvConfigHandle = chiEnvConfigHandle;
+  chiVirtualBaseSequenceHandle.requestNodeSequencerHandle = new[chiEnvConfigHandle.numOfRequestNode];
+  foreach(chiVirtualBaseSequenceHandle.requestNodeSequencerHandle[i]) begin 
+    chiVirtualBaseSequenceHandle.requestNodeSequencerHandle[i] = chiEnvHandle.chiRequestNodeAgentHandle[i].chiRequestNodeSequencerHandle;
+  end 
+  chiVirtualBaseSequenceHandle.start(null);
   phase.drop_objection(this,"drop objection from the test");
 endtask 
 

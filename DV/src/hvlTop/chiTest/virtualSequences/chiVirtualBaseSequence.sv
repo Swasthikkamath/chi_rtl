@@ -9,6 +9,9 @@ class chiVirtualBaseSequence extends uvm_sequence;
    subordinateNodeBaseSequence subordinateNodeBaseSequenceHandle[];
 
    chiEnvConfig chiEnvConfigHandle;
+   // SIM-FIX: there is no virtual sequencer, so the starter (chiBaseTest) sets
+   // one RN agent sequencer per request node here, indexed like the agents.
+   uvm_sequencer#(chiRequestNodeTx) requestNodeSequencerHandle[];
    extern function new(string name="chiVirtualBaseSequence");
 
    extern virtual task body();
@@ -48,12 +51,21 @@ task chiVirtualBaseSequence::body();
       foreach(requestNodeBaseSequenceHandle[i,j]) begin
         fork 
           //start the request node sequence here 
-
+          // SIM-FIX: nothing was started. Copies of i/j are taken per thread
+          // (join_none threads would otherwise all see the final loop values).
+          automatic int rn = i;
+          automatic int lp = j;
+          begin 
+            requestNodeBaseSequenceHandle[rn][lp].localProcessorId = lp;
+            requestNodeBaseSequenceHandle[rn][lp].requestNodeLocalProcessorConfigHandle = chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[rn].requestNodeLocalProcessorConfigHandle[lp];
+            requestNodeBaseSequenceHandle[rn][lp].start(requestNodeSequencerHandle[rn]);
+          end 
         join_none 
 
       end 
       //have wait state for number of count to be equal to (num of reads
       //+ writes)
+      wait fork; // SIM-FIX: return only when every RN sequence has finished
     end 
 
     begin 

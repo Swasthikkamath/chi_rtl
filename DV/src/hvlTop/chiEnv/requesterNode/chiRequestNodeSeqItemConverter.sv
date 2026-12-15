@@ -35,7 +35,7 @@ endfunction
 function void chiRequestNodeSeqItemConverter::fromClassDataFlit(input chiRequestNodeTx chiRequestNodeTxHandle,output chiStruct chiStructHandle);
   bit packedBitArray[];
   chiRequestNodeTxHandle.pack(packedBitArray);
-  for(int i=REQ_FLIT_WIDTH ; i<DATA_FLIT_WIDTH ;i ++)begin
+  for(int i=REQ_FLIT_WIDTH ; i<DAT_FLIT_WIDTH ;i ++)begin // COMPILE-FIX: DATA_FLIT_WIDTH was undeclared; chiGlobalsPkg names it DAT_FLIT_WIDTH
     chiStructHandle[i] = packedBitArray[i];
   end 
 endfunction 
@@ -43,7 +43,7 @@ endfunction
 function void chiRequestNodeSeqItemConverter::fromClassRespFlit(input chiRequestNodeTx chiRequestNodeTxHandle,output chiStruct chiStructHandle);
   bit packedBitArray[];
   chiRequestNodeTxHandle.pack(packedBitArray);
-  for(int i=DATA_FLIT_WIDTH ; i<RESP_FLIT_WIDTH ;i ++)begin
+  for(int i=DAT_FLIT_WIDTH ; i<RSP_FLIT_WIDTH ;i ++)begin // COMPILE-FIX: DATA_/RESP_FLIT_WIDTH were undeclared
     chiStructHandle[i] = packedBitArray[i];
   end 
 
