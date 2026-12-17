@@ -2,7 +2,7 @@
 rtl/pkg/chi_cfg_pkg.sv
 rtl/pkg/chi_pkg.sv
 rtl/hnf/chi_hnf_pkg.sv
-rtl/if/chi_if.sv
+DV/src/hdlTop/chiInteraface/chiInterface.sv
 rtl/link/chi_lcrd_mgr.sv
 rtl/link/chi_link_fsm.sv
 rtl/link/chi_link_tx.sv

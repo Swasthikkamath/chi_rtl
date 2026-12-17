@@ -98,7 +98,13 @@ module chi_stage1_compile #(
     + (CFG.dataCheckEn ? (CFG.dataW / 8) : 0)
     + (CFG.poisonEn ? (CFG.dataW / 64) : 0);
 
-  chi_if      #(.CFG(CFG)) nodeLink();
+  // The node interface is now the DV's chiInterface; this only checks it
+  // elaborates at the CFG widths.
+  logic nodeLinkClk = 1'b0;
+  logic nodeLinkReset = 1'b0;
+  chiInterface #(.REQ_FLIT_WIDTH(reqFlitWidth(CFG)), .RSP_FLIT_WIDTH(rspFlitWidth(CFG)),
+                 .SNP_FLIT_WIDTH(snpFlitWidth(CFG)), .DAT_FLIT_WIDTH(datFlitWidth(CFG)))
+    nodeLink(nodeLinkClk, nodeLinkReset);
 
   generate
     begin : chi_cfg_check

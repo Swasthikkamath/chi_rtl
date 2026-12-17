@@ -29,7 +29,7 @@ module chi_link_port #(
 ) (
   input  logic clk,
   input  logic resetn,
-  chi_if chiPort,
+  chiInterface chiPort,   // the DV interface, shared by the testbench and the fabric
   output logic reqRxValid,
   input  logic reqRxReady,
   output logic [REQ_FLIT_W-1:0] reqRxFlit,
@@ -64,6 +64,23 @@ module chi_link_port #(
   localparam int unsigned LCRD_DEPTH =
     (CFG.lcrdDepth > 1) ? CFG.lcrdDepth : 2;
   localparam int unsigned COUNT_W = $clog2(LCRD_DEPTH + 1);
+  // chiInterface takes its flit widths as parameters rather than from CFG,
+  // so a mismatch would silently truncate flits. Refuse it.
+  initial begin
+    if ($bits(chiPort.TXREQFLIT) != REQ_FLIT_W)
+      $fatal(1, "%m: chiInterface REQ_FLIT_WIDTH is %0d, the fabric needs %0d",
+             $bits(chiPort.TXREQFLIT), REQ_FLIT_W);
+    if ($bits(chiPort.TXRSPFLIT) != RSP_FLIT_W)
+      $fatal(1, "%m: chiInterface RSP_FLIT_WIDTH is %0d, the fabric needs %0d",
+             $bits(chiPort.TXRSPFLIT), RSP_FLIT_W);
+    if ($bits(chiPort.RXSNPFLIT) != SNP_FLIT_W)
+      $fatal(1, "%m: chiInterface SNP_FLIT_WIDTH is %0d, the fabric needs %0d",
+             $bits(chiPort.RXSNPFLIT), SNP_FLIT_W);
+    if ($bits(chiPort.TXDATFLIT) != DAT_FLIT_W)
+      $fatal(1, "%m: chiInterface DAT_FLIT_WIDTH is %0d, the fabric needs %0d",
+             $bits(chiPort.TXDATFLIT), DAT_FLIT_W);
+  end
+
   localparam int unsigned REQ_CHK_W = parityWidth(REQ_FLIT_W);
   localparam int unsigned RSP_CHK_W = parityWidth(RSP_FLIT_W);
   localparam int unsigned SNP_CHK_W = parityWidth(SNP_FLIT_W);

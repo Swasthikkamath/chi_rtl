@@ -7,6 +7,10 @@
 +incdir+../../src/hvlTop/chiTest/sequences/subordinateNode/
 +incdir+../../src/hvlTop/chiEnv/chiVirtualSequencer/
 +incdir+../../src/hvlTop/chiTest/virtualSequences/
+// DUT-CONNECT: RTL packages first (hdlTop uses chi_cfg_pkg / chi_pkg).
+../../../rtl/pkg/chi_cfg_pkg.sv
+../../../rtl/pkg/chi_pkg.sv
+../../../rtl/hnf/chi_hnf_pkg.sv
 ../../src/globals/chiGlobalsPkg.sv
 ../../src/hvlTop/chiEnv/requesterNode/chiRequestNodePkg.sv
 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodePkg.sv
@@ -16,6 +20,66 @@
 ../../src/hvlTop/chiTest/virtualSequences/chiVirtualSequencePkg.sv
 ../../src/hvlTop/chiTest/chiTestPkg.sv
 ../../src/hdlTop/chiInteraface/chiInterface.sv
+// DUT-CONNECT: the CHI fabric (from ../../../filelist.f). The *_compile.sv
+// lint harnesses are left out on purpose: they are never instantiated, so the
+// simulator would elaborate each one as an extra top with its own fabric.
+../../../rtl/link/chi_lcrd_mgr.sv
+../../../rtl/link/chi_link_fsm.sv
+../../../rtl/link/chi_link_tx.sv
+../../../rtl/link/chi_link_rx.sv
+../../../rtl/link/chi_link_port.sv
+../../../rtl/noc/chi_vc_arb.sv
+../../../rtl/noc/chi_route_compute.sv
+../../../rtl/noc/chi_router.sv
+../../../rtl/noc/chi_xp.sv
+../../../rtl/noc/chi_mesh.sv
+../../../rtl/noc/chi_ring.sv
+../../../rtl/noc/chi_xbar.sv
+../../../rtl/noc/chi_noc_top.sv
+../../../rtl/noc/chi_flit_fifo.sv
+../../../rtl/sam/chi_hn_hash.sv
+../../../rtl/sam/chi_sam.sv
+../../../rtl/sam/chi_prefetch_map.sv
+../../../rtl/hni/chi_cfg_slave.sv
+../../../rtl/hni/chi_hnf_policy_regs.sv
+../../../rtl/hni/chi_obs_regs.sv
+../../../rtl/hni/chi_qos_regs.sv
+../../../rtl/hni/chi_hni_top.sv
+../../../rtl/mn/chi_mn_dvm.sv
+../../../rtl/hnf/chi_pos.sv
+../../../rtl/hnf/chi_hazard.sv
+../../../rtl/hnf/chi_snoop_filter.sv
+../../../rtl/hnf/chi_snp_gen.sv
+../../../rtl/hnf/chi_retry.sv
+../../../rtl/hnf/chi_sn_tracker.sv
+../../../rtl/hnf/chi_atomic_alu.sv
+../../../rtl/hnf/chi_stash_ctrl.sv
+../../../rtl/hnf/chi_excl_mon.sv
+../../../rtl/hnf/chi_slc.sv
+../../../rtl/hnf/chi_gpc.sv
+../../../rtl/hnf/chi_hnf_top.sv
+../../../rtl/top/chi_sysco.sv
+../../../rtl/top/chi_eo_order.sv
+../../../rtl/top/chi_qos_reg.sv
+../../../rtl/top/chi_interconnect_top.sv
+// RTL assertions (bound into the fabric with bind). Uncomment to enable.
+//../../../rtl/sva/chi_link_sva.sv
+//../../../rtl/sva/chi_link_rx_sva.sv
+//../../../rtl/sva/chi_proto_sva.sv
+//../../../rtl/sva/chi_mn_sva.sv
+//../../../rtl/sva/chi_ordering_sva.sv
+//../../../rtl/sva/chi_hnf_ordering_sva.sv
+//../../../rtl/sva/chi_snoop_sva.sv
+//../../../rtl/sva/chi_hni_sva.sv
+//../../../rtl/sva/chi_home_liveness_sva.sv
+//../../../rtl/sva/chi_pas_sva.sv
+//../../../rtl/sva/chi_slc_sva.sv
+//../../../rtl/sva/chi_gpc_sva.sv
+//../../../rtl/sva/chi_excl_sva.sv
+//../../../rtl/sva/chi_direct_sva.sv
+//../../../rtl/sva/chi_correctness_sva.sv
+//../../../rtl/sva/chi_system_sva.sv
+//../../../rtl/sva/chi_noc_sva.sv
 ../../src/hdlTop/chiRequestNodeAgentBfm/chiRequestNodeAgentBfm.sv
 ../../src/hdlTop/chiRequestNodeAgentBfm/chiRequestNodeDriverBfm.sv
 ../../src/hdlTop/chiRequestNodeAgentBfm/chiRequestNodeMonitorBfm.sv

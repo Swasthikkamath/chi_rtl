@@ -52,9 +52,14 @@ package chiGlobalsPkg;
   localparam int STREAM_WIDTH = (R  == 0) ? 1 : R;
   localparam int RSVDC_WIDTH  = (Y  == 0) ? 1 : Y;
   parameter int REQ_FLIT_WIDTH = 72 + NODEID_Width + NODEID_Width +NODEID_Width +ADDRESSWIDTH+ M + PB+ E+ Y;
-  parameter int RSP_FLIT_WIDTH = 128; // COMPILE-FIX: was undeclared (chiInterface default)
-  parameter int SNP_FLIT_WIDTH = 256; // COMPILE-FIX: was undeclared (chiInterface default)
-  parameter int DAT_FLIT_WIDTH = 128; // COMPILE-FIX: was undeclared (chiInterface default)
+  // DUT-CONNECT: the Issue H widths (IHI 0050H B13.9), the same arithmetic as
+  // the RTL (chi_pkg rspFlitWidth/snpFlitWidth/datFlitWidth). They were
+  // placeholders (128/256/128) and could not connect to the fabric.
+  // With NODEID_Width 7, ADDRESSWIDTH 48, DW 128: RSP 71, SNP 98, DAT 240.
+  parameter int RSP_FLIT_WIDTH = 57 + 2*NODEID_Width;
+  parameter int SNP_FLIT_WIDTH = 39 + 2*NODEID_Width + (ADDRESSWIDTH-3) + M + E;
+  parameter int DAT_FLIT_WIDTH = 70 + 3*NODEID_Width + E + DW + DW/8 + DW/32 + DW/128 + Y
+                                 + ((DataCheck_W != 0) ? DW/8 : 0) + ((Poison_W != 0) ? DW/64 : 0);
 
   // COMPILE-FIX: TagOp values compared against in chiRequestNodeTx::do_pack
   // (Match on writes, Fetch on reads; both encode as 2'b11, as in rtl chi_pkg).

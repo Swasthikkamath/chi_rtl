@@ -1,6 +1,6 @@
 // Elaboration harness for the product top.
 //
-// The interconnect's node-facing ports are `chi_if` arrays. A tool that
+// The interconnect's node-facing ports are `chiInterface` arrays. A tool that
 // elaborates chi_interconnect_top directly as the design root has no
 // interface instances to bind those ports to, so this harness creates them
 // and drives the configuration port inactive. Lint and elaboration targets
@@ -20,11 +20,21 @@ module chi_interconnect_compile #(
   output logic [NUM_NODES-1:0] linkParityError,
   output logic [NUM_NODES-1:0] linkCreditError
 );
-  chi_if #(.CFG(CFG)) rnfIf [(CFG.numRnf > 0 ? CFG.numRnf : 1)-1:0] ();
-  chi_if #(.CFG(CFG)) rndIf [(CFG.numRnd > 0 ? CFG.numRnd : 1)-1:0] ();
-  chi_if #(.CFG(CFG)) rniIf [(CFG.numRni > 0 ? CFG.numRni : 1)-1:0] ();
-  chi_if #(.CFG(CFG)) snfIf [(CFG.numSnf > 0 ? CFG.numSnf : 1)-1:0] ();
-  chi_if #(.CFG(CFG)) sniIf [(CFG.numSni > 0 ? CFG.numSni : 1)-1:0] ();
+  chiInterface #(.REQ_FLIT_WIDTH(chi_pkg::reqFlitWidth(CFG)), .RSP_FLIT_WIDTH(chi_pkg::rspFlitWidth(CFG)),
+                 .SNP_FLIT_WIDTH(chi_pkg::snpFlitWidth(CFG)), .DAT_FLIT_WIDTH(chi_pkg::datFlitWidth(CFG)))
+    rnfIf [(CFG.numRnf > 0 ? CFG.numRnf : 1)-1:0] (clk, !resetn);
+  chiInterface #(.REQ_FLIT_WIDTH(chi_pkg::reqFlitWidth(CFG)), .RSP_FLIT_WIDTH(chi_pkg::rspFlitWidth(CFG)),
+                 .SNP_FLIT_WIDTH(chi_pkg::snpFlitWidth(CFG)), .DAT_FLIT_WIDTH(chi_pkg::datFlitWidth(CFG)))
+    rndIf [(CFG.numRnd > 0 ? CFG.numRnd : 1)-1:0] (clk, !resetn);
+  chiInterface #(.REQ_FLIT_WIDTH(chi_pkg::reqFlitWidth(CFG)), .RSP_FLIT_WIDTH(chi_pkg::rspFlitWidth(CFG)),
+                 .SNP_FLIT_WIDTH(chi_pkg::snpFlitWidth(CFG)), .DAT_FLIT_WIDTH(chi_pkg::datFlitWidth(CFG)))
+    rniIf [(CFG.numRni > 0 ? CFG.numRni : 1)-1:0] (clk, !resetn);
+  chiInterface #(.REQ_FLIT_WIDTH(chi_pkg::reqFlitWidth(CFG)), .RSP_FLIT_WIDTH(chi_pkg::rspFlitWidth(CFG)),
+                 .SNP_FLIT_WIDTH(chi_pkg::snpFlitWidth(CFG)), .DAT_FLIT_WIDTH(chi_pkg::datFlitWidth(CFG)))
+    snfIf [(CFG.numSnf > 0 ? CFG.numSnf : 1)-1:0] (clk, !resetn);
+  chiInterface #(.REQ_FLIT_WIDTH(chi_pkg::reqFlitWidth(CFG)), .RSP_FLIT_WIDTH(chi_pkg::rspFlitWidth(CFG)),
+                 .SNP_FLIT_WIDTH(chi_pkg::snpFlitWidth(CFG)), .DAT_FLIT_WIDTH(chi_pkg::datFlitWidth(CFG)))
+    sniIf [(CFG.numSni > 0 ? CFG.numSni : 1)-1:0] (clk, !resetn);
 
   chi_interconnect_top #(.CFG(CFG)) fabric (
     .clk, .resetn,
