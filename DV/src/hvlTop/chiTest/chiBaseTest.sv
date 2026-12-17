@@ -120,12 +120,13 @@ function void chiBaseTest:: setUpWalkerAddress();
         levelIntermidiateAddress = new[level];
         foreach(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo]) begin  //only 1 set (0 to 1MB  by default )  
           for(int address=chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].startAddress ; address <= chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].endAddress ; address += pageSize*1024)begin  
-            static int count;
+            static int normalMemCount;
+            static int ioMemCount;
             automatic longint partSelectIndex;
             automatic longint levelIndex;
             automatic int quotient;
 
-            count++;
+           // count++;
              if(address % (pageSize*1024) != 0) begin 
                quotient = address/(pageSize*1024);
                address = (quotient +1) * (pageSize*1024);
@@ -200,17 +201,23 @@ function void chiBaseTest:: setUpWalkerAddress();
                 end 
               end 
               chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].walkerLevelAddress[process][address][levels] = localAddress;
-              for(int requester=0;requester<chiEnvConfigHandle.numOfRequestNode ; requester++) begin 
-                automatic int startingIndex;
-                chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle = new[count](chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle);
-                chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle[count-1].physicalAddress = localAddress;
-                startingIndex = (chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].tlbConfigStructHandle.ATTRINDX) * 8;
-                mairbyte = MAIR[startingIndex +: 8];
-                if(mairbyte[7:4] == 0)begin 
-                  chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle[count-1].homeNodeTypeEnumHandle = HNI;
-                end 
-                else begin 
-                  chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle[count-1].homeNodeTypeEnumHandle = HNF;
+              if(levels == level-1) begin 
+                for(int requester=0;requester<chiEnvConfigHandle.numOfRequestNode ; requester++) begin 
+                  automatic int startingIndex;
+                  startingIndex = (chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].tlbConfigStructHandle.ATTRINDX) * 8;
+                  mairbyte = MAIR[startingIndex +: 8];
+                  if(mairbyte[7:4] == 0)begin
+                    ioMemCount++;
+                    chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeIoMemSamConfigHandle = new[ioMemCount](chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeIoMemSamConfigHandle);
+                    chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeIoMemSamConfigHandle[ioMemCount-1].physicalAddress = localAddress;
+                    chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeIoMemSamConfigHandle[ioMemCount-1].homeNodeTypeEnumHandle = HNI;
+                  end 
+                  else  begin 
+                    normalMemCount++;
+                    chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeNormalMemSamConfigHandle = new[normalMemCount](chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeNormalMemSamConfigHandle);
+                    chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeNormalMemSamConfigHandle[normalMemCount-1].physicalAddress = localAddress;
+                    chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeNormalMemSamConfigHandle[normalMemCount-1].homeNodeTypeEnumHandle = HNF;
+                  end 
                 end 
               end 
             end 

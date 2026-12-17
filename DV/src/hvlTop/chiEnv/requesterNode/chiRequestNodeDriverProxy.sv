@@ -39,9 +39,7 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   extern function new(string name="chiRequestNodeDriverProxy",uvm_component parent=null);
   extern virtual function void build_phase(uvm_phase phase);
   extern virtual task run_phase(uvm_phase phase);
-  extern virtual function int  applyRnSam(longint physicalAddress);
-  extern virtual function void addressPartition();
-  extern virtual function void setUpTgtIdQueue();
+  extern virtual function int  applyRnSam(longint physicalAddress,homeNodeTypeEnum homeNodeTypeEnumHandle);
   // COMPILE-FIX: prototype now matches the definition (it lacked "address"), and
   // the flags default to 0 because every call leaves some of them out.
   extern virtual function void constructSequenceItemHandle(chiRequestNodeTx chiRequestNodeTxHandle,longint address,bit evict=0,bit needAuthority=0,bit writeMiss=0,bit[1:0] writeThrough=0); 
@@ -373,7 +371,7 @@ function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiReques
   int endingIndex;
   startingIndex = $clog2((pageSize * 1024));
   
-  foreach(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i]) begin 
+  /*foreach(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i]) begin 
     
     if(address[startingIndex +:(ADDRESSWIDTH-$clog2((pageSize * 1024)))] == chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].physicalAddress[startingIndex +:(ADDRESSWIDTH-$clog2((pageSize * 1024)))]) begin // COMPILE-FIX: missing ')'
       // COMPILE-FIX: was chiRequestNodeAgentConfigHandle[requester]...[count-1]; the
@@ -386,6 +384,12 @@ function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiReques
         deviceOrNormal =1;
       end 
     end 
+  end */
+  if(address < normalMemAddressMapEndingAddress) begin 
+    deviceOrNormal =0;
+  end 
+  else begin
+    deviceOrNormal=1;
   end 
   if(evict ==1) begin 
     // COMPILE-FIX (name): the argument "evict" hides the opcode label evict here,
@@ -453,82 +457,24 @@ function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiReques
   end 
 endfunction 
 
-function void chiRequestNodeDriverProxy :: addressPartition();
-  foreach(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i]) begin 
-    if(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].homeNodeTypeEnumHandle == HNF) begin 
-      typeBasedAddressPartition[HNF].push_back(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].physicalAddress);
-      numOfAddress[HNF]++;
-    end 
-    else if(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].homeNodeTypeEnumHandle == HNI) begin 
-      typeBasedAddressPartition[HNI].push_back(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].physicalAddress);
-      numOfAddress[HNI]++;
-    end 
-    else begin
-      typeBasedAddressPartition[MN].push_back(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].physicalAddress);
-      numOfAddress[MN]++;
-    end 
-  end 
-  foreach(numOfAddressPerType[i]) begin 
-    if(i == HNF) begin 
-      for(int j=0;j<numOfHnf;j++)
-        numOfAddressPerType[i][j] = (numOfAddress[HNF]/numOfHnf);
-      if(numOfAddress[i] % numOfHnf !=0) begin 
-        numOfAddressPerType[i][numOfHnf-1] = numOfAddressPerType[i][numOfHnf-1]+numOfAddress[i] % numOfHnf;
-      end 
-    end 
-    else if(i==HNI) begin 
-      for(int j=0;j<numOfHni;j++)
-        numOfAddressPerType[i][j] = (numOfAddress[HNI]/numOfHni);
-      if(numOfAddress[i] % numOfHni !=0) begin 
-        numOfAddressPerType[i][numOfHni-1] = numOfAddressPerType[i][numOfHni-1]+numOfAddress[i] % numOfHni;
-      end 
-    end 
-    else begin 
-      for(int j=0;j<numOfMn;j++)
-        numOfAddressPerType[i][j] = (numOfAddress[MN]/numOfMn);
-      if(numOfAddress[i] % numOfMn !=0) begin 
-        numOfAddressPerType[i][numOfMn-1] = numOfAddressPerType[i][numOfMn-1]+numOfAddress[i] % numOfMn;
-      end 
-    end 
-  end 
-endfunction 
-function void chiRequestNodeDriverProxy :: setUpTgtIdQueue();
-  addressPartition();
-  foreach(tgtIdQueue[i]) begin
-    if(i == HNF) begin 
-      for(int j=0;j<numOfHnf ;j++) begin 
-        for(int k =0 ;k < numOfAddressPerType[i][j];k++) begin
-           tgtIdQueue[i][j].push_back(typeBasedAddressPartition[i].pop_front());
-        end 
-      end 
-    end 
-    else if(i==HNI)begin 
-     for(int j=0;j<numOfHni ;j++) begin 
-        for(int k =0 ;k < numOfAddressPerType[i][j];k++) begin
-           tgtIdQueue[i][j].push_back(typeBasedAddressPartition[i].pop_front());
-        end 
-      end 
-    end 
-    else begin 
-      for(int j=0;j<numOfMn ;j++) begin 
-        for(int k =0 ;k < numOfAddressPerType[i][j];k++) begin
-           tgtIdQueue[i][j].push_back(typeBasedAddressPartition[i].pop_front());
-        end 
-      end   
-    end 
-  end 
+
+function int chiRequestNodeDriverProxy :: applyRnSam(longint physicalAddress,homeNodeTypeEnum homeNodeTypeEnumHandle);
+  int piece;
+  int page;
+  int intermediate;
+  int hnNumber;
+
+  piece = physicalAddress / (2**(MAXGRANULESIZE));
+  page = piece /(pageSize*1024);
+  intermediate = piece ^ page;
+  if(homeNodeTypeEnumHandle == HNF)
+    hnNumber = intermediate % numOfHnf;
+  else 
+    hnNumber =0;
+  
+  return chiRequestNodeAgentConfigHandle.hnfNodeIdConfig[homeNodeTypeEnumHandle][hnNumber]; 
 endfunction 
 
-function int chiRequestNodeDriverProxy :: applyRnSam(longint physicalAddress);
-  //setUpTgtIdQueue(); // SIM-FIX: built once in build_phase; calling it per request appended the whole SAM again every time
-  foreach(tgtIdQueue[i,j])begin 
-    for(int k=0;k<(tgtIdQueue[i][j].size());k++)begin 
-       if(tgtIdQueue[i][j][k] == physicalAddress)begin 
-         return chiRequestNodeAgentConfigHandle.hnfNodeIdConfig[i][j]; 
-       end 
-    end 
-  end 
-endfunction 
 function chiRequestNodeDriverProxy :: new(string name="chiRequestNodeDriverProxy",uvm_component parent=null);
   super.new(name,parent);
 endfunction 
@@ -556,7 +502,6 @@ function void chiRequestNodeDriverProxy::build_phase(uvm_phase phase);
   tgtIdQueue[HNF] = new[numOfHnf];
   tgtIdQueue[HNI] = new[numOfHni];
   tgtIdQueue[MN]  = new[numOfMn];
-  setUpTgtIdQueue();
   chiRequestNodeTxDataBuffer = new("txDataBuffer",this,NUMOFOUTSTANGTRANSACTION); // COMPILE-FIX: uvm_tlm_fifo::new(name,parent,size); the size was in the parent slot
   chiTxReqChannelSemaphore  = new(1);
   chiTxDatChannelSemaphore  = new(1);
@@ -607,6 +552,9 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
           chiRequestNodeTx chiRequestNodeTxHandle; //need automatic handle or else same handle will be used for each outstanding thread if req handle will be used directly so to prevent that declaring automatic handle
           seq_item_port.get(chiRequestNodeTxHandle); // COMPILE-FIX (sim): was get_next_item with no item_done anywhere, so finish_item in the sequence never returned; get() does both
           physicalAddress = chiRequestNodeLocalProcessorHandle[chiRequestNodeTxHandle.LPID].translateVirtualAddress(chiRequestNodeTxHandle,chiRequestNodeAgentConfigHandle.requestNodeLocalProcessorConfigHandle[chiRequestNodeTxHandle.LPID],tlbHitOrMiss);
+          
+          physicalAddress[($clog2(pageSize*1024))-1 :0] = chiRequestNodeTxHandle.addr[($clog2(pageSize*1024))-1 :0];
+
           if(tlbHitOrMiss ==0) begin 
             //through bfm start 4 level or 3 level tlb table walker 
           end 
@@ -630,8 +578,8 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
               continue;
             end 
           end 
-          
-          applyRnSam(physicalAddress);        
+         
+          applyRnSam(physicalAddress,(physicalAddress<normalMemAddressMapEndingAddress?HNF:HNI  ));        
 
           chiRequestNodeTxDataBuffer.put(chiRequestNodeTxHandle);
           // 
@@ -1079,7 +1027,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                 updateSnpDirectory(chiRequestNodeTxReqFlitHandle,chiStateI,evictAddress);
                 chiRequestNodeLocalProcessorHandle[chiRequestNodeTxReqFlitHandle.LPID].updateCacheState(evictAddress,chiStateI) /* COMPILE-FIX: updata->update; the method takes (address,state), the tx argument had no slot */;
                    
-                foreach(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i]) begin // COMPILE-FIX: loop variable is i (the body uses [i]); "requester" does not exist here 
+                /*foreach(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i]) begin // COMPILE-FIX: loop variable is i (the body uses [i]); "requester" does not exist here 
                   if(physicalAddress[startingIndex +:(ADDRESSWIDTH-$clog2((pageSize * 1024)))] == chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[i].physicalAddress[startingIndex +:(ADDRESSWIDTH-$clog2((pageSize * 1024)))]) begin // COMPILE-FIX: missing ')' 
                     countIndex=chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle.find_first_index with(item.physicalAddress == physicalAddress);  // COMPILE-FIX: the config is not an array, [requester] removed
                       if(chiRequestNodeAgentConfigHandle.chiRequestNodeSamConfigHandle[countIndex[0]].homeNodeTypeEnumHandle == HNF) begin 
@@ -1090,7 +1038,13 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
                       end 
                       end 
                     end       
-                
+                */
+                if(physicalAddress <normalMemAddressMapEndingAddress) begin 
+                   deviceOrNormal =0;
+                end 
+                else begin
+                   deviceOrNormal =1;
+                end 
                 if(innerReadAllocate==1) begin 
                   std::randomize(chiRequestNodeTxHandle.reqOpcode) with {chiRequestNodeTxHandle.reqOpcode inside {readClean,readShared};};
                   //chiRequestNodeTxHandle.MemAttr // COMPILE-FIX: unfinished statement, commented out
