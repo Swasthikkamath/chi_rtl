@@ -579,7 +579,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
             end 
           end 
          
-          applyRnSam(physicalAddress,((physicalAddress>normalMemAddressMapEndingAddress && physicalAddress <= ioMemAddressMapEndingAddress)?HNI :HNF  ));        
+          applyRnSam(physicalAddress,((physicalAddress>normalMemAddressMapEndingAddress && physicalAddress <= ioAddressMapEndingAddress)?HNI :HNF  ));        
 
           chiRequestNodeTxDataBuffer.put(chiRequestNodeTxHandle);
           // 
