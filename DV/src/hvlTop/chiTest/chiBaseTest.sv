@@ -48,6 +48,7 @@ function void chiBaseTest::setUpRequestNodeConfig();
       `uvm_fatal("uvm_test_top","failed to get Monitor bfm")
     end 
     chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[i].is_active = uvm_active_passive_enum'(UVM_ACTIVE);
+    chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[i].requestNodeTypeEnumHandle = RN_TYPE[i]; // DUT-CONNECT: same type as its fabric port
     chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[i].rnNodeId = arrRnNodeIdQueue.pop_front();
   
     chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[i].requestNodeLocalProcessorConfigHandle = new[chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[i].localProcessorCount];
@@ -234,6 +235,7 @@ function void chiBaseTest::setUpSubordinateNodeConfig();
   foreach(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[i]) begin
     chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[i] = chiSubordinateNodeAgentConfig :: type_id :: create($sformatf("chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[%d]",i));
     chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[i].is_active = uvm_active_passive_enum'(UVM_ACTIVE);
+    chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[i].subordinateNodeTypeEnumHandle = SN_TYPE[i]; // DUT-CONNECT: same type as its fabric port
   end
   //update the tlb base address based on asid 
   chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].mainMemory = 1;

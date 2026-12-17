@@ -6,8 +6,40 @@
 package chiFabricConfigPkg;
   import chiGlobalsPkg::*;
 
-  // ---- Fabric configuration: the RTL default with the DV's widths/counts ----
-  // Default: 4 RN-F, 1 RN-I, 2 SN-F, 1 SN-I, 4 HN-F, 1 HN-I, 1 MN, 3x3 mesh.
+  // ---- Node types: counted from RN_TYPE / SN_TYPE in chiGlobalsPkg --------
+  function automatic int unsigned countRn(requestNodeTypeEnum t);
+    int unsigned n;
+    n = 0;
+    for (int unsigned k = 0; k < NUMOFREQUESTNODE; k++)
+      if (RN_TYPE[k] == t) n++;
+    return n;
+  endfunction
+  function automatic int unsigned countSn(subordinateNodeTypeEnum t);
+    int unsigned n;
+    n = 0;
+    for (int unsigned k = 0; k < NUMOFSUBORDINATENODE; k++)
+      if (SN_TYPE[k] == t) n++;
+    return n;
+  endfunction
+  // Port index of agent a within its own type: the agents of that type
+  // before it. hdlTop wires agent a to that port.
+  function automatic int unsigned rnPortIndex(int unsigned a);
+    int unsigned n;
+    n = 0;
+    for (int unsigned k = 0; k < a; k++)
+      if (RN_TYPE[k] == RN_TYPE[a]) n++;
+    return n;
+  endfunction
+  function automatic int unsigned snPortIndex(int unsigned a);
+    int unsigned n;
+    n = 0;
+    for (int unsigned k = 0; k < a; k++)
+      if (SN_TYPE[k] == SN_TYPE[a]) n++;
+    return n;
+  endfunction
+
+  // ---- Fabric configuration: the RTL default, with every width and node
+  // count taken from chiGlobalsPkg. Change them there, not here.
   function automatic chi_cfg_pkg::chi_cfg_t makeCfg();
     chi_cfg_pkg::chi_cfg_t cfg;
     cfg             = chi_cfg_pkg::CHI_CFG_DEFAULT;
@@ -16,6 +48,11 @@ package chiFabricConfigPkg;
     cfg.dataW       = DW;
     cfg.dataCheckEn = (DataCheck_W != 0);
     cfg.poisonEn    = (Poison_W != 0);
+    cfg.numRnf      = countRn(RNF);
+    cfg.numRnd      = countRn(RND);
+    cfg.numRni      = countRn(RNI);
+    cfg.numSnf      = countSn(SNF);
+    cfg.numSni      = countSn(SNI);
     cfg.numHnf      = numOfHnf;
     cfg.numHni      = numOfHni;
     cfg.numMn       = numOfMn;
@@ -23,6 +60,14 @@ package chiFabricConfigPkg;
     return cfg;
   endfunction
   localparam chi_cfg_pkg::chi_cfg_t FABRIC_CFG = makeCfg();
+
+  // Interface-array sizes for hdlTop: the fabric keeps a one-element port
+  // for a node type configured to 0, so the arrays never have 0 elements.
+  localparam int unsigned RNF_PORTS = (FABRIC_CFG.numRnf > 0) ? FABRIC_CFG.numRnf : 1;
+  localparam int unsigned RND_PORTS = (FABRIC_CFG.numRnd > 0) ? FABRIC_CFG.numRnd : 1;  // 1 = placeholder when there is no RN-D
+  localparam int unsigned RNI_PORTS = (FABRIC_CFG.numRni > 0) ? FABRIC_CFG.numRni : 1;
+  localparam int unsigned SNF_PORTS = (FABRIC_CFG.numSnf > 0) ? FABRIC_CFG.numSnf : 1;
+  localparam int unsigned SNI_PORTS = (FABRIC_CFG.numSni > 0) ? FABRIC_CFG.numSni : 1;
 
   // Every HN-F keeps its memory on SN-F 0 (the DV main memory, subordinate 0).
   localparam int unsigned HNF_TO_SNF [FABRIC_CFG.numHnf-1:0] = '{default:0};

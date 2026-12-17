@@ -20,27 +20,29 @@ module hdlTop;
   // One set of interfaces, shared by the BFMs and the fabric, grouped by the
   // fabric's port type and declared [N-1:0] like its ports.
   chiInterface #(REQ_FLIT_WIDTH, RSP_FLIT_WIDTH, SNP_FLIT_WIDTH, DAT_FLIT_WIDTH)
-    rnfIf [FABRIC_CFG.numRnf-1:0] (clk, reset),
-    rndIf [0:0]                   (clk, reset),   // no RN-D; the port still needs one
-    rniIf [FABRIC_CFG.numRni-1:0] (clk, reset),
-    snfIf [FABRIC_CFG.numSnf-1:0] (clk, reset),
-    sniIf [FABRIC_CFG.numSni-1:0] (clk, reset);
+    rnfIf [RNF_PORTS-1:0] (clk, reset),
+    rndIf [RND_PORTS-1:0] (clk, reset),
+    rniIf [RNI_PORTS-1:0] (clk, reset),
+    snfIf [SNF_PORTS-1:0] (clk, reset),
+    sniIf [SNI_PORTS-1:0] (clk, reset);
 
-  // Request node i -> RN-F i, the last one -> RN-I.
-  // Subordinate node j -> SN-F j, the last one -> SN-I.
+  // Each agent is wired to a port of its own type, RN_TYPE / SN_TYPE in
+  // chiGlobalsPkg: the n-th RNF agent to RN-F port n, and so on.
   generate
     for (genvar i = 0; i < NUMOFREQUESTNODE; i++) begin : rn
-      if (i < FABRIC_CFG.numRnf) begin : rnf
-        chiRequestNodeAgentBfm#(i) chiRequestNodeAgentBfmHandle(rnfIf[i]);
+      if (RN_TYPE[i] == RNF) begin : rnf
+        chiRequestNodeAgentBfm#(i) chiRequestNodeAgentBfmHandle(rnfIf[rnPortIndex(i)]);
+      end else if (RN_TYPE[i] == RND) begin : rnd
+        chiRequestNodeAgentBfm#(i) chiRequestNodeAgentBfmHandle(rndIf[rnPortIndex(i)]);
       end else begin : rni
-        chiRequestNodeAgentBfm#(i) chiRequestNodeAgentBfmHandle(rniIf[i - FABRIC_CFG.numRnf]);
+        chiRequestNodeAgentBfm#(i) chiRequestNodeAgentBfmHandle(rniIf[rnPortIndex(i)]);
       end
     end
     for (genvar j = 0; j < NUMOFSUBORDINATENODE; j++) begin : sn
-      if (j < FABRIC_CFG.numSnf) begin : snf
-        chiSubordinateNodeAgentBfm#(j) chiSubordinateNodeAgentBfmHandle(snfIf[j]);
+      if (SN_TYPE[j] == SNF) begin : snf
+        chiSubordinateNodeAgentBfm#(j) chiSubordinateNodeAgentBfmHandle(snfIf[snPortIndex(j)]);
       end else begin : sni
-        chiSubordinateNodeAgentBfm#(j) chiSubordinateNodeAgentBfmHandle(sniIf[j - FABRIC_CFG.numSnf]);
+        chiSubordinateNodeAgentBfm#(j) chiSubordinateNodeAgentBfmHandle(sniIf[snPortIndex(j)]);
       end
     end
   endgenerate

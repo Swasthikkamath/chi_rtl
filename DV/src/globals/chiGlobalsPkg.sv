@@ -110,6 +110,15 @@ package chiGlobalsPkg;
     SNF,
     SNI
   } subordinateNodeTypeEnum;
+
+  // DUT-CONNECT: the CHI type of every agent, by agent index. This one list
+  // decides the RTL fabric's port counts and which port each agent is wired
+  // to (chiFabricConfigPkg, hdlTop), and chiBaseTest copies it into each
+  // agent config's type field. RN-F has a cache and is snooped; RN-I has no
+  // cache and no snoop channel. SN-F is memory, SN-I is io. The first SNF
+  // agent is the fabric's SN-F 0, where every HN-F sends its memory traffic.
+  parameter requestNodeTypeEnum     RN_TYPE [NUMOFREQUESTNODE]     = '{RNF, RNF, RNF, RNF, RNI};
+  parameter subordinateNodeTypeEnum SN_TYPE [NUMOFSUBORDINATENODE] = '{SNF, SNF, SNI};
  
   typedef enum bit[1:0]{
     HNF,
