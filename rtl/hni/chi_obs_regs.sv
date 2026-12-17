@@ -61,7 +61,7 @@ module chi_obs_regs #(
   input  logic [NUM_REC-1:0] rasCorrected,
   input  logic [NUM_REC-1:0] rasUncorrected,
   input  logic [NUM_REC-1:0][3:0] rasSource,
-  input  logic [NUM_REC-1:0][chi_pkg::CHI_MAX_ADDR_W-1:0] rasAddr,
+  input  logic [NUM_REC-1:0][chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] rasAddr,
   input  logic [NUM_REC-1:0][2:0] rasPas,   // chi_pkg::chi_pas_e
   output logic [NUM_REC-1:0] rasIrq,
   input  logic [NUM_HNF-1:0][chi_hnf_pkg::HNF_PMU_EVENTS-1:0][7:0] pmuCount,

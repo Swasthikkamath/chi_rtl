@@ -112,7 +112,7 @@ module chi_hni_top #(
   output logic idle,
   // Granule Protection Check (chi_gpc), before anything is sent downstream.
   output logic gpcCheckValid,
-  output logic [chi_pkg::CHI_MAX_ADDR_W-1:0] gpcCheckAddr,
+  output logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] gpcCheckAddr,
   output chi_pkg::chi_pas_e gpcCheckPas,
   output logic [chi_cfg_pkg::CHI_NODEID_SLOT_W-1:0] gpcCheckSrcId,
   input  logic gpcCheckDone,

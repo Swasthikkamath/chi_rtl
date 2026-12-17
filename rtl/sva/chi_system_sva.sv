@@ -329,8 +329,8 @@ module chi_cfg_slave_sva #(
   REGION_COMMIT_LEGAL: assert property (
     @(posedge clk) disable iff (!resetn)
     regionUpdate |-> chi_pkg::samRegionLegal(
-                       CFG, chi_pkg::CHI_MAX_ADDR_W'(regionUpdateBase),
-                       chi_pkg::CHI_MAX_ADDR_W'(regionUpdateLimit),
+                       CFG, chi_cfg_pkg::CHI_MAX_ADDR_W'(regionUpdateBase),
+                       chi_cfg_pkg::CHI_MAX_ADDR_W'(regionUpdateLimit),
                        regionUpdateAttributes));
 
   REGION_COMMIT_REFUSED: cover property (

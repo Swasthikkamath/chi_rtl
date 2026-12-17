@@ -102,7 +102,7 @@ module chi_hnf_top #(
   // Granule Protection Check (chi_gpc): every request the Home admits is
   // checked before it starts; done is combinational, fail means NDERR.
   output logic gpcCheckValid,
-  output logic [chi_pkg::CHI_MAX_ADDR_W-1:0] gpcCheckAddr,
+  output logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] gpcCheckAddr,
   output chi_pkg::chi_pas_e gpcCheckPas,
   output logic [chi_cfg_pkg::CHI_NODEID_SLOT_W-1:0] gpcCheckSrcId,
   input  logic gpcCheckDone,
@@ -110,7 +110,7 @@ module chi_hnf_top #(
   // GPT reads for the walker, of lines this HN-F owns, through a tracker
   // reserved for them.
   input  logic gptReadValid,
-  input  logic [chi_pkg::CHI_MAX_ADDR_W-1:0] gptReadAddr,
+  input  logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] gptReadAddr,
   output logic gptReadDone,
   output logic [511:0] gptReadData,
   output logic gptReadError,
@@ -124,7 +124,7 @@ module chi_hnf_top #(
   output logic rasCorrected,
   output logic rasUncorrected,
   output logic [3:0] rasSource,
-  output logic [chi_pkg::CHI_MAX_ADDR_W-1:0] rasAddr,
+  output logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] rasAddr,
   output chi_pkg::chi_pas_e rasPas,
   // PMU: this cycle's count of each event (chi_hnf_pkg::PMU_*).
   output logic [chi_hnf_pkg::HNF_PMU_EVENTS-1:0][7:0] pmuCount,
@@ -731,7 +731,7 @@ module chi_hnf_top #(
   logic dnDatValid;
   logic [TRK_W-1:0] dnDatOwner;
   // GPT walker reads.
-  logic [chi_pkg::CHI_MAX_ADDR_W-1:0] gptAddr;
+  logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] gptAddr;
   logic [511:0] gptBuf;
   logic gptErr;
   // Endpoint Order across HN-Fs.

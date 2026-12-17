@@ -67,7 +67,7 @@ module chi_mn_dvm #(
   // GPT TLBI towards the Granule Protection Check.
   output logic gptInvalidateAll,
   output logic gptInvalidateByPa,
-  output logic [chi_pkg::CHI_MAX_ADDR_W-1:0] gptInvalidateAddr,
+  output logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] gptInvalidateAddr,
   // System coherency (IHI 0050H B15): a node outside the DVM domain gets no
   // new SnpDVMOp, and is idle once none to it is outstanding.
   input  logic [NUM_DVM_NODES-1:0] nodeSnoopable,

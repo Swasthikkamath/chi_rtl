@@ -12,6 +12,7 @@
 ../../../rtl/pkg/chi_pkg.sv
 ../../../rtl/hnf/chi_hnf_pkg.sv
 ../../src/globals/chiGlobalsPkg.sv
+../../src/hdlTop/chiFabricConfigPkg.sv
 ../../src/hvlTop/chiEnv/requesterNode/chiRequestNodePkg.sv
 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodePkg.sv
 ../../src/hvlTop/chiEnv/chiEnvPkg.sv

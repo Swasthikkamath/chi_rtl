@@ -63,27 +63,27 @@ module chi_gpc #(
   output logic PREADY,
   output logic PSLVERR,
   input  logic [NUM_HOMES-1:0] checkValid,
-  input  logic [NUM_HOMES-1:0][chi_pkg::CHI_MAX_ADDR_W-1:0] checkAddr,
+  input  logic [NUM_HOMES-1:0][chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] checkAddr,
   input  chi_pkg::chi_pas_e [NUM_HOMES-1:0] checkPas,
   input  logic [NUM_HOMES-1:0][chi_cfg_pkg::CHI_NODEID_SLOT_W-1:0] checkSrcId,
   output logic [NUM_HOMES-1:0] checkDone,
   output logic [NUM_HOMES-1:0] checkFail,
   output logic [NUM_HNF-1:0] gptReadValid,
-  output logic [chi_pkg::CHI_MAX_ADDR_W-1:0] gptReadAddr,
+  output logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] gptReadAddr,
   input  logic [NUM_HNF-1:0] gptReadDone,
   input  logic [NUM_HNF-1:0][511:0] gptReadData,
   input  logic [NUM_HNF-1:0] gptReadError,
   // GPT cache invalidation carried by DVM.
   input  logic dvmInvalidateAll,
   input  logic dvmInvalidateByPa,
-  input  logic [chi_pkg::CHI_MAX_ADDR_W-1:0] dvmInvalidateAddr,
+  input  logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] dvmInvalidateAddr,
   output logic walking,
   output logic eventFault,
   // RAS (rasEn): a GPT cache entry corrected or found failing this cycle,
   // and the address it covers.
   output logic rasCorrected,
   output logic rasUncorrected,
-  output logic [chi_pkg::CHI_MAX_ADDR_W-1:0] rasAddr
+  output logic [chi_cfg_pkg::CHI_MAX_ADDR_W-1:0] rasAddr
 );
   import chi_cfg_pkg::*;
   import chi_pkg::*;
