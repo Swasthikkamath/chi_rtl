@@ -371,7 +371,10 @@ package chi_hnf_pkg;
 
   // Number of DataID granules (16 bytes each) one DAT packet covers.
   function automatic int unsigned granulesPerBeat(input chi_cfg_t cfg);
-    return datIdStep(cfg);
+    // Self-contained (no calls into other functions): VCS warns
+    // USVS-ACWCFC when an always_comb reaches a function through another one.
+    // Same value as chi_pkg::datIdStep(cfg).
+    return (((cfg.dataW / 8) / 16) == 0) ? 1 : ((cfg.dataW / 8) / 16);
   endfunction
 
   // Granule mask a packet with this DataID fills.
@@ -381,7 +384,11 @@ package chi_hnf_pkg;
   );
     logic [3:0] mask;
     int unsigned step;
-    step = datIdStep(cfg);
+    // Self-contained (no calls into other functions): VCS warns
+    // USVS-ACWCFC when an always_comb reaches a function through another one.
+    step = (cfg.dataW / 8) / 16;          // chi_pkg::datIdStep(cfg)
+    if (step == 0)
+      step = 1;
     mask = '0;
     for (int unsigned g = 0; g < 4; g++)
       if ((g >= int'(dataId)) && (g < (int'(dataId) + step)))
@@ -419,8 +426,22 @@ package chi_hnf_pkg;
     logic [3:0] needed;
     int unsigned step;
     int unsigned base;
-    step = datIdStep(cfg);
-    needed = transferGranules(addr, size);
+    int unsigned bytes;
+    int unsigned first;
+    int unsigned last;
+    // Self-contained (no calls into other functions): VCS warns
+    // USVS-ACWCFC when an always_comb reaches a function through another one.
+    step = (cfg.dataW / 8) / 16;          // chi_pkg::datIdStep(cfg)
+    if (step == 0)
+      step = 1;
+    // transferGranules(addr, size)
+    bytes = 32'd1 << size;
+    first = (32'(addr[5:0]) & ~(bytes - 1)) / 16;
+    last = ((32'(addr[5:0]) & ~(bytes - 1)) + bytes - 1) / 16;
+    needed = '0;
+    for (int unsigned g = 0; g < 4; g++)
+      if ((g >= first) && (g <= last))
+        needed[g] = 1'b1;
     mask = '0;
     for (int unsigned g = 0; g < 4; g++)
       if (needed[g]) begin

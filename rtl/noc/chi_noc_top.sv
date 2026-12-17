@@ -17,8 +17,9 @@ module chi_noc_top #(
   parameter int unsigned OUT_DEPTH = 2,
   parameter logic [chi_cfg_pkg::CHI_MAX_NODEID_W-1:0]
     NODE_IDS [NUM_PORTS-1:0] = '{default: '0},
+  // Cast default: a bare '0 reaches the nodeClass enum member (VCS ENUMASSIGN).
   parameter chi_cfg_pkg::chi_mesh_placement_t
-    PLACEMENTS [NUM_PORTS-1:0] = '{default: '0},
+    PLACEMENTS [NUM_PORTS-1:0] = '{default: chi_cfg_pkg::chi_mesh_placement_t'(0)},
   // Crosspoints, for the flit counts.
   parameter int unsigned NUM_XP_OUT =
     (chi_pkg::numXpOf(CFG) > 0) ? chi_pkg::numXpOf(CFG) : 1

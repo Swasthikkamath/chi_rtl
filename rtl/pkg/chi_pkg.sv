@@ -1311,10 +1311,19 @@ package chi_pkg;
     input logic [CHI_MAX_ADDR_W-1:0] limit,
     input logic [chi_cfg_pkg::CHI_SAM_ATTR_W-1:0] attributes
   );
+    logic [7:0] legalPas;
+    // Self-contained (no calls into other functions): VCS warns
+    // USVS-ACWCFC when an always_comb reaches a function through another one.
+    // legalPas = pasLegalMask(cfg); attributes[11:4] = samAllowedPas(attributes).
+    legalPas = 8'b0000_0011;
+    if (cfg.rmeEn)
+      legalPas[3:2] = 2'b11;
+    if (cfg.rmeEn && cfg.gdiEn)
+      legalPas[5:4] = 2'b11;
     if (!attributes[0])
       return 1'b1;
     return (base <= limit) && (base[5:0] == 6'h00) && (limit[5:0] == 6'h3f)
            && !attributes[1] && (attributes[3:2] != 2'b11)
-           && ((chi_cfg_pkg::samAllowedPas(attributes) & ~pasLegalMask(cfg)) == '0);
+           && ((attributes[11:4] & ~legalPas) == '0);
   endfunction
 endpackage

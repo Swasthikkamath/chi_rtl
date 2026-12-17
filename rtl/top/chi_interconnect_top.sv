@@ -10,8 +10,10 @@ module chi_interconnect_top #(
   // 1 places every node automatically for any population (autoPlacements in
   // chi_pkg); 0 takes PLACEMENTS as given, after validation.
   parameter bit USE_DEFAULT_PLACEMENTS = 1'b1,
+  // The default is cast to the struct: a bare '0 reaches the nodeClass enum
+  // member and VCS warns ENUMASSIGN.
   parameter chi_cfg_pkg::chi_mesh_placement_t
-    PLACEMENTS [NUM_NODES-1:0] = '{default:'0},
+    PLACEMENTS [NUM_NODES-1:0] = '{default:chi_cfg_pkg::chi_mesh_placement_t'(0)},
   // A crossbar's link count grows with the square of its crosspoint count, so
   // elaboration refuses a CROSSBAR wider than this.
   parameter int unsigned XBAR_MAX_XP = 8,
@@ -224,10 +226,13 @@ module chi_interconnect_top #(
     values = REGION_BASE;
     if (USE_DEFAULT_REGIONS) begin
       values = '{default:'0};
-      if (NUM_REGIONS > 1)
-        values[1] = {1'b1, {(CFG.addrW-1){1'b0}}};
-      if (NUM_REGIONS > 2)
-        values[2] = CFG_MMIO_BASE;
+      // Regions 1 and 2 are written through a loop index: a constant index
+      // past a short table is never executed but VCS still warns SIOB.
+      for (int unsigned r = 1; r < NUM_REGIONS; r++)
+        if (r == 1)
+          values[r] = {1'b1, {(CFG.addrW-1){1'b0}}};
+        else if (r == 2)
+          values[r] = CFG_MMIO_BASE;
     end
     return values;
   endfunction
@@ -238,10 +243,11 @@ module chi_interconnect_top #(
     if (USE_DEFAULT_REGIONS) begin
       values = '{default:'0};
       values[0] = {1'b0, {(CFG.addrW-1){1'b1}}};
-      if (NUM_REGIONS > 1)
-        values[1] = CFG_MMIO_BASE - 1'b1;
-      if (NUM_REGIONS > 2)
-        values[2] = {CFG.addrW{1'b1}};
+      for (int unsigned r = 1; r < NUM_REGIONS; r++)   // loop index: see makeRegionBase
+        if (r == 1)
+          values[r] = CFG_MMIO_BASE - 1'b1;
+        else if (r == 2)
+          values[r] = {CFG.addrW{1'b1}};
     end
     return values;
   endfunction
@@ -253,10 +259,9 @@ module chi_interconnect_top #(
     values = REGION_TARGET;
     if (USE_DEFAULT_REGIONS) begin
       values = '{default:'0};
-      if ((NUM_REGIONS > 1) && (CFG.numHni > 0))
-        values[1] = ids[OFF_HNI];
-      if ((NUM_REGIONS > 2) && (CFG.numHni > 0))
-        values[2] = ids[OFF_HNI];
+      for (int unsigned r = 1; r < NUM_REGIONS; r++)   // loop index: see makeRegionBase
+        if (((r == 1) || (r == 2)) && (CFG.numHni > 0))
+          values[r] = ids[OFF_HNI];
     end
     return values;
   endfunction
@@ -273,10 +278,11 @@ module chi_interconnect_top #(
       // supports; the configuration window admits only Root with RME and
       // only Secure without it.
       values[0] = samAttributes(SAM_REGION_HNF_HASH, pasLegalMask(CFG), 1'b1);
-      if (NUM_REGIONS > 1)
-        values[1] = samAttributes(SAM_REGION_DIRECT, pasLegalMask(CFG), 1'b1);
-      if (NUM_REGIONS > 2)
-        values[2] = samAttributes(SAM_REGION_MMIO, MMIO_PAS_MASK, 1'b1);
+      for (int unsigned r = 1; r < NUM_REGIONS; r++)   // loop index: see makeRegionBase
+        if (r == 1)
+          values[r] = samAttributes(SAM_REGION_DIRECT, pasLegalMask(CFG), 1'b1);
+        else if (r == 2)
+          values[r] = samAttributes(SAM_REGION_MMIO, MMIO_PAS_MASK, 1'b1);
     end
     return values;
   endfunction
