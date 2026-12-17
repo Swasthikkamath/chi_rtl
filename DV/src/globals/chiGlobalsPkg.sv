@@ -15,7 +15,7 @@ package chiGlobalsPkg;
 
   parameter int NUMOFHOMENODE =  numOfHni + numOfHnf + numOfMn;
   
-  parameter int ADDRESSWIDTH = 44;
+  parameter int ADDRESSWIDTH = 48;
   
   parameter int MAXGRANULESIZE= 6;
   // SIM-FIX: MAXGRANULESIZE is log2 of the line size in bytes (6 -> 64 B), but it
@@ -63,16 +63,23 @@ package chiGlobalsPkg;
 
   localparam int DataCheck_Width = (DataCheck_W == 0)? 1: DW/8;
   localparam int Poison_Width = (Poison_W == 0)? 1: DW/64; 
- 
+  parameter numOfProcess = 10; 
   parameter int pageSize = 4;//interms of kb
 
   parameter int level = (ADDRESSWIDTH - ($clog2(pageSize * 1024)))/($clog2(((pageSize * 1024)/8)));
   
-  parameter longint ioAddressMapStartingAddress = 0;
+  parameter longint normalMemAddressMapStartingAddress=0;
 
-  parameter longint ioAddressMapEndingAddress = 'd 1048576;
+  parameter longint normalMemAddressMapEndingAddress = ((1<<20)*numOfProcess)-1; // or simple use (2**20)-1
+  
+  parameter longint ioAddressMapStartingAddress = (1<<20)*numOfProcess; //better to specify in hex  //32bit 
 
-  parameter numOfProcess = 2;
+  parameter longint ioAddressMapEndingAddress = ioAddressMapStartingAddress + ((1<<20)*numOfProcess)-1;
+
+  parameter longint tlbAddressMapStartingAddress = ioAddressMapEndingAddress +1;
+
+  parameter longint tlbAddressMapEndingAddress = ioAddressMapStartingAddress + ((normalMemAddressMapEndingAddress-normalMemAddressMapStartingAddress)+(ioAddressMapEndingAddress-ioAddressMapStartingAddress))*numOfProcess;
+
   typedef enum bit[2:0]{
     secure,
     nonSecure,
@@ -157,7 +164,7 @@ package chiGlobalsPkg;
     bit[ADDRESSWIDTH-1:0]startAddress;
     bit[ADDRESSWIDTH-1:0]endAddress;
     tlbConfigStruct tlbConfigStructHandle;
-    longint walkerLevelAddress[longint][level][$];
+    longint walkerLevelAddress[numOfProcess][longint][level];
   }addressRangeTlbInfoStruct;
 
   // 10  (50)

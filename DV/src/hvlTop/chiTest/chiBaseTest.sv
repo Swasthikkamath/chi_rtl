@@ -6,8 +6,10 @@ class chiBaseTest extends uvm_test;
   `uvm_component_utils(chiBaseTest)
   chiEnv chiEnvHandle;
   chiEnvConfig chiEnvConfigHandle;
-  longint levelIntermidiateAddress[][longint];
-  longint pageStartingAddress[$];
+//  longint levelIntermidiateAddress[][longint];
+  longint normalMemoryPageStartingAddress[$];
+  longint ioMemoryPageStartingAddress[$];
+  longint tlbPageStartingAddress[$];
   int arrRnNodeIdQueue[$] = '{'h280,'h 301,'h 482, 'h143, 'h244};
   extern function new(string name="chiBaseTest",uvm_component parent=null);
   extern virtual function void build_phase(uvm_phase phase);
@@ -20,6 +22,7 @@ class chiBaseTest extends uvm_test;
   extern virtual function void setUpStartingAddress();
   extern virtual function void setUpAsidBaseAddress();
   extern virtual function void setUpWalkerAddress();
+  extern function automatic void dump_tlb_walker_map(string fname = "tlbAddressWalkerAddressMap.txt" );
 endclass
 function chiBaseTest::new(string name="chiBaseTest",uvm_component parent=null);
   super.new(name,parent);
@@ -75,24 +78,32 @@ function void chiBaseTest::setUpRequestNodeConfig();
 endfunction
 
 function void chiBaseTest :: setUpStartingAddress();
-  for(int i=ioAddressMapStartingAddress ; i<=ioAddressMapEndingAddress; i += (pageSize *1024) )begin 
+  for(int i=normalMemAddressMapStartingAddress ; i<=tlbAddressMapEndingAddress; i += (pageSize *1024) )begin 
     if(i % (pageSize*1024) !=0) begin
       automatic int quotient;
       quotient = i /(pageSize*1024);
       i = (quotient +1) *(pageSize * 1024);
     end 
-    pageStartingAddress.push_back(i);
+    if(i<normalMemAddressMapEndingAddress) begin
+      normalMemoryPageStartingAddress.push_back(i); //default 256*2 num of page address //2 num of process 
+    end 
+    else if(i<ioAddressMapEndingAddress) begin 
+      ioMemoryPageStartingAddress.push_back(i); //512 page address 
+    end 
+    else begin 
+      tlbPageStartingAddress.push_back(i); //(512 +512) *2 
+    end 
   end 
 endfunction 
 
 function void chiBaseTest :: setUpAsidBaseAddress();
   for(int subordinate=0;subordinate < chiEnvConfigHandle.numOfSubordinateNode ; subordinate++)begin
     if(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].mainMemory ==1) begin 
-      std::randomize(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress) with{foreach(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process1])chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process1] inside{pageStartingAddress};};
-      for(int i=0 ; i < pageStartingAddress.size() ;i++) begin 
+      std::randomize(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress) with{foreach(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process1])chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process1] inside{tlbPageStartingAddress};};
+      for(int i=0 ; i < tlbPageStartingAddress.size() ;i++) begin 
         for(int j=0;j<numOfProcess;j++) begin 
-          if(pageStartingAddress[i] == chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[j])begin 
-            pageStartingAddress.delete(i);
+          if(tlbPageStartingAddress[i] == chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[j])begin 
+            tlbPageStartingAddress.delete(i);
             //break;
           end 
         end 
@@ -105,17 +116,19 @@ function void chiBaseTest:: setUpWalkerAddress();
   foreach(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate]) begin 
     if(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].mainMemory == 1) begin
       for(int process=0; process<numOfProcess ; process++) begin 
-        foreach(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo]) begin 
-          for(int address=chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].startAddress ; address <= chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].endAddress ; address += 8)begin 
+        longint levelIntermidiateAddress[][longint];
+        levelIntermidiateAddress = new[level];
+        foreach(chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo]) begin  //only 1 set (0 to 1MB  by default )  
+          for(int address=chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].startAddress ; address <= chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].endAddress ; address += pageSize*1024)begin  
             static int count;
             automatic longint partSelectIndex;
             automatic longint levelIndex;
             automatic int quotient;
 
             count++;
-             if(address % 8 != 0) begin 
-               quotient = address/8;
-               address = (quotient +1) * 8;
+             if(address % (pageSize*1024) != 0) begin 
+               quotient = address/(pageSize*1024);
+               address = (quotient +1) * (pageSize*1024);
              end 
 
             for(int levels =0 ; levels<level ; levels++) begin 
@@ -136,28 +149,57 @@ function void chiBaseTest:: setUpWalkerAddress();
                 partSelect[j] = address[i];
               end 
 
+              partSelectIndex = partSelectIndex - ($clog2(( pageSize* 1024  )/8)); //47 38 
+              
               if(levels ==0) begin 
                 levelIndex = chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].programBasedBaseAddress[process];
-                levelIndex = levelIndex + ((partSelect-1)* 8);  // 3040 
+                levelIndex = levelIndex + ((partSelect)* 8);  // 0 to 
               end 
               else begin 
                 levelIndex = levelIntermidiateAddress[levels-1][levelIndex];  
-                levelIndex = levelIndex + ((partSelect-1)* 8);  
+                levelIndex = levelIndex + ((partSelect)* 8);  
               end 
               if(levelIntermidiateAddress[levels].exists(levelIndex)) begin  //0 1 ( level 1, level2 , level 3 , level 4 )
                 localAddress = levelIntermidiateAddress[levels][levelIndex];
               end 
-              else begin 
-                std::randomize(localAddress) with{localAddress inside{pageStartingAddress};}; //7000
-                for(int i=0 ;i < pageStartingAddress.size();i++) begin 
-                  if(pageStartingAddress[i] == localAddress)begin 
-                    pageStartingAddress.delete(i);
-                    break;
+              else begin
+                if(levels != level-1) begin 
+                  std::randomize(localAddress) with{localAddress inside{tlbPageStartingAddress};}; //7000
+                  for(int i=0 ;i < tlbPageStartingAddress.size();i++) begin 
+                    if(tlbPageStartingAddress[i] == localAddress)begin 
+                      tlbPageStartingAddress.delete(i);
+                      break;
+                    end
                   end
-                end
-                levelIntermidiateAddress[levels][levelIndex] = localAddress; 
+                  levelIntermidiateAddress[levels][levelIndex] = localAddress; 
+                end 
+                else begin //normal or io 
+                  automatic int startingIndex;
+                  startingIndex = (chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].tlbConfigStructHandle.ATTRINDX) * 8;
+                  mairbyte = MAIR[startingIndex +: 8];
+                  if(mairbyte[7:4] == 0)begin 
+                    std::randomize(localAddress) with{localAddress inside{ioMemoryPageStartingAddress};};
+                    for(int i=0 ;i < ioMemoryPageStartingAddress.size();i++) begin 
+                      if(ioMemoryPageStartingAddress[i] == localAddress)begin 
+                        ioMemoryPageStartingAddress.delete(i);
+                        break;
+                      end
+                    end
+                    levelIntermidiateAddress[levels][levelIndex] = localAddress;
+                  end 
+                  else begin 
+                    std::randomize(localAddress) with{localAddress inside{normalMemoryPageStartingAddress};};
+                    for(int i=0 ;i < normalMemoryPageStartingAddress.size();i++) begin 
+                      if(normalMemoryPageStartingAddress[i] == localAddress)begin 
+                        normalMemoryPageStartingAddress.delete(i);
+                        break;
+                      end
+                    end
+                    levelIntermidiateAddress[levels][levelIndex] = localAddress;
+                  end 
+                end 
               end 
-              chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].walkerLevelAddress[address][levels].push_back(localAddress);
+              chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[subordinate].addressRangeTlbInfoStructHandle[tlbInfo].walkerLevelAddress[process][address][levels] = localAddress;
               for(int requester=0;requester<chiEnvConfigHandle.numOfRequestNode ; requester++) begin 
                 automatic int startingIndex;
                 chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle = new[count](chiEnvConfigHandle.chiRequestNodeAgentConfigHandle[requester].chiRequestNodeSamConfigHandle);
@@ -189,11 +231,14 @@ function void chiBaseTest::setUpSubordinateNodeConfig();
   //update the tlb base address based on asid 
   chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].mainMemory = 1;
   setUpAsidBaseAddress();
-  chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].numOfTlbInfo = 2;
+  chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].numOfTlbInfo = 3;
   chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].addressRangeTlbInfoStructHandle = new[chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].numOfTlbInfo]; //now user can specify the shareability(which address rannge is snoopable and which is not using this config property )
  //below is basic level address map done if needed user can override this config before sequence is called or override in build phase 
  // each agent config
-   
+  //chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].addressRangeTlbInfoStructHandle[0] = '{startAddress:0,endAddress:((1<<20)/2)-1,tlbConfigStructHandle:'{PBHA:0,DBM:0,TYPE:0,NS:1,NG:1,ATTRINDX:3,SH:2,VALID:1,reserved1:0,reserved2:0,reserved3:0,reserved4:0,reserved5:0},walkerLevelAddress:'{0:'{default:'{level{0}}},1:'{default:'{level{0}}}    }};
+  chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].addressRangeTlbInfoStructHandle[0] = '{startAddress:0,endAddress:((1<<20)/2)-1,tlbConfigStructHandle:'{PBHA:0,DBM:0,TYPE:0,NS:1,NG:1,ATTRINDX:3,SH:2,VALID:1,reserved1:0,reserved2:0,reserved3:0,reserved4:0,reserved5:0},walkerLevelAddress:'{ numOfProcess{'{default:'{level{0}}}}}};
+  chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].addressRangeTlbInfoStructHandle[1] = '{startAddress:((1<<20)/2),endAddress:(1<<20)-1,tlbConfigStructHandle:'{PBHA:0,DBM:0,TYPE:0,NS:0,NG:1,ATTRINDX:5,SH:2,VALID:1,reserved1:0,reserved2:0,reserved3:0,reserved4:0,reserved5:0},walkerLevelAddress:'{numOfProcess{'{default:'{level{0}}}}}};
+  chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].addressRangeTlbInfoStructHandle[2] = '{startAddress:(1<<20),endAddress:(1<<20)*2,tlbConfigStructHandle:'{PBHA:0,DBM:0,TYPE:0,NS:0,NG:1,ATTRINDX:0,SH:0,VALID:1,reserved1:0,reserved2:0,reserved3:0,reserved4:0,reserved5:0},walkerLevelAddress:'{numOfProcess{'{default:'{level{0}}}}}};
 endfunction
 
 function void chiBaseTest::setUpEnvConfig();
@@ -203,11 +248,13 @@ function void chiBaseTest::setUpEnvConfig();
   setUpSubordinateNodeConfig();
   setUpRequestNodeConfig();
   setUpWalkerAddress();
+  dump_tlb_walker_map("tlbAddressWalkerAddressMap.txt");  
+//$display("hey life depends on this %p",chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[0].addressRangeTlbInfoStructHandle[0]);
 endfunction 
 
 function void chiBaseTest::build_phase(uvm_phase phase);
   super.build_phase(phase);
-  levelIntermidiateAddress = new[level];
+  //levelIntermidiateAddress = new[level];
   setUpEnvConfig();
   uvm_config_db#(chiEnvConfig) :: set(this,"chiEnvHandle","chiEnvConfigHandle",chiEnvConfigHandle);
   chiEnvHandle = chiEnv :: type_id :: create("chiEnvHandle",this);
@@ -216,6 +263,68 @@ endfunction
 function void chiBaseTest::end_of_elaboration_phase(uvm_phase phase);
   uvm_root::get().print_topology();
 endfunction 
+
+// Put this in the same scope as walkerLevelAddress (module or class).
+// numOfProcess and level must be constants (parameter/localparam).
+
+function void chiBaseTest::dump_tlb_walker_map(string fname = "tlbAddressWalkerAddressMap.txt");
+  int     fd;
+  longint key;
+  string  sep;
+  chiSubordinateNodeAgentConfig sub;
+
+  fd = $fopen(fname, "w");
+  if (fd == 0) begin
+    `uvm_error(get_type_name(), $sformatf("Cannot open %s", fname))
+    return;
+  end
+
+  sep = {18{"-"}};
+  for (int l = 0; l < level; l++)
+    sep = {sep, "-+-", {18{"-"}}};
+
+  $fdisplay(fd, "TLB Address Walker Address Map");
+  $fdisplay(fd, "Processes: %0d  Levels: %0d\n", numOfProcess, level);
+
+  foreach (chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[s]) begin
+    sub = chiEnvConfigHandle.chiSubordinateNodeAgentConfigHandle[s];
+    if (sub.mainMemory != 1) continue;
+
+    foreach (sub.addressRangeTlbInfoStructHandle[t]) begin
+      $fdisplay(fd, "#### Subordinate %0d | TLB range %0d : 0x%h - 0x%h ####\n", s, t,
+                sub.addressRangeTlbInfoStructHandle[t].startAddress,
+                sub.addressRangeTlbInfoStructHandle[t].endAddress);
+
+      for (int p = 0; p < numOfProcess; p++) begin
+        $fdisplay(fd, "==================== Process %0d (%0d entries) ====================",
+                  p, sub.addressRangeTlbInfoStructHandle[t].walkerLevelAddress[p].num());
+
+        if (sub.addressRangeTlbInfoStructHandle[t].walkerLevelAddress[p].num() == 0) begin
+          $fdisplay(fd, "  <no entries>\n");
+          continue;
+        end
+
+        $fwrite(fd, "%18s", "VA");
+        for (int l = 0; l < level; l++)
+          $fwrite(fd, " | %18s", $sformatf("Level %0d", l));
+        $fwrite(fd, "\n%s\n", sep);
+
+        if (sub.addressRangeTlbInfoStructHandle[t].walkerLevelAddress[p].first(key)) begin
+          do begin
+            $fwrite(fd, "0x%h", key);
+            for (int l = 0; l < level; l++)
+              $fwrite(fd, " | 0x%h", sub.addressRangeTlbInfoStructHandle[t].walkerLevelAddress[p][key][l]);
+            $fwrite(fd, "\n");
+          end while (sub.addressRangeTlbInfoStructHandle[t].walkerLevelAddress[p].next(key));
+        end
+        $fwrite(fd, "%s\n\n", sep);
+      end
+    end
+  end
+
+  $fclose(fd);
+  `uvm_info(get_type_name(), $sformatf("Address map written to %s", fname), UVM_LOW)
+endfunction
 
 task chiBaseTest::run_phase(uvm_phase phase);
   chiVirtualBaseSequence chiVirtualBaseSequenceHandle; // SIM-FIX: nothing was started, so the test ended at time 0
