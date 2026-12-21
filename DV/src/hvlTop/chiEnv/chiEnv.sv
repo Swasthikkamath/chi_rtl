@@ -27,6 +27,7 @@ function void chiEnv::build_phase(uvm_phase phase);
  
   if(chiEnvConfigHandle.hasScoreboard==1) begin 
     chiScoreboardHandle = chiScoreboard :: type_id :: create("chiScoreboardHandle",this);
+    uvm_config_db#(chiEnvConfig) :: set(this,"chiScoreboardHandle","chiEnvConfigHandle",chiEnvConfigHandle);
   end 
   chiVirtualSequencerHandle = chiVirtualSequencer :: type_id :: create("virtual sequencer handle",this);
   foreach(chiRequestNodeAgentHandle[i]) begin 

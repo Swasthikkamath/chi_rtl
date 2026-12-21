@@ -353,13 +353,15 @@ endfunction
 
 function bit chiRequestNodeDriverProxy::checkForCreditReserve(channelNameEnum channelNameEnumHandle);
    for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
-    for(int j=0;j<NUM_RP_SNP;j++) begin 
+     for(int j=0;j<NUM_RP_SNP;j++) begin 
+       if(channelNameEnumHandle == txReq || channelNameEnumHandle == rxSnp || (!(channelNameEnumHandle inside{txReq,rxSnp}) && j==0)) begin  
         if(creditReserve[channelNameEnumHandle][j].exists(i)==1) begin // COMPILE-FIX (sim): indices swapped, as in checkForCreditAvailability
           continue;
         end 
         else begin 
           return 1;
         end 
+       end 
     end 
   end 
   return 0; // COMPILE-FIX: missing ';'
@@ -1477,7 +1479,7 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
               int resourcePlane;
               chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("respTx");
               rxRespThread = process::self;
-              if(creditReserve[rxResp][0].exists(0)==0) begin
+              if(checkForCreditReserve(rxResp)==0) begin //full credit
                 rxRespThread.suspend();
               end 
               chiRxRespChannelSemaphore.get(1);
