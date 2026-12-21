@@ -1458,14 +1458,19 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
           fork
             begin 
               respLcrdDistribution = process::self;
+              $display("rod");
               if(checkForCreditReserve(rxResp)==0) begin
+                $display("hey suspending %p",creditReserve[rxResp][0]);
                 respLcrdDistribution.suspend();
               end 
               chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveLcrd(numOfCyclesPerCreditRelease); // COMPILE-FIX: SnpDriveLcrd needs a resource plane; this is the RSP credit thread
               for(int i=0; i<15;i++)begin
-                if(creditReserve[rxResp][0].exists(i)==0)
+                if(creditReserve[rxResp][0].exists(i)==0) begin 
                   creditReserve[rxResp][0][i]=1; // SIM-FIX: was [rxSnp]; the RX RSP thread waits on [rxResp], so it never rand
+                  break;
+                end 
               end
+              $display("i am sending lcrdn no issues %p",creditReserve[rxResp][0]);
               if(rxRespThread.status ==process::SUSPENDED) begin 
                 rxRespThread.resume();
               end 
@@ -1489,11 +1494,11 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
               chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle);
               chiRxRespChannelSemaphore.put(1);
 
-              creditReserve[rxResp][0].delete(0); // SIM-FIX: was [rxSnp]; this consumes the RSP credit
+              //creditReserve[rxResp][0].delete(0); // SIM-FIX: was [rxSnp]; this consumes the RSP credit
               chiRequestNodeSeqItemConverter::toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
               chiRespQueue.push_back(chiRequestNodeTxHandle); // SIM-FIX: nothing ever filled chiRespQueue, so every pop_front after await() got null
               if(respLcrdDistribution.status == process::SUSPENDED) begin 
-                respLcrdDistribution.resume();
+             //   respLcrdDistribution.resume();
             end 
             end // COMPILE-FIX: the thread's "begin" was never closed
           join
