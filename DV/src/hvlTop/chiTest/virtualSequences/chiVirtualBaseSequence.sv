@@ -69,6 +69,7 @@ task chiVirtualBaseSequence::body();
       //have wait state for number of count to be equal to (num of reads
       //+ writes)
       wait fork; // SIM-FIX: return only when every RN sequence has finished
+      #1000;
     end 
 
     begin 

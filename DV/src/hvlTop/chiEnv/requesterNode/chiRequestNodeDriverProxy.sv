@@ -1458,11 +1458,14 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
           fork
             begin 
               respLcrdDistribution = process::self;
-              if(creditReserve[rxResp][0].exists(0)==1) begin
+              if(checkForCreditReserve(rxResp)==0) begin
                 respLcrdDistribution.suspend();
               end 
               chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveLcrd(numOfCyclesPerCreditRelease); // COMPILE-FIX: SnpDriveLcrd needs a resource plane; this is the RSP credit thread
-              creditReserve[rxResp][0][0]=1; // SIM-FIX: was [rxSnp]; the RX RSP thread waits on [rxResp], so it never ran
+              for(int i=0; i<15;i++)begin
+                if(creditReserve[rxResp][0].exists(i)==0)
+                  creditReserve[rxResp][0][i]=1; // SIM-FIX: was [rxSnp]; the RX RSP thread waits on [rxResp], so it never rand
+              end
               if(rxRespThread.status ==process::SUSPENDED) begin 
                 rxRespThread.resume();
               end 
