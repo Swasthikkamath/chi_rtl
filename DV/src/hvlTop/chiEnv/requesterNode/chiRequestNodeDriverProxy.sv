@@ -36,6 +36,14 @@ class chiRequestNodeDriverProxy extends uvm_driver#(chiRequestNodeTx);
   chiStateEnum snpDirectory[int][int][longint]; // COMPILE-FIX: [set][tag] named no type; set is an int and tag a longint in updateSnpDirectory
   chiRequestNodeTx chiRespQueue[$]; 
   bit creditReserve[channelNameEnum][NUM_RP_SNP][int]; //can use if is_exist to determine credit is given or not 
+  typedef uvm_tlm_fifo#(int) reserveFifoType; //can hold upto 15 credits we need something blocking as process aint workign 
+
+  reserveFifoType txReqFifo[NUM_RP_REQ];
+
+  reserveFifoType rxSnpFifo[NUM_RP_SNP];
+
+  reserveFifoType rxDataFifo,rxRespFifo,txDataFifo,txRespFifo;
+
   extern function new(string name="chiRequestNodeDriverProxy",uvm_component parent=null);
   extern virtual function void build_phase(uvm_phase phase);
   extern virtual task run_phase(uvm_phase phase);
@@ -334,7 +342,7 @@ function void chiRequestNodeDriverProxy :: updateSnpDirectory(chiRequestNodeTx c
 endfunction 
 
 function bit chiRequestNodeDriverProxy :: checkForCreditAvailability(channelNameEnum channelNameEnumHandle); //use for req and resp 
-  for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
+  /*for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
     for(int j=0;j<NUM_RP_SNP;j++) begin 
         // COMPILE-FIX (sim): was [..][i].exists(j). The middle dimension is the resource
         // plane, size NUM_RP_SNP, so i up to 14 indexed out of bounds; every other
@@ -348,23 +356,99 @@ function bit chiRequestNodeDriverProxy :: checkForCreditAvailability(channelName
     end 
   end 
   return 0; // COMPILE-FIX: missing ';'
+*/
+  if(channelNameEnumHandle == txReq || channelNameEnumHandle == rxSnp) begin
+      if(channelNameEnumHandle == txReq) begin 
+        for(int resourcePlane =0;resourcePlane < NUM_RP_REQ;resourcePlane++) begin 
+          if(txReqFifo[resourcePlane].used()>0) begin 
+            return 1;
+          end 
+        end 
+      end 
+      else if(channelNameEnumHandle == rxSnp) begin 
+        for(int resourcePlane =0;resourcePlane < NUM_RP_SNP;resourcePlane++) begin
+          if(rxSnpFifo[resourcePlane].used>0)begin
+            return 1;
+          end 
+        end 
+      end 
+  end 
+  else begin
+    if(channelNameEnumHandle == txData) begin 
+      if(txDataFifo.used()>0) begin 
+        return 1;
+      end 
+    end 
+    else if (channelNameEnumHandle == txResp) begin 
+      if(txRespFifo.used()>0) begin
+        return 1;
+      end 
+    end 
+    else if (channelNameEnumHandle == rxData) begin 
+      if(rxDataFifo.used()>0) begin
+        return 1;
+      end 
+    end 
+    else if (channelNameEnumHandle == rxResp) begin
+      if(rxDataFifo.used()>0) begin
+        return 1;
+      end 
+    end 
+  end 
 
+  return 0;
 endfunction 
 
 function bit chiRequestNodeDriverProxy::checkForCreditReserve(channelNameEnum channelNameEnumHandle);
-   for(int i=0; i< 15;i++)begin  //0th index checked for all rp's to provide fair chance for all resource plane 
-     for(int j=0;j<NUM_RP_SNP;j++) begin 
-       if(channelNameEnumHandle == txReq || channelNameEnumHandle == rxSnp || (!(channelNameEnumHandle inside{txReq,rxSnp}) && j==0)) begin  
-        if(creditReserve[channelNameEnumHandle][j].exists(i)==1) begin // COMPILE-FIX (sim): indices swapped, as in checkForCreditAvailability
-          continue;
+  if(channelNameEnumHandle == txReq || channelNameEnumHandle == rxSnp) begin
+      if(channelNameEnumHandle == txReq) begin
+        int counter;
+        for(int resourcePlane =0;resourcePlane < NUM_RP_REQ;resourcePlane++) begin 
+          if(txReqFifo[resourcePlane].used()== NUM_OF_CREDIT) begin 
+            counter++;
+          end 
         end 
-        else begin 
-          return 1;
+        if(counter==NUM_RP_REQ) begin 
+          return 0;
         end 
-       end 
+      end 
+      else if(channelNameEnumHandle == rxSnp) begin 
+        int count;
+        for(int resourcePlane =0;resourcePlane < NUM_RP_SNP;resourcePlane++) begin
+          if(rxSnpFifo[resourcePlane].used() == NUM_OF_CREDIT)begin
+            count++;
+          end 
+        end 
+        if(count == NUM_RP_SNP) begin 
+          return 0;
+        end 
+      end 
+  end 
+  else begin
+    if(channelNameEnumHandle == txData) begin 
+      if(txDataFifo.used() ==  NUM_OF_CREDIT) begin 
+        return 0;
+      end 
+    end 
+    else if (channelNameEnumHandle == txResp) begin 
+      if(txRespFifo.used()==  NUM_OF_CREDIT) begin
+        return 0;
+      end 
+    end 
+    else if (channelNameEnumHandle == rxData) begin 
+      if(rxDataFifo.used()==  NUM_OF_CREDIT) begin
+        return 0;
+      end 
+    end 
+    else if (channelNameEnumHandle == rxResp) begin
+      if(rxRespFifo.used() ==NUM_OF_CREDIT) begin
+        return 0;
+      end 
     end 
   end 
-  return 0; // COMPILE-FIX: missing ';'
+
+
+  return 1; // COMPILE-FIX: missing ';'
 endfunction 
 
 function void chiRequestNodeDriverProxy :: constructSequenceItemHandle(chiRequestNodeTx chiRequestNodeTxHandle,longint address,bit evict,bit needAuthority,bit writeMiss,bit[1:0] writeThrough); 
@@ -511,6 +595,19 @@ function void chiRequestNodeDriverProxy::build_phase(uvm_phase phase);
   chiRxSnpChannelSemaphore  = new(1);
   chiRxDatChannelSemaphore  = new(1);
   chiRxRespChannelSemaphore = new(1);
+  rxRespFifo = new("rxfifo",this,15);
+  rxDataFifo = new("rxdatafifo",this,15);
+  for(int i=0;i<NUM_RP_SNP;i++) begin 
+    rxSnpFifo[i] = new($sformatf("rx snp fifo %d",i),this,15);
+  end 
+
+  for(int i=0;i<NUM_RP_REQ;i++) begin 
+    txReqFifo[i] = new($sformatf("tx req fifo %d",i),this,15);
+  end 
+  txDataFifo = new("tx data fifo",this,15);
+  txRespFifo = new("tx resp fifo",this,15);
+
+
 endfunction 
 
 task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
@@ -1457,20 +1554,18 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
         forever begin
           fork
             begin 
-              respLcrdDistribution = process::self;
-              $display("rod");
+              int credit;
+              $display($time,"thread created");
+
+            //  respLcrdDistribution = process::self;
               if(checkForCreditReserve(rxResp)==0) begin
                 $display("hey suspending %p",creditReserve[rxResp][0]);
-                respLcrdDistribution.suspend();
+                rxRespFifo.put(credit);
               end 
+
               chiRequestNodeDriverBfmHandle.chiRequestNodeRespDriveLcrd(numOfCyclesPerCreditRelease); // COMPILE-FIX: SnpDriveLcrd needs a resource plane; this is the RSP credit thread
-              for(int i=0; i<15;i++)begin
-                if(creditReserve[rxResp][0].exists(i)==0) begin 
-                  creditReserve[rxResp][0][i]=1; // SIM-FIX: was [rxSnp]; the RX RSP thread waits on [rxResp], so it never rand
-                  break;
-                end 
-              end
-              $display("i am sending lcrdn no issues %p",creditReserve[rxResp][0]);
+              rxRespFifo.put(1); // SIM-FIX: was [rxSnp]; the RX RSP thread waits on [rxResp], so it never rand
+              $display($time,"i am sending lcrdn no issues  used is %d",rxRespFifo.used);
               if(rxRespThread.status ==process::SUSPENDED) begin 
                 rxRespThread.resume();
               end 
@@ -1485,21 +1580,23 @@ task chiRequestNodeDriverProxy::run_phase(uvm_phase phase);
               chiStruct chiStructHandle;
               chiRequestNodeTx chiRequestNodeTxHandle;
               int resourcePlane;
+              int credit;
               chiRequestNodeTxHandle = chiRequestNodeTx :: type_id :: create("respTx");
               rxRespThread = process::self;
-              if(checkForCreditReserve(rxResp)==0) begin //full credit
-                rxRespThread.suspend();
+              if(checkForCreditAvailability(rxResp) ==0) begin //full credit
+                rxRespFifo.peek(credit);
               end 
               chiRxRespChannelSemaphore.get(1);
               chiRequestNodeDriverBfmHandle.chiRequestNodeRespGetFlit(chiStructHandle);
               chiRxRespChannelSemaphore.put(1);
 
+              rxRespFifo.get(credit);
               //creditReserve[rxResp][0].delete(0); // SIM-FIX: was [rxSnp]; this consumes the RSP credit
               chiRequestNodeSeqItemConverter::toClassRespFlit(chiStructHandle,chiRequestNodeTxHandle);
               chiRespQueue.push_back(chiRequestNodeTxHandle); // SIM-FIX: nothing ever filled chiRespQueue, so every pop_front after await() got null
               if(respLcrdDistribution.status == process::SUSPENDED) begin 
              //   respLcrdDistribution.resume();
-            end 
+              end 
             end // COMPILE-FIX: the thread's "begin" was never closed
           join
         end 
