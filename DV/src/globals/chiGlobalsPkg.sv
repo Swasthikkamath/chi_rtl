@@ -84,6 +84,10 @@ package chiGlobalsPkg;
   parameter longint tlbAddressMapStartingAddress = ioAddressMapEndingAddress +1;
 
   parameter longint tlbAddressMapEndingAddress = ioAddressMapStartingAddress + ((normalMemAddressMapEndingAddress-normalMemAddressMapStartingAddress)+(ioAddressMapEndingAddress-ioAddressMapStartingAddress))*numOfProcess;
+  
+  parameter int BUFFER_DEPTH = 16;
+  
+  parameter int MAX_LCREDIT = 15;
 
   typedef enum bit[2:0]{
     secure,
@@ -297,6 +301,14 @@ package chiGlobalsPkg;
     writeBackFullCleanInvPopa = 'h 79 // COMPILE-FIX: trailing comma removed
 
   }reqOpcodeEnum;
+  
+  typedef enum bit[3:0]{
+    compData = 4'h4
+  }datOpcodeEnum;
+  
+  typedef enum bit[4:0]{
+    readReceipt = 5'h8
+  }rspOpcodeEnum;
 
   // COMPILE-FIX: snoop opcodes compared against in the driver proxy's
   // implementSnoop were never declared. Values per IHI 0050H (rtl chi_pkg).
@@ -560,6 +572,7 @@ package chiGlobalsPkg;
     bit [SNP_FLIT_WIDTH-1:0]  rxSnpFlit;
     bit [DAT_FLIT_WIDTH-1:0]  rxDataFlit;
     bit [RSP_FLIT_WIDTH-1:0]  rxRespFlit;
+    bit [REQ_FLIT_WIDTH-1:0]  rxReqFlit;
 
   }chiStruct;
   

@@ -1,0 +1,1047 @@
+Command: /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv -cm assert +UVM_TESTNAME=chiBaseTest +UVM_VERBOSITY=UVM_MEDIUM -sv_seed random -cm_dir chiBaseTest/coverage -l chiBaseTest/chiBaseTest.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version Q-2020.03-SP2-8_Full64; Runtime version Q-2020.03-SP2-8_Full64;  Dec 22 15:11 2026
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+*Verdi* Loading libsscore_vcs202003.so
+FSDB Dumper for VCS, Release Verdi_Q-2020.03-SP2-8, Linux x86_64/64bit, 08/31/2021
+(C) 1996 - 2021 by Synopsys, Inc.
+*Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+*Verdi* : Create FSDB file 'novas.fsdb'
+*Verdi* : Begin traversing the scopes, layer (0).
+*Verdi* : Enable +all dumping.
+*Verdi* : End of traversing.
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeDriverBfmHandle[          0]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeMonitorBfmHandle[          0]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeDriverBfmHandle[          1]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeMonitorBfmHandle[          1]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeDriverBfmHandle[          2]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeMonitorBfmHandle[          2]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeDriverBfmHandle[          3]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeMonitorBfmHandle[          3]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeDriverBfmHandle[          4]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeMonitorBfmHandle[          4]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeDriverBfmHandle[          0]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeMonitorBfmHandle[          0]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeDriverBfmHandle[          1]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeMonitorBfmHandle[          1]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeDriverBfmHandle[          2]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeMonitorBfmHandle[          2]"
+UVM_INFO @ 0: reporter [RNTST] Running test chiBaseTest...
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5176 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5176_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5176
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5176
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5177 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5177_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5177
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5177
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5178 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5178_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5178
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5178
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5179 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5179_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5179
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5179
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5180 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5180_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5180
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5180
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5181 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5181_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5181
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5181
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5182 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5182_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5182
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5182
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5183 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5183_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5183
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5183
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5184 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5184_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5184
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5184
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit signed [63:0] localAddress; // rand_mode = ON 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (../../src/hvlTop/chiTest/chiBaseTest.sv:183)
+{
+   1'b0;
+}
+
+=======================================================
+
+Info-[CNST-SATE]  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5186 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd 
+  /fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5186_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5186
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5186
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+Error-[CNST-CIF] Constraints inconsistency failure
+../../src/hvlTop/chiTest/chiBaseTest.sv, 183
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+UVM_INFO ../../src/hvlTop/chiTest/chiBaseTest.sv(335) @ 0: uvm_test_top [chiBaseTest] Address map written to tlbAddressWalkerAddressMap.txt
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeAgentConfigHandle[          0]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeAgentConfigHandle[          1]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeAgentConfigHandle[          2]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeAgentConfigHandle[          3]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiRequestNodeAgentConfigHandle[          4]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeAgentConfigHandle[          0]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeAgentConfigHandle[          1]"
+UVM_WARNING /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_resource.svh(1421) @ 0: reporter [UVM/RSRC/NOREGEX] a resource with meta characters in the field name has been created "chiSubordinateNodeAgentConfigHandle[          2]"
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+----------------------------------------------------------------------------------------------
+Name                                               Type                            Size  Value
+----------------------------------------------------------------------------------------------
+uvm_test_top                                       chiBaseTest                     -     @417 
+  chiEnvHandle                                     chiEnv                          -     @470 
+    chiRequestNodeAgentHandle[          0]         chiRequestNodeAgent             -     @628 
+      chiRequestNodeAnalysisPort[          0]      uvm_analysis_port               -     @918 
+      chiRequestNodeDriverProxyHandle              chiRequestNodeDriverProxy       -     @743 
+        rsp_port                                   uvm_analysis_port               -     @762 
+        seq_item_port                              uvm_seq_item_pull_port          -     @752 
+        txDataBuffer                               uvm_tlm_fifo #(T)               -     @932 
+          get_ap                                   uvm_analysis_port               -     @971 
+          get_peek_export                          uvm_get_peek_imp                -     @951 
+          put_ap                                   uvm_analysis_port               -     @961 
+          put_export                               uvm_put_imp                     -     @941 
+      chiRequestNodeMonitorProxyHandle             chiRequestNodeMonitorProxy      -     @909 
+        chiRequestNodeAnalysisPort                 uvm_analysis_port               -     @981 
+      chiRequestNodeSequencerHandle                uvm_sequencer                   -     @772 
+        rsp_export                                 uvm_analysis_export             -     @781 
+        seq_item_export                            uvm_seq_item_pull_imp           -     @899 
+        arbitration_queue                          array                           0     -    
+        lock_queue                                 array                           0     -    
+        num_last_reqs                              integral                        32    'd1  
+        num_last_rsps                              integral                        32    'd1  
+    chiRequestNodeAgentHandle[          1]         chiRequestNodeAgent             -     @643 
+      chiRequestNodeAnalysisPort[          1]      uvm_analysis_port               -     @1176
+      chiRequestNodeDriverProxyHandle              chiRequestNodeDriverProxy       -     @1001
+        rsp_port                                   uvm_analysis_port               -     @1020
+        seq_item_port                              uvm_seq_item_pull_port          -     @1010
+        txDataBuffer                               uvm_tlm_fifo #(T)               -     @1190
+          get_ap                                   uvm_analysis_port               -     @1229
+          get_peek_export                          uvm_get_peek_imp                -     @1209
+          put_ap                                   uvm_analysis_port               -     @1219
+          put_export                               uvm_put_imp                     -     @1199
+      chiRequestNodeMonitorProxyHandle             chiRequestNodeMonitorProxy      -     @1167
+        chiRequestNodeAnalysisPort                 uvm_analysis_port               -     @1239
+      chiRequestNodeSequencerHandle                uvm_sequencer                   -     @1030
+        rsp_export                                 uvm_analysis_export             -     @1039
+        seq_item_export                            uvm_seq_item_pull_imp           -     @1157
+        arbitration_queue                          array                           0     -    
+        lock_queue                                 array                           0     -    
+        num_last_reqs                              integral                        32    'd1  
+        num_last_rsps                              integral                        32    'd1  
+    chiRequestNodeAgentHandle[          2]         chiRequestNodeAgent             -     @656 
+      chiRequestNodeAnalysisPort[          2]      uvm_analysis_port               -     @1434
+      chiRequestNodeDriverProxyHandle              chiRequestNodeDriverProxy       -     @1259
+        rsp_port                                   uvm_analysis_port               -     @1278
+        seq_item_port                              uvm_seq_item_pull_port          -     @1268
+        txDataBuffer                               uvm_tlm_fifo #(T)               -     @1448
+          get_ap                                   uvm_analysis_port               -     @1487
+          get_peek_export                          uvm_get_peek_imp                -     @1467
+          put_ap                                   uvm_analysis_port               -     @1477
+          put_export                               uvm_put_imp                     -     @1457
+      chiRequestNodeMonitorProxyHandle             chiRequestNodeMonitorProxy      -     @1425
+        chiRequestNodeAnalysisPort                 uvm_analysis_port               -     @1497
+      chiRequestNodeSequencerHandle                uvm_sequencer                   -     @1288
+        rsp_export                                 uvm_analysis_export             -     @1297
+        seq_item_export                            uvm_seq_item_pull_imp           -     @1415
+        arbitration_queue                          array                           0     -    
+        lock_queue                                 array                           0     -    
+        num_last_reqs                              integral                        32    'd1  
+        num_last_rsps                              integral                        32    'd1  
+    chiRequestNodeAgentHandle[          3]         chiRequestNodeAgent             -     @669 
+      chiRequestNodeAnalysisPort[          3]      uvm_analysis_port               -     @1692
+      chiRequestNodeDriverProxyHandle              chiRequestNodeDriverProxy       -     @1517
+        rsp_port                                   uvm_analysis_port               -     @1536
+        seq_item_port                              uvm_seq_item_pull_port          -     @1526
+        txDataBuffer                               uvm_tlm_fifo #(T)               -     @1706
+          get_ap                                   uvm_analysis_port               -     @1745
+          get_peek_export                          uvm_get_peek_imp                -     @1725
+          put_ap                                   uvm_analysis_port               -     @1735
+          put_export                               uvm_put_imp                     -     @1715
+      chiRequestNodeMonitorProxyHandle             chiRequestNodeMonitorProxy      -     @1683
+        chiRequestNodeAnalysisPort                 uvm_analysis_port               -     @1755
+      chiRequestNodeSequencerHandle                uvm_sequencer                   -     @1546
+        rsp_export                                 uvm_analysis_export             -     @1555
+        seq_item_export                            uvm_seq_item_pull_imp           -     @1673
+        arbitration_queue                          array                           0     -    
+        lock_queue                                 array                           0     -    
+        num_last_reqs                              integral                        32    'd1  
+        num_last_rsps                              integral                        32    'd1  
+    chiRequestNodeAgentHandle[          4]         chiRequestNodeAgent             -     @682 
+      chiRequestNodeAnalysisPort[          4]      uvm_analysis_port               -     @1950
+      chiRequestNodeDriverProxyHandle              chiRequestNodeDriverProxy       -     @1775
+        rsp_port                                   uvm_analysis_port               -     @1794
+        seq_item_port                              uvm_seq_item_pull_port          -     @1784
+        txDataBuffer                               uvm_tlm_fifo #(T)               -     @1964
+          get_ap                                   uvm_analysis_port               -     @2003
+          get_peek_export                          uvm_get_peek_imp                -     @1983
+          put_ap                                   uvm_analysis_port               -     @1993
+          put_export                               uvm_put_imp                     -     @1973
+      chiRequestNodeMonitorProxyHandle             chiRequestNodeMonitorProxy      -     @1941
+        chiRequestNodeAnalysisPort                 uvm_analysis_port               -     @2013
+      chiRequestNodeSequencerHandle                uvm_sequencer                   -     @1804
+        rsp_export                                 uvm_analysis_export             -     @1813
+        seq_item_export                            uvm_seq_item_pull_imp           -     @1931
+        arbitration_queue                          array                           0     -    
+        lock_queue                                 array                           0     -    
+        num_last_reqs                              integral                        32    'd1  
+        num_last_rsps                              integral                        32    'd1  
+    chiScoreboardHandle                            chiScoreboard                   -     @480 
+      chiRnDatFifo[0]                              uvm_tlm_analysis_fifo #(T)      -     @2147
+        analysis_export                            uvm_analysis_imp                -     @2196
+        get_ap                                     uvm_analysis_port               -     @2186
+        get_peek_export                            uvm_get_peek_imp                -     @2166
+        put_ap                                     uvm_analysis_port               -     @2176
+        put_export                                 uvm_put_imp                     -     @2156
+      chiRnDatFifo[1]                              uvm_tlm_analysis_fifo #(T)      -     @2383
+        analysis_export                            uvm_analysis_imp                -     @2432
+        get_ap                                     uvm_analysis_port               -     @2422
+        get_peek_export                            uvm_get_peek_imp                -     @2402
+        put_ap                                     uvm_analysis_port               -     @2412
+        put_export                                 uvm_put_imp                     -     @2392
+      chiRnDatFifo[2]                              uvm_tlm_analysis_fifo #(T)      -     @2619
+        analysis_export                            uvm_analysis_imp                -     @2668
+        get_ap                                     uvm_analysis_port               -     @2658
+        get_peek_export                            uvm_get_peek_imp                -     @2638
+        put_ap                                     uvm_analysis_port               -     @2648
+        put_export                                 uvm_put_imp                     -     @2628
+      chiRnDatFifo[3]                              uvm_tlm_analysis_fifo #(T)      -     @2855
+        analysis_export                            uvm_analysis_imp                -     @2904
+        get_ap                                     uvm_analysis_port               -     @2894
+        get_peek_export                            uvm_get_peek_imp                -     @2874
+        put_ap                                     uvm_analysis_port               -     @2884
+        put_export                                 uvm_put_imp                     -     @2864
+      chiRnDatFifo[4]                              uvm_tlm_analysis_fifo #(T)      -     @3091
+        analysis_export                            uvm_analysis_imp                -     @3140
+        get_ap                                     uvm_analysis_port               -     @3130
+        get_peek_export                            uvm_get_peek_imp                -     @3110
+        put_ap                                     uvm_analysis_port               -     @3120
+        put_export                                 uvm_put_imp                     -     @3100
+      chiRnReqFifo[0]                              uvm_tlm_analysis_fifo #(T)      -     @2029
+        analysis_export                            uvm_analysis_imp                -     @2078
+        get_ap                                     uvm_analysis_port               -     @2068
+        get_peek_export                            uvm_get_peek_imp                -     @2048
+        put_ap                                     uvm_analysis_port               -     @2058
+        put_export                                 uvm_put_imp                     -     @2038
+      chiRnReqFifo[1]                              uvm_tlm_analysis_fifo #(T)      -     @2265
+        analysis_export                            uvm_analysis_imp                -     @2314
+        get_ap                                     uvm_analysis_port               -     @2304
+        get_peek_export                            uvm_get_peek_imp                -     @2284
+        put_ap                                     uvm_analysis_port               -     @2294
+        put_export                                 uvm_put_imp                     -     @2274
+      chiRnReqFifo[2]                              uvm_tlm_analysis_fifo #(T)      -     @2501
+        analysis_export                            uvm_analysis_imp                -     @2550
+        get_ap                                     uvm_analysis_port               -     @2540
+        get_peek_export                            uvm_get_peek_imp                -     @2520
+        put_ap                                     uvm_analysis_port               -     @2530
+        put_export                                 uvm_put_imp                     -     @2510
+      chiRnReqFifo[3]                              uvm_tlm_analysis_fifo #(T)      -     @2737
+        analysis_export                            uvm_analysis_imp                -     @2786
+        get_ap                                     uvm_analysis_port               -     @2776
+        get_peek_export                            uvm_get_peek_imp                -     @2756
+        put_ap                                     uvm_analysis_port               -     @2766
+        put_export                                 uvm_put_imp                     -     @2746
+      chiRnReqFifo[4]                              uvm_tlm_analysis_fifo #(T)      -     @2973
+        analysis_export                            uvm_analysis_imp                -     @3022
+        get_ap                                     uvm_analysis_port               -     @3012
+        get_peek_export                            uvm_get_peek_imp                -     @2992
+        put_ap                                     uvm_analysis_port               -     @3002
+        put_export                                 uvm_put_imp                     -     @2982
+      chiRnRspFifo[0]                              uvm_tlm_analysis_fifo #(T)      -     @2088
+        analysis_export                            uvm_analysis_imp                -     @2137
+        get_ap                                     uvm_analysis_port               -     @2127
+        get_peek_export                            uvm_get_peek_imp                -     @2107
+        put_ap                                     uvm_analysis_port               -     @2117
+        put_export                                 uvm_put_imp                     -     @2097
+      chiRnRspFifo[1]                              uvm_tlm_analysis_fifo #(T)      -     @2324
+        analysis_export                            uvm_analysis_imp                -     @2373
+        get_ap                                     uvm_analysis_port               -     @2363
+        get_peek_export                            uvm_get_peek_imp                -     @2343
+        put_ap                                     uvm_analysis_port               -     @2353
+        put_export                                 uvm_put_imp                     -     @2333
+      chiRnRspFifo[2]                              uvm_tlm_analysis_fifo #(T)      -     @2560
+        analysis_export                            uvm_analysis_imp                -     @2609
+        get_ap                                     uvm_analysis_port               -     @2599
+        get_peek_export                            uvm_get_peek_imp                -     @2579
+        put_ap                                     uvm_analysis_port               -     @2589
+        put_export                                 uvm_put_imp                     -     @2569
+      chiRnRspFifo[3]                              uvm_tlm_analysis_fifo #(T)      -     @2796
+        analysis_export                            uvm_analysis_imp                -     @2845
+        get_ap                                     uvm_analysis_port               -     @2835
+        get_peek_export                            uvm_get_peek_imp                -     @2815
+        put_ap                                     uvm_analysis_port               -     @2825
+        put_export                                 uvm_put_imp                     -     @2805
+      chiRnRspFifo[4]                              uvm_tlm_analysis_fifo #(T)      -     @3032
+        analysis_export                            uvm_analysis_imp                -     @3081
+        get_ap                                     uvm_analysis_port               -     @3071
+        get_peek_export                            uvm_get_peek_imp                -     @3051
+        put_ap                                     uvm_analysis_port               -     @3061
+        put_export                                 uvm_put_imp                     -     @3041
+      chiRnSnpFifo[0]                              uvm_tlm_analysis_fifo #(T)      -     @2206
+        analysis_export                            uvm_analysis_imp                -     @2255
+        get_ap                                     uvm_analysis_port               -     @2245
+        get_peek_export                            uvm_get_peek_imp                -     @2225
+        put_ap                                     uvm_analysis_port               -     @2235
+        put_export                                 uvm_put_imp                     -     @2215
+      chiRnSnpFifo[1]                              uvm_tlm_analysis_fifo #(T)      -     @2442
+        analysis_export                            uvm_analysis_imp                -     @2491
+        get_ap                                     uvm_analysis_port               -     @2481
+        get_peek_export                            uvm_get_peek_imp                -     @2461
+        put_ap                                     uvm_analysis_port               -     @2471
+        put_export                                 uvm_put_imp                     -     @2451
+      chiRnSnpFifo[2]                              uvm_tlm_analysis_fifo #(T)      -     @2678
+        analysis_export                            uvm_analysis_imp                -     @2727
+        get_ap                                     uvm_analysis_port               -     @2717
+        get_peek_export                            uvm_get_peek_imp                -     @2697
+        put_ap                                     uvm_analysis_port               -     @2707
+        put_export                                 uvm_put_imp                     -     @2687
+      chiRnSnpFifo[3]                              uvm_tlm_analysis_fifo #(T)      -     @2914
+        analysis_export                            uvm_analysis_imp                -     @2963
+        get_ap                                     uvm_analysis_port               -     @2953
+        get_peek_export                            uvm_get_peek_imp                -     @2933
+        put_ap                                     uvm_analysis_port               -     @2943
+        put_export                                 uvm_put_imp                     -     @2923
+      chiRnSnpFifo[4]                              uvm_tlm_analysis_fifo #(T)      -     @3150
+        analysis_export                            uvm_analysis_imp                -     @3199
+        get_ap                                     uvm_analysis_port               -     @3189
+        get_peek_export                            uvm_get_peek_imp                -     @3169
+        put_ap                                     uvm_analysis_port               -     @3179
+        put_export                                 uvm_put_imp                     -     @3159
+      chiSnDatFifo[0]                              uvm_tlm_analysis_fifo #(T)      -     @3327
+        analysis_export                            uvm_analysis_imp                -     @3376
+        get_ap                                     uvm_analysis_port               -     @3366
+        get_peek_export                            uvm_get_peek_imp                -     @3346
+        put_ap                                     uvm_analysis_port               -     @3356
+        put_export                                 uvm_put_imp                     -     @3336
+      chiSnDatFifo[1]                              uvm_tlm_analysis_fifo #(T)      -     @3504
+        analysis_export                            uvm_analysis_imp                -     @3553
+        get_ap                                     uvm_analysis_port               -     @3543
+        get_peek_export                            uvm_get_peek_imp                -     @3523
+        put_ap                                     uvm_analysis_port               -     @3533
+        put_export                                 uvm_put_imp                     -     @3513
+      chiSnDatFifo[2]                              uvm_tlm_analysis_fifo #(T)      -     @3681
+        analysis_export                            uvm_analysis_imp                -     @3730
+        get_ap                                     uvm_analysis_port               -     @3720
+        get_peek_export                            uvm_get_peek_imp                -     @3700
+        put_ap                                     uvm_analysis_port               -     @3710
+        put_export                                 uvm_put_imp                     -     @3690
+      chiSnReqFifo[0]                              uvm_tlm_analysis_fifo #(T)      -     @3209
+        analysis_export                            uvm_analysis_imp                -     @3258
+        get_ap                                     uvm_analysis_port               -     @3248
+        get_peek_export                            uvm_get_peek_imp                -     @3228
+        put_ap                                     uvm_analysis_port               -     @3238
+        put_export                                 uvm_put_imp                     -     @3218
+      chiSnReqFifo[1]                              uvm_tlm_analysis_fifo #(T)      -     @3386
+        analysis_export                            uvm_analysis_imp                -     @3435
+        get_ap                                     uvm_analysis_port               -     @3425
+        get_peek_export                            uvm_get_peek_imp                -     @3405
+        put_ap                                     uvm_analysis_port               -     @3415
+        put_export                                 uvm_put_imp                     -     @3395
+      chiSnReqFifo[2]                              uvm_tlm_analysis_fifo #(T)      -     @3563
+        analysis_export                            uvm_analysis_imp                -     @3612
+        get_ap                                     uvm_analysis_port               -     @3602
+        get_peek_export                            uvm_get_peek_imp                -     @3582
+        put_ap                                     uvm_analysis_port               -     @3592
+        put_export                                 uvm_put_imp                     -     @3572
+      chiSnRspFifo[0]                              uvm_tlm_analysis_fifo #(T)      -     @3268
+        analysis_export                            uvm_analysis_imp                -     @3317
+        get_ap                                     uvm_analysis_port               -     @3307
+        get_peek_export                            uvm_get_peek_imp                -     @3287
+        put_ap                                     uvm_analysis_port               -     @3297
+        put_export                                 uvm_put_imp                     -     @3277
+      chiSnRspFifo[1]                              uvm_tlm_analysis_fifo #(T)      -     @3445
+        analysis_export                            uvm_analysis_imp                -     @3494
+        get_ap                                     uvm_analysis_port               -     @3484
+        get_peek_export                            uvm_get_peek_imp                -     @3464
+        put_ap                                     uvm_analysis_port               -     @3474
+        put_export                                 uvm_put_imp                     -     @3454
+      chiSnRspFifo[2]                              uvm_tlm_analysis_fifo #(T)      -     @3622
+        analysis_export                            uvm_analysis_imp                -     @3671
+        get_ap                                     uvm_analysis_port               -     @3661
+        get_peek_export                            uvm_get_peek_imp                -     @3641
+        put_ap                                     uvm_analysis_port               -     @3651
+        put_export                                 uvm_put_imp                     -     @3631
+    chiSubordinateNodeAgentHandle[          0]     chiSubordinateNodeAgent         -     @695 
+      chiSubordinateNodeAnalysisPort[          0]  uvm_analysis_port               -     @3922
+      chiSubordinateNodeDriverProxyHandle          chiSubordinateNodeDriverProxy   -     @3747
+        rsp_port                                   uvm_analysis_port               -     @3766
+        seq_item_port                              uvm_seq_item_pull_port          -     @3756
+      chiSubordinateNodeMonitorProxyHandle         chiSubordinateNodeMonitorProxy  -     @3913
+        chiSubordinateNodeAnalysisPort             uvm_analysis_port               -     @3933
+      chiSubordinateNodeSequencerHandle            uvm_sequencer                   -     @3776
+        rsp_export                                 uvm_analysis_export             -     @3785
+        seq_item_export                            uvm_seq_item_pull_imp           -     @3903
+        arbitration_queue                          array                           0     -    
+        lock_queue                                 array                           0     -    
+        num_last_reqs                              integral                        32    'd1  
+        num_last_rsps                              integral                        32    'd1  
+    chiSubordinateNodeAgentHandle[          1]     chiSubordinateNodeAgent         -     @710 
+      chiSubordinateNodeAnalysisPort[          1]  uvm_analysis_port               -     @4128
+      chiSubordinateNodeDriverProxyHandle          chiSubordinateNodeDriverProxy   -     @3953
+        rsp_port                                   uvm_analysis_port               -     @3972
+        seq_item_port                              uvm_seq_item_pull_port          -     @3962
+      chiSubordinateNodeMonitorProxyHandle         chiSubordinateNodeMonitorProxy  -     @4119
+        chiSubordinateNodeAnalysisPort             uvm_analysis_port               -     @4139
+      chiSubordinateNodeSequencerHandle            uvm_sequencer                   -     @3982
+        rsp_export                                 uvm_analysis_export             -     @3991
+        seq_item_export                            uvm_seq_item_pull_imp           -     @4109
+        arbitration_queue                          array                           0     -    
+        lock_queue                                 array                           0     -    
+        num_last_reqs                              integral                        32    'd1  
+        num_last_rsps                              integral                        32    'd1  
+    chiSubordinateNodeAgentHandle[          2]     chiSubordinateNodeAgent         -     @723 
+      chiSubordinateNodeAnalysisPort[          2]  uvm_analysis_port               -     @4334
+      chiSubordinateNodeDriverProxyHandle          chiSubordinateNodeDriverProxy   -     @4159
+        rsp_port                                   uvm_analysis_port               -     @4178
+        seq_item_port                              uvm_seq_item_pull_port          -     @4168
+      chiSubordinateNodeMonitorProxyHandle         chiSubordinateNodeMonitorProxy  -     @4325
+        chiSubordinateNodeAnalysisPort             uvm_analysis_port               -     @4345
+      chiSubordinateNodeSequencerHandle            uvm_sequencer                   -     @4188
+        rsp_export                                 uvm_analysis_export             -     @4197
+        seq_item_export                            uvm_seq_item_pull_imp           -     @4315
+        arbitration_queue                          array                           0     -    
+        lock_queue                                 array                           0     -    
+        num_last_reqs                              integral                        32    'd1  
+        num_last_rsps                              integral                        32    'd1  
+    virtual sequencer handle                       chiVirtualSequencer             -     @491 
+      rsp_export                                   uvm_analysis_export             -     @500 
+      seq_item_export                              uvm_seq_item_pull_imp           -     @618 
+      arbitration_queue                            array                           0     -    
+      lock_queue                                   array                           0     -    
+      num_last_reqs                                integral                        32    'd1  
+      num_last_rsps                                integral                        32    'd1  
+----------------------------------------------------------------------------------------------
+
+1st dim size           3 i is           0 j =          0
+1st dim size           3 i is           0 j =          1
+1st dim size           3 i is           0 j =          2
+1st dim size           3 i is           1 j =          0
+1st dim size           3 i is           1 j =          1
+1st dim size           3 i is           1 j =          2
+1st dim size           3 i is           2 j =          0
+1st dim size           3 i is           2 j =          1
+1st dim size           3 i is           2 j =          2
+1st dim size           3 i is           3 j =          0
+1st dim size           3 i is           3 j =          1
+1st dim size           3 i is           3 j =          2
+i is           0 j is           0
+i is           0 j is           1
+i is           0 j is           2
+i is           1 j is           0
+i is           1 j is           1
+i is           1 j is           2
+i is           2 j is           0
+i is           2 j is           1
+i is           2 j is           2
+i is           3 j is           0
+i is           3 j is           1
+i is           3 j is           2
+i is           4 j is           0
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1} 
+i am sending lcrdn no issues '{0x0:'h1} 
+i am sending lcrdn no issues '{0x0:'h1} 
+i am sending lcrdn no issues '{0x0:'h1} 
+i am sending lcrdn no issues '{0x0:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1} 
+rod
+rod
+rod
+rod
+rod
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+i am sending lcrdn no issues '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+rod
+hey suspending '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+rod
+hey suspending '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+rod
+hey suspending '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+rod
+hey suspending '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+rod
+hey suspending '{0x0:'h1, 0x1:'h1, 0x2:'h1, 0x3:'h1, 0x4:'h1, 0x5:'h1, 0x6:'h1, 0x7:'h1, 0x8:'h1, 0x9:'h1, 0xa:'h1, 0xb:'h1, 0xc:'h1, 0xd:'h1, 0xe:'h1} 
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 1000000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 1000000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(894) @ 1000000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    6
+UVM_WARNING :   24
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVM/RSRC/NOREGEX]    24
+[UVMTOP]     1
+[chiBaseTest]     1
+
+$finish called from file "/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time              1000000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1000000 ps
+CPU Time:     10.770 seconds;       Data structure size:   5.7Mb
+Tue Dec 22 15:11:15 2026

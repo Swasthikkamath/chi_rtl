@@ -1,0 +1,2 @@
+  CREATE_STREAM @0 {NAME:chiVirtualBaseSequenceHandle T:Transactions SCOPE:uvm_test_top.chiEnvHandle.virtual sequencer handle STREAM:4395}
+  CREATE_STREAM @0 {NAME:chiVirtualBaseSequenceHandle T:Transactions SCOPE:uvm_test_top.chiEnvHandle.virtual sequencer handle STREAM:4395}

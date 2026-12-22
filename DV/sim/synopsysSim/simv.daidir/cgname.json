@@ -1,0 +1,392 @@
+{
+    "_vcs_DPI_package": [
+        "_vcs_DPI_package",
+        "uM9F1",
+        "module",
+        1
+    ],
+    "fsdbDumpDesign$$": [
+        "fsdbDumpDesign0x240x24",
+        "cfx32",
+        "module",
+        2
+    ],
+    "vcs_paramclassrepository": [
+        "vcs_paramclassrepository",
+        "hEeZs",
+        "module",
+        3
+    ],
+    "_vcs_unit__2669647307": [
+        "_vcs_unit__2669647307",
+        "B63xc",
+        "module",
+        4
+    ],
+    "std": [
+        "std",
+        "reYIK",
+        "module",
+        5
+    ],
+    "uvm_pkg": [
+        "uvm_pkg",
+        "zr7M1",
+        "module",
+        6
+    ],
+    "_vcs_msglog": [
+        "_vcs_msglog",
+        "zQBzV",
+        "module",
+        7
+    ],
+    "uvm_custom_install_recording": [
+        "uvm_custom_install_recording",
+        "nhiwz",
+        "module",
+        8
+    ],
+    "uvm_custom_install_verdi_recording": [
+        "uvm_custom_install_verdi_recording",
+        "EbjT3",
+        "module",
+        9
+    ],
+    "chi_cfg_pkg": [
+        "chi_cfg_pkg",
+        "njIPh",
+        "module",
+        10
+    ],
+    "chi_pkg": [
+        "chi_pkg",
+        "RJRDg",
+        "module",
+        11
+    ],
+    "chi_hnf_pkg": [
+        "chi_hnf_pkg",
+        "E2498",
+        "module",
+        12
+    ],
+    "chiGlobalsPkg": [
+        "chiGlobalsPkg",
+        "HsaJA",
+        "module",
+        13
+    ],
+    "chiFabricConfigPkg": [
+        "chiFabricConfigPkg",
+        "K5HI7",
+        "module",
+        14
+    ],
+    "chiRequestNodePkg": [
+        "chiRequestNodePkg",
+        "nE6Zf",
+        "module",
+        15
+    ],
+    "chiSubordinateNodePkg": [
+        "chiSubordinateNodePkg",
+        "GM6ug",
+        "module",
+        16
+    ],
+    "chiEnvPkg": [
+        "chiEnvPkg",
+        "mtKev",
+        "module",
+        17
+    ],
+    "requestNodeSequencePkg": [
+        "requestNodeSequencePkg",
+        "FTcVT",
+        "module",
+        18
+    ],
+    "subordinateNodeSequencePkg": [
+        "subordinateNodeSequencePkg",
+        "rhIWB",
+        "module",
+        19
+    ],
+    "chiVirtualSequencePkg": [
+        "chiVirtualSequencePkg",
+        "skva4",
+        "module",
+        20
+    ],
+    "chiTestPkg": [
+        "chiTestPkg",
+        "WsTYS",
+        "module",
+        21
+    ],
+    "chiInterface": [
+        "chiInterface",
+        "YMk5n",
+        "module",
+        22
+    ],
+    "chi_link_fsm": [
+        "chi_link_fsm",
+        "uiMTc",
+        "module",
+        23
+    ],
+    "chi_link_tx": [
+        "chi_link_tx",
+        "Gihez",
+        "module",
+        24
+    ],
+    "chi_link_tx_0000": [
+        "chi_link_tx_0000",
+        "ZL2hq",
+        "module",
+        25
+    ],
+    "chi_link_rx": [
+        "chi_link_rx",
+        "G5hsF",
+        "module",
+        26
+    ],
+    "chi_link_rx_0000": [
+        "chi_link_rx_0000",
+        "QpKmc",
+        "module",
+        27
+    ],
+    "chi_link_port_0000": [
+        "chi_link_port_0000",
+        "skK0i",
+        "module",
+        28
+    ],
+    "chi_link_port_0001": [
+        "chi_link_port_0001",
+        "kKiHR",
+        "module",
+        29
+    ],
+    "chi_vc_arb": [
+        "chi_vc_arb",
+        "yA7Tq",
+        "module",
+        30
+    ],
+    "chi_route_compute": [
+        "chi_route_compute",
+        "mTKYH",
+        "module",
+        31
+    ],
+    "chi_router_0000": [
+        "chi_router_0000",
+        "iZGun",
+        "module",
+        32
+    ],
+    "chi_xp_0000": [
+        "chi_xp_0000",
+        "T5NIT",
+        "module",
+        33
+    ],
+    "chi_mesh_0000": [
+        "chi_mesh_0000",
+        "YCRDL",
+        "module",
+        34
+    ],
+    "chi_noc_top_0000": [
+        "chi_noc_top_0000",
+        "KRVfB",
+        "module",
+        35
+    ],
+    "chi_flit_fifo": [
+        "chi_flit_fifo",
+        "NRchZ",
+        "module",
+        36
+    ],
+    "chi_sam": [
+        "chi_sam",
+        "UKgyP",
+        "module",
+        37
+    ],
+    "chi_sam_0000": [
+        "chi_sam_0000",
+        "AEEkQ",
+        "module",
+        38
+    ],
+    "chi_prefetch_map": [
+        "chi_prefetch_map",
+        "tRBP3",
+        "module",
+        39
+    ],
+    "chi_hni_top_0000": [
+        "chi_hni_top_0000",
+        "W8cwI",
+        "module",
+        40
+    ],
+    "chi_mn_dvm_0000": [
+        "chi_mn_dvm_0000",
+        "pf03K",
+        "module",
+        41
+    ],
+    "chi_pos": [
+        "chi_pos",
+        "sUj4x",
+        "module",
+        42
+    ],
+    "chi_pos_0000": [
+        "chi_pos_0000",
+        "Ju6Kc",
+        "module",
+        43
+    ],
+    "chi_hazard": [
+        "chi_hazard",
+        "REKSu",
+        "module",
+        44
+    ],
+    "chi_snoop_filter": [
+        "chi_snoop_filter",
+        "ac7hH",
+        "module",
+        45
+    ],
+    "chi_snp_gen": [
+        "chi_snp_gen",
+        "e1zwB",
+        "module",
+        46
+    ],
+    "chi_retry": [
+        "chi_retry",
+        "QM779",
+        "module",
+        47
+    ],
+    "chi_sn_tracker": [
+        "chi_sn_tracker",
+        "qIHka",
+        "module",
+        48
+    ],
+    "chi_sn_tracker_0000": [
+        "chi_sn_tracker_0000",
+        "ejnJH",
+        "module",
+        49
+    ],
+    "chi_atomic_alu": [
+        "chi_atomic_alu",
+        "DYFP6",
+        "module",
+        50
+    ],
+    "chi_stash_ctrl": [
+        "chi_stash_ctrl",
+        "mj6AI",
+        "module",
+        51
+    ],
+    "chi_excl_mon_0000": [
+        "chi_excl_mon_0000",
+        "jUp7z",
+        "module",
+        52
+    ],
+    "chi_hnf_top_0000": [
+        "chi_hnf_top_0000",
+        "g4gLv",
+        "module",
+        53
+    ],
+    "chi_sysco": [
+        "chi_sysco",
+        "paxQJ",
+        "module",
+        54
+    ],
+    "chi_eo_order": [
+        "chi_eo_order",
+        "RD3j1",
+        "module",
+        55
+    ],
+    "chi_qos_reg": [
+        "chi_qos_reg",
+        "rw0G1",
+        "module",
+        56
+    ],
+    "chiRequestNodeAgentBfm": [
+        "chiRequestNodeAgentBfm",
+        "IeJFH",
+        "module",
+        57
+    ],
+    "chiRequestNodeDriverBfm": [
+        "chiRequestNodeDriverBfm",
+        "wdZf6",
+        "module",
+        58
+    ],
+    "chiRequestNodeMonitorBfm": [
+        "chiRequestNodeMonitorBfm",
+        "ue29r",
+        "module",
+        59
+    ],
+    "chiSubordinateNodeAgentBfm": [
+        "chiSubordinateNodeAgentBfm",
+        "dqjs1",
+        "module",
+        60
+    ],
+    "chiSubordinateNodeDriverBfm": [
+        "chiSubordinateNodeDriverBfm",
+        "WekQF",
+        "module",
+        61
+    ],
+    "chiSubordinateNodeMonitorBfm": [
+        "chiSubordinateNodeMonitorBfm",
+        "QfGLZ",
+        "module",
+        62
+    ],
+    "hdlTop": [
+        "hdlTop",
+        "ucajI",
+        "module",
+        63
+    ],
+    "hvlTop": [
+        "hvlTop",
+        "tvYsZ",
+        "module",
+        64
+    ],
+    "...MASTER...": [
+        "SIM",
+        "amcQw",
+        "module",
+        65
+    ]
+}

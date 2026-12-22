@@ -5,6 +5,8 @@ class chiSubordinateNodeAgentConfig extends uvm_object;
   `uvm_object_utils(chiSubordinateNodeAgentConfig)
   
   int localProcessorCount;
+  
+  bit[NODEID_Width-1:0] snNodeId;
 
   subordinateNodeTypeEnum subordinateNodeTypeEnumHandle;
   

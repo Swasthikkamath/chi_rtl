@@ -1,0 +1,304 @@
+#######################################################################################
+# log primitive debug message of FSDB dumping                                         #
+# This is for R&D to analyze when there are issues happening when FSDB dump           #
+#######################################################################################
+ANF: vcsd_get_serial_mode_status('./simv: undefined symbol: vcsd_get_serial_mode_status')
+ANF: vcsd_enable_sva_success_callback('./simv: undefined symbol: vcsd_enable_sva_success_callback')
+ANF: vcsd_disable_sva_success_callback('./simv: undefined symbol: vcsd_disable_sva_success_callback')
+ANF: vcsd_get_power_scope_name('./simv: undefined symbol: vcsd_get_power_scope_name')
+ANF: vcsd_begin_no_value_var_info('./simv: undefined symbol: vcsd_begin_no_value_var_info')
+ANF: vcsd_end_no_value_var_info('./simv: undefined symbol: vcsd_end_no_value_var_info')
+ANF: vcsd_remove_xprop_merge_mode_callback('./simv: undefined symbol: vcsd_remove_xprop_merge_mode_callback')
+ANF: vhpi_get_cb_info('./simv: undefined symbol: vhpi_get_cb_info')
+ANF: vhpi_free_handle('./simv: undefined symbol: vhpi_free_handle')
+ANF: vhpi_fetch_vcsd_handle('./simv: undefined symbol: vhpi_fetch_vcsd_handle')
+ANF: vhpi_fetch_vpi_handle('./simv: undefined symbol: vhpi_fetch_vpi_handle')
+ANF: vhpi_has_verilog_parent('./simv: undefined symbol: vhpi_has_verilog_parent')
+ANF: vhpi_is_verilog_scope('./simv: undefined symbol: vhpi_is_verilog_scope')
+ANF: scsd_xprop_is_enabled('./simv: undefined symbol: scsd_xprop_is_enabled')
+ANF: scsd_xprop_sig_is_promoted('./simv: undefined symbol: scsd_xprop_sig_is_promoted')
+ANF: scsd_xprop_int_xvalue('./simv: undefined symbol: scsd_xprop_int_xvalue')
+ANF: scsd_xprop_bool_xvalue('./simv: undefined symbol: scsd_xprop_bool_xvalue')
+ANF: scsd_xprop_enum_xvalue('./simv: undefined symbol: scsd_xprop_enum_xvalue')
+ANF: scsd_xprop_register_merge_mode_cb('./simv: undefined symbol: scsd_xprop_register_merge_mode_cb')
+ANF: scsd_xprop_delete_merge_mode_cb('./simv: undefined symbol: scsd_xprop_delete_merge_mode_cb')
+ANF: scsd_xprop_get_merge_mode('./simv: undefined symbol: scsd_xprop_get_merge_mode')
+ANF: scsd_thread_get_info('./simv: undefined symbol: scsd_thread_get_info')
+ANF: scsd_thread_vc_init('./simv: undefined symbol: scsd_thread_vc_init')
+ANF: scsd_master_set_delta_sync_cbk('./simv: undefined symbol: scsd_master_set_delta_sync_cbk')
+ANF: scsd_fgp_get_fsdb_cores('./simv: undefined symbol: scsd_fgp_get_fsdb_cores')
+ANF: scsd_fgp_get_is_cpu_affinity_disabled('./simv: undefined symbol: scsd_fgp_get_is_cpu_affinity_disabled')
+ANF: vhdi_dt_get_type('./simv: undefined symbol: vhdi_dt_get_type')
+ANF: vhdi_dt_get_key('./simv: undefined symbol: vhdi_dt_get_key')
+ANF: vhdi_dt_get_vhdl_enum_info('./simv: undefined symbol: vhdi_dt_get_vhdl_enum_info')
+ANF: vhdi_dt_get_vhdl_physical_info('./simv: undefined symbol: vhdi_dt_get_vhdl_physical_info')
+ANF: vhdi_dt_get_vhdl_array_info('./simv: undefined symbol: vhdi_dt_get_vhdl_array_info')
+ANF: vhdi_dt_get_vhdl_record_info('./simv: undefined symbol: vhdi_dt_get_vhdl_record_info')
+ANF: vhdi_def_traverse_module('./simv: undefined symbol: vhdi_def_traverse_module')
+ANF: vhdi_def_traverse_scope('./simv: undefined symbol: vhdi_def_traverse_scope')
+ANF: vhdi_def_traverse_variable('./simv: undefined symbol: vhdi_def_traverse_variable')
+ANF: vhdi_def_get_module_id_by_vhpi('./simv: undefined symbol: vhdi_def_get_module_id_by_vhpi')
+ANF: vhdi_def_get_handle_by_module_id('./simv: undefined symbol: vhdi_def_get_handle_by_module_id')
+ANF: vhdi_def_get_variable_info_by_vhpi('./simv: undefined symbol: vhdi_def_get_variable_info_by_vhpi')
+ANF: vhdi_def_free('./simv: undefined symbol: vhdi_def_free')
+ANF: vhdi_ist_traverse_scope('./simv: undefined symbol: vhdi_ist_traverse_scope')
+ANF: vhdi_ist_traverse_variable('./simv: undefined symbol: vhdi_ist_traverse_variable')
+ANF: vhdi_ist_convert_by_vhpi('./simv: undefined symbol: vhdi_ist_convert_by_vhpi')
+ANF: vhdi_ist_clone('./simv: undefined symbol: vhdi_ist_clone')
+ANF: vhdi_ist_free('./simv: undefined symbol: vhdi_ist_free')
+ANF: vhdi_ist_hash_key('./simv: undefined symbol: vhdi_ist_hash_key')
+ANF: vhdi_ist_compare('./simv: undefined symbol: vhdi_ist_compare')
+ANF: vhdi_ist_get_value_addr('./simv: undefined symbol: vhdi_ist_get_value_addr')
+ANF: vhdi_set_scsd_callback('./simv: undefined symbol: vhdi_set_scsd_callback')
+ANF: vhdi_cbk_set_force_callback('./simv: undefined symbol: vhdi_cbk_set_force_callback')
+ANF: vhdi_trigger_init_force('./simv: undefined symbol: vhdi_trigger_init_force')
+ANF: vhdi_ist_check_scsd_callback('./simv: undefined symbol: vhdi_ist_check_scsd_callback')
+ANF: vhdi_ist_add_scsd_callback('./simv: undefined symbol: vhdi_ist_add_scsd_callback')
+ANF: vhdi_ist_remove_scsd_callback('./simv: undefined symbol: vhdi_ist_remove_scsd_callback')
+ANF: vhdi_ist_get_scsd_user_data('./simv: undefined symbol: vhdi_ist_get_scsd_user_data')
+ANF: vhdi_add_time_change_callback('./simv: undefined symbol: vhdi_add_time_change_callback')
+ANF: vhdi_get_real_value_by_value_addr('./simv: undefined symbol: vhdi_get_real_value_by_value_addr')
+ANF: vhdi_get_64_value_by_value_addr('./simv: undefined symbol: vhdi_get_64_value_by_value_addr')
+ANF: vhdi_xprop_inst_is_promoted('./simv: undefined symbol: vhdi_xprop_inst_is_promoted')
+ANF: vdi_ist_convert_by_vhdi('./simv: undefined symbol: vdi_ist_convert_by_vhdi')
+ANF: vhdi_ist_get_module_id('./simv: undefined symbol: vhdi_ist_get_module_id')
+ANF: vhdi_refine_foreign_scope_type('./simv: undefined symbol: vhdi_refine_foreign_scope_type')
+ANF: vhdi_flush_callback('./simv: undefined symbol: vhdi_flush_callback')
+ANF: vhdi_set_orig_name('./simv: undefined symbol: vhdi_set_orig_name')
+ANF: vhdi_set_dump_pt('./simv: undefined symbol: vhdi_set_dump_pt')
+ANF: vhdi_get_fsdb_option('./simv: undefined symbol: vhdi_get_fsdb_option')
+ANF: vhdi_fgp_get_mode('./simv: undefined symbol: vhdi_fgp_get_mode')
+ANF: vhdi_node_register_composite_var('./simv: undefined symbol: vhdi_node_register_composite_var')
+ANF: vhdi_node_analysis('./simv: undefined symbol: vhdi_node_analysis')
+ANF: vhdi_node_id('./simv: undefined symbol: vhdi_node_id')
+ANF: vhdi_node_ist_check_scsd_callback('./simv: undefined symbol: vhdi_node_ist_check_scsd_callback')
+ANF: vhdi_node_ist_add_scsd_callback('./simv: undefined symbol: vhdi_node_ist_add_scsd_callback')
+ANF: vhdi_node_ist_get_value_addr('./simv: undefined symbol: vhdi_node_ist_get_value_addr')
+ANF: vhdi_enc_def_traverse_module('./simv: undefined symbol: vhdi_enc_def_traverse_module')
+ANF: vhdi_enc_def_traverse_scope('./simv: undefined symbol: vhdi_enc_def_traverse_scope')
+ANF: vhdi_enc_def_traverse_variable('./simv: undefined symbol: vhdi_enc_def_traverse_variable')
+ANF: vhdi_enc_ist_traverse_scope('./simv: undefined symbol: vhdi_enc_ist_traverse_scope')
+ANF: vhdi_enc_ist_traverse_variable('./simv: undefined symbol: vhdi_enc_ist_traverse_variable')
+ANF: vhdi_enc_ist_get_module_id('./simv: undefined symbol: vhdi_enc_ist_get_module_id')
+ANF: vhdi_enc_def_get_handle_by_module_id('./simv: undefined symbol: vhdi_enc_def_get_handle_by_module_id')
+VCS compile option:
+ option[0]: ./simv
+ option[1]: -cm
+ option[2]: assert
+ option[3]: +UVM_TESTNAME=chiBaseTest
+ option[4]: +UVM_VERBOSITY=UVM_MEDIUM
+ option[5]: -sv_seed
+ option[6]: random
+ option[7]: -cm_dir
+ option[8]: chiBaseTest/coverage
+ option[9]: -l
+ option[10]: chiBaseTest/chiBaseTest.log
+ option[11]: /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/bin/vcs1
+ option[12]: -Mcc=gcc
+ option[13]: -Mcplusplus=g++
+ option[14]: -Masflags=
+ option[15]: -Mcfl= -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/include 
+ option[16]: -Mxllcflags=
+ option[17]: -Mxcflags= -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -I/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/include
+ option[18]: -Mldflags= -rdynamic 
+ option[19]: -Mout=simv
+ option[20]: -Mamsrun=
+ option[21]: -Mvcsaceobjs=
+ option[22]: -Mobjects= /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/libvirsim.so /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/liberrorinf.so /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/libsnpsmalloc.so /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/libvfs.so 
+ option[23]: -Mexternalobj=
+ option[24]: -Msaverestoreobj=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/vcs_save_restore_new.o
+ option[25]: -Mcrt0=
+ option[26]: -Mcrtn=
+ option[27]: -Mcsrc=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/dpi/uvm_dpi.cc /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp 
+ option[28]: -Msyslibs=/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/pli.a -ldl 
+ option[29]: -l
+ option[30]: chiTest.log
+ option[31]: +define+UVM_VERDI_VIF_RECORD
+ option[32]: +define+UVM_VCS_RECORD
+ option[33]: +incdir+/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/vcs
+ option[34]: /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/uvm_pkg.sv
+ option[35]: /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
+ option[36]: +incdir+/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/verdi
+ option[37]: /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
+ option[38]: -full64
+ option[39]: +v2k
+ option[40]: -cm
+ option[41]: assert
+ option[42]: -debug_access+all
+ option[43]: +vpi
+ option[44]: +vcsd1
+ option[45]: +itf+/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/vcsdp_lite.tab
+ option[46]: -debug_acc+pp+dmptf
+ option[47]: -ntb_opts
+ option[48]: uvm-1.2
+ option[49]: +incdir+/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/
+ option[50]: 
+ option[51]: +memcbk
+ option[52]: -debug_access
+ option[53]: +vcs+fsdbon+all
+ option[54]: -override_timescale=1ns/1ps
+ option[55]: +plusarg_ignore
+ option[56]: -picarchive
+ option[57]: -P
+ option[58]: /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/verdi.tab
+ option[59]: -fsdb
+ option[60]: -sverilog
+ option[61]: -gen_obj
+ option[62]: -f
+ option[63]: ../compile.f
+ option[64]: -load
+ option[65]: /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/libnovas.so:FSDBDumpCmd
+Chronologic Simulation VCS Release Q-2020.03-SP2-8_Full64
+Linux 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64
+CPU cores: 256
+Limit information:
+======================================
+cputime		unlimited
+filesize		unlimited
+datasize		unlimited
+stacksize		8209 kbytes
+coredumpsize		0 kbytes
+memoryuse		unlimited
+vmemoryuse		unlimited
+descriptors		4096
+memorylocked		64 kbytes
+maxproc		4096
+======================================
+(Special)Runtime environment variables:
+
+Runtime environment variables:
+SHELL=/bin/bash
+_=/usr/bin/csh
+HISTCONTROL=ignoredups
+SNPSLMD_LICENSE_FILE=27020@ls01.trg.vlsiexpert.in
+SNPSLMD_QUEUE=true
+XDG_DATA_DIRS=/home/ayushrathish/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+MACHTYPE=x86_64
+LESSOPEN=||/usr/bin/lesspipe.sh %s
+SSH_CONNECTION=202.83.17.88 59951 192.168.1.16 22
+PATH=/fetools/synopsys/installed_tools/vc_static/U-2023.03-1/bin:/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME/bin:/fetools/synopsys/installed_tools/syn/S-2021.06-SP4/bin:/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/ayushrathish/bin/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+QT_GRAPHICSSYSTEM_CHECKED=1
+SSH_TTY=/dev/pts/438
+XDG_RUNTIME_DIR=/run/user/6072
+VENDOR=unknown
+ICC_HOME=/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;05;37;41:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.jpg=01;35:*.jpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.axv=01;35:*.anx=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=01;36:*.au=01;36:*.flac=01;36:*.mid=01;36:*.midi=01;36:*.mka=01;36:*.mp3=01;36:*.mpc=01;36:*.ogg=01;36:*.ra=01;36:*.wav=01;36:*.axa=01;36:*.oga=01;36:*.spx=01;36:*.xspf=01;36:
+VCS_HOME=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8
+PWD=/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim
+VERDI_HOME=/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8
+HOME=/home/ayushrathish
+LOGNAME=ayushrathish
+HOSTNAME=feserver.mirafra.com
+SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
+OSTYPE=linux
+SHLVL=2
+XDG_SESSION_ID=116936
+USER=ayushrathish
+QTLIB=/usr/lib64/qt-3.3/lib
+REMOTEHOST=mail11.mirafra.com
+OLDPWD=/home/ayushrathish
+VC_STATIC_HOME=/fetools/synopsys/installed_tools/vc_static/U-2023.03-1
+FORMALITY=/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2
+MAKEFLAGS=si
+MFLAGS=-si
+SSH_CLIENT=202.83.17.88 59951 22
+MAIL=/var/spool/mail/ayushrathish
+SPYGLASS_HOME=/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME
+DC_HOME=/fetools/synopsys/installed_tools/syn/S-2021.06-SP4
+HOSTTYPE=x86_64-linux
+HISTSIZE=1000
+GROUP=ayushrathish
+QTINC=/usr/lib64/qt-3.3/include
+Prime_HOME=/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2
+QTDIR=/usr/lib64/qt-3.3
+LANG=en_US.UTF-8
+TERM=xterm
+HOST=feserver.mirafra.com
+MAKELEVEL=1
+VCS_PATHMAP_PRELOAD_DONE=1
+VCS_STACK_EXEC=true
+VCS_EXEC_DONE=1
+LC_ALL=C
+DVE=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/gui/dve
+SPECMAN_OUTPUT_TO_TTY=1
+FLEXLM_BORROWFILE=/home/ayushrathish/.feserver.mirafra.com-borrow.txt
+Runtime command line arguments:
+argv[0]=./simv
+argv[1]=-cm
+argv[2]=assert
+argv[3]=+UVM_TESTNAME=chiBaseTest
+argv[4]=+UVM_VERBOSITY=UVM_MEDIUM
+argv[5]=-sv_seed
+argv[6]=random
+argv[7]=-cm_dir
+argv[8]=chiBaseTest/coverage
+argv[9]=-l
+argv[10]=chiBaseTest/chiBaseTest.log
+236 profile - 100
+          CPU/Mem usage: 0.210 sys,  0.460 user,  354.07M mem
+237 Elapsed time:    0:00:02    Tue Dec 22 15:11:04 2026
+238 pliAppInit
+239 FSDB_GATE is set.
+240 FSDB_RTL is set.
+241 FSDB_RTL is set.
+242 FSDB_FIELDTYPE is set.
+243 Enable Parallel Dumping.
+244 pliAppMiscSet: New Sim Round
+245 pliEntryInit
+246 LIBSSCORE=found /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/lib/LINUXAMD64/libsscore_vcs202003.so through $NOVAS_HOME setting.
+247 FSDB Dumper for VCS, Release Verdi_Q-2020.03-SP2-8, Linux x86_64/64bit, 08/31/2021
+248 (C) 1996 - 2021 by Synopsys, Inc.
+249 DVDI_is_vir_unload_enabled is enable
+250 FSDB_VCS_ENABLE_NATIVE_VC is enable
+251 sps_call_fsdbDumpvars_vd_main at 0 : Unknown source file(0)
+252 argv[0]: (+all)
+253 *Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+254 *Verdi* : Create FSDB file 'novas.fsdb'
+255 compile option from '/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/simv.daidir/vcs_rebuild'.
+256   "vcs '-full64' '-sverilog' '+v2k' '-cm' 'assert' '-debug_access+all' '-debug_acc+pp+dmptf' '-ntb_opts' 'uvm-1.2' '+ntb_random_seed_automatic' '+memcbk' '+vcs+fsdbon+all' '-override_timescale=1ns/1ps' '-l' 'chiTest.log' '+plusarg_ignore' '-f' '../compile.f' 2>&1"
+257 [spi_vcs_vd_ppi_create_root]: no upf option
+258 FSDB dumper cannot dump UPF related power signal ($power_tree): no ppiPowerNetwork.
+259 Power dumping is enabled and VIR_REDUCTION may not work.
+260 *Verdi* : Begin traversing the scopes, layer (0).
+261 *Verdi* : Enable +all dumping.
+262 *Verdi* : End of traversing.
+263 pliAppHDL_DumpVarComplete traverse var: profile - 
+          CPU/Mem usage: 0.270 sys,  0.680 user,  473.93M mem
+                   incr: 0.050 sys,  0.210 user,  28.11M mem
+                   accu: 0.050 sys,  0.210 user,  28.11M mem
+              accu incr: 0.050 sys,  0.210 user,  28.11M mem
+
+          Count usage: 99337 var,  97831 idcode,  12084 callback
+                 incr: 99337 var,  97831 idcode,  12084 callback
+                 accu: 99337 var,  97831 idcode,  12084 callback
+            accu incr: 99337 var,  97831 idcode,  12084 callback
+264 Elapsed time:    0:00:03    Tue Dec 22 15:11:05 2026
+265 pliAppHDL_DumpVarComplete: profile - 
+          CPU/Mem usage: 0.290 sys,  0.700 user,  481.42M mem
+                   incr: 0.020 sys,  0.020 user,  7.49M mem
+                   accu: 0.070 sys,  0.230 user,  35.60M mem
+              accu incr: 0.020 sys,  0.020 user,  7.49M mem
+
+          Count usage: 99337 var,  97831 idcode,  12084 callback
+                 incr: 0 var,  0 idcode,  0 callback
+                 accu: 99337 var,  97831 idcode,  12084 callback
+            accu incr: 0 var,  0 idcode,  0 callback
+266 Elapsed time:    0:00:03    Tue Dec 22 15:11:05 2026
+267 End of simulation at 1000000
+268 Elapsed time:    0:00:12    Tue Dec 22 15:11:14 2026
+269 Begin FSDB profile info:
+270 FSDB Writer : bc1(235152) bcn(473511) mtf/stf(0/0)
+FSDB Writer elapsed time : flush(0.061541) io wait(0.000000) theadpool wait(0.000000)
+FSDB Writer cpu time : MT Compression : 0
+271 End FSDB profile info
+272 Parallel profile     - ProducerThread:1 ConsumerThread:1 Buffer:64MB
+273                      - BlockUsed:4 Acquire:163535 BufferUsed:5757833
+274                      - Flush:2 Expand:0 ProducerWait:0 ConsumerWait:2
+275                      - MainProducerTime:10.709506822 TotalConsumerTime:0.071778862
+276                      - ElapsedTime:10.107594000
+277 Producer   0 profile - BlockUsed:4 Acquire:163535 BufferUsed:5757833
+278 Consumer   0 profile - Affinity:-1 CPUTime:0.071778862 LifeTime:0.675070296 (0.11%)
+279                      - BlockUsed:4 Acquire:163535 BufferUsed:5757833
+280 SimExit
+281 Elapsed time:    0:00:13    Tue Dec 22 15:11:15 2026
+282 Sim process exit
