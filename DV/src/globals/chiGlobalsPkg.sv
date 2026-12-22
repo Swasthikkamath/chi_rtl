@@ -37,6 +37,7 @@ package chiGlobalsPkg;
   parameter int DataCheck_W = 0; // 0 for zero or other value for DW/8
   parameter int Poison_W = 0; // 0 for zero or other value for DW/64
 
+  parameter int NUM_OF_CREDIT = 15;
 
   parameter int M  = 0; // Legal values 0, 12, 15
   parameter int PB = 0; // Legal values 0, 4
