@@ -156,7 +156,7 @@ Limit information:
 cputime		unlimited
 filesize		unlimited
 datasize		unlimited
-stacksize		8209 kbytes
+stacksize		8309 kbytes
 coredumpsize		0 kbytes
 memoryuse		unlimited
 vmemoryuse		unlimited
@@ -175,10 +175,10 @@ SNPSLMD_QUEUE=true
 XDG_DATA_DIRS=/home/ayushrathish/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
 MACHTYPE=x86_64
 LESSOPEN=||/usr/bin/lesspipe.sh %s
-SSH_CONNECTION=202.83.17.88 59951 192.168.1.16 22
+SSH_CONNECTION=45.127.46.39 40628 192.168.1.16 22
 PATH=/fetools/synopsys/installed_tools/vc_static/U-2023.03-1/bin:/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME/bin:/fetools/synopsys/installed_tools/syn/S-2021.06-SP4/bin:/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/ayushrathish/bin/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin
 QT_GRAPHICSSYSTEM_CHECKED=1
-SSH_TTY=/dev/pts/438
+SSH_TTY=/dev/pts/326
 XDG_RUNTIME_DIR=/run/user/6072
 VENDOR=unknown
 ICC_HOME=/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1
@@ -192,16 +192,16 @@ HOSTNAME=feserver.mirafra.com
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 OSTYPE=linux
 SHLVL=2
-XDG_SESSION_ID=116936
+XDG_SESSION_ID=117021
 USER=ayushrathish
 QTLIB=/usr/lib64/qt-3.3/lib
-REMOTEHOST=mail11.mirafra.com
-OLDPWD=/home/ayushrathish
+REMOTEHOST=45.127.46.39
+OLDPWD=/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/src/hvlTop/chiEnv/subordinateNode
 VC_STATIC_HOME=/fetools/synopsys/installed_tools/vc_static/U-2023.03-1
 FORMALITY=/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2
 MAKEFLAGS=si
 MFLAGS=-si
-SSH_CLIENT=202.83.17.88 59951 22
+SSH_CLIENT=45.127.46.39 40628 22
 MAIL=/var/spool/mail/ayushrathish
 SPYGLASS_HOME=/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME
 DC_HOME=/fetools/synopsys/installed_tools/syn/S-2021.06-SP4
@@ -235,8 +235,8 @@ argv[8]=chiBaseTest/coverage
 argv[9]=-l
 argv[10]=chiBaseTest/chiBaseTest.log
 236 profile - 100
-          CPU/Mem usage: 0.210 sys,  0.460 user,  354.07M mem
-237 Elapsed time:    0:00:02    Tue Dec 22 15:11:04 2026
+          CPU/Mem usage: 0.250 sys,  0.490 user,  354.25M mem
+237 Elapsed time:    0:00:03    Wed Dec 23 01:18:41 2026
 238 pliAppInit
 239 FSDB_GATE is set.
 240 FSDB_RTL is set.
@@ -263,42 +263,42 @@ argv[10]=chiBaseTest/chiBaseTest.log
 261 *Verdi* : Enable +all dumping.
 262 *Verdi* : End of traversing.
 263 pliAppHDL_DumpVarComplete traverse var: profile - 
-          CPU/Mem usage: 0.270 sys,  0.680 user,  473.93M mem
-                   incr: 0.050 sys,  0.210 user,  28.11M mem
-                   accu: 0.050 sys,  0.210 user,  28.11M mem
-              accu incr: 0.050 sys,  0.210 user,  28.11M mem
+          CPU/Mem usage: 0.310 sys,  0.700 user,  474.19M mem
+                   incr: 0.050 sys,  0.200 user,  28.19M mem
+                   accu: 0.050 sys,  0.200 user,  28.19M mem
+              accu incr: 0.050 sys,  0.200 user,  28.19M mem
 
           Count usage: 99337 var,  97831 idcode,  12084 callback
                  incr: 99337 var,  97831 idcode,  12084 callback
                  accu: 99337 var,  97831 idcode,  12084 callback
             accu incr: 99337 var,  97831 idcode,  12084 callback
-264 Elapsed time:    0:00:03    Tue Dec 22 15:11:05 2026
+264 Elapsed time:    0:00:03    Wed Dec 23 01:18:41 2026
 265 pliAppHDL_DumpVarComplete: profile - 
-          CPU/Mem usage: 0.290 sys,  0.700 user,  481.42M mem
-                   incr: 0.020 sys,  0.020 user,  7.49M mem
-                   accu: 0.070 sys,  0.230 user,  35.60M mem
-              accu incr: 0.020 sys,  0.020 user,  7.49M mem
+          CPU/Mem usage: 0.320 sys,  0.710 user,  481.69M mem
+                   incr: 0.010 sys,  0.010 user,  7.49M mem
+                   accu: 0.060 sys,  0.210 user,  35.68M mem
+              accu incr: 0.010 sys,  0.010 user,  7.49M mem
 
           Count usage: 99337 var,  97831 idcode,  12084 callback
                  incr: 0 var,  0 idcode,  0 callback
                  accu: 99337 var,  97831 idcode,  12084 callback
             accu incr: 0 var,  0 idcode,  0 callback
-266 Elapsed time:    0:00:03    Tue Dec 22 15:11:05 2026
+266 Elapsed time:    0:00:03    Wed Dec 23 01:18:41 2026
 267 End of simulation at 1000000
-268 Elapsed time:    0:00:12    Tue Dec 22 15:11:14 2026
+268 Elapsed time:    0:00:13    Wed Dec 23 01:18:51 2026
 269 Begin FSDB profile info:
 270 FSDB Writer : bc1(235152) bcn(473511) mtf/stf(0/0)
-FSDB Writer elapsed time : flush(0.061541) io wait(0.000000) theadpool wait(0.000000)
+FSDB Writer elapsed time : flush(0.082622) io wait(0.000000) theadpool wait(0.000000)
 FSDB Writer cpu time : MT Compression : 0
 271 End FSDB profile info
 272 Parallel profile     - ProducerThread:1 ConsumerThread:1 Buffer:64MB
 273                      - BlockUsed:4 Acquire:163535 BufferUsed:5757833
 274                      - Flush:2 Expand:0 ProducerWait:0 ConsumerWait:2
-275                      - MainProducerTime:10.709506822 TotalConsumerTime:0.071778862
-276                      - ElapsedTime:10.107594000
+275                      - MainProducerTime:11.293630868 TotalConsumerTime:0.087679813
+276                      - ElapsedTime:10.659929000
 277 Producer   0 profile - BlockUsed:4 Acquire:163535 BufferUsed:5757833
-278 Consumer   0 profile - Affinity:-1 CPUTime:0.071778862 LifeTime:0.675070296 (0.11%)
+278 Consumer   0 profile - Affinity:-1 CPUTime:0.087679813 LifeTime:0.839125637 (0.10%)
 279                      - BlockUsed:4 Acquire:163535 BufferUsed:5757833
 280 SimExit
-281 Elapsed time:    0:00:13    Tue Dec 22 15:11:15 2026
+281 Elapsed time:    0:00:13    Wed Dec 23 01:18:51 2026
 282 Sim process exit

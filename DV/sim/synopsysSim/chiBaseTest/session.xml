@@ -1,6 +1,6 @@
-<session version="1.1" release="Q-2020.03-SP2-8" timestp="2026-12-22 09:41:15 GMT">
+<session version="1.1" release="Q-2020.03-SP2-8" timestp="2026-12-22 19:48:51 GMT">
   <info>
-    <attr name="datetime" value="Tue Dec 22 15:11:18 2026
+    <attr name="datetime" value="Wed Dec 23 01:18:55 2026
 "/>
     <attr name="command" value="urg -report chiBaseTest -dir chiBaseTest/coverage.vdb"/>
   </info>
