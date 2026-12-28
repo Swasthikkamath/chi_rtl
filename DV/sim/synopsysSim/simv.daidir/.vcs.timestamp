@@ -849,10 +849,15 @@ assert
 uvm-1.2
 /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/verdi.tab
 ../compile.f
-44
-XDG_SESSION_ID=117021
+61
+XDG_SESSION_ID=79973
 XDG_RUNTIME_DIR=/run/user/6072
-XDG_DATA_DIRS=/home/ayushrathish/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+XDG_MENU_PREFIX=xfce-
+XDG_DATA_DIRS=/home/ayushrathish/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/usr/share
+XDG_CURRENT_DESKTOP=XFCE
+XDG_CONFIG_DIRS=/etc/xdg
+VTE_VERSION=5204
+VNCDESKTOP=feserver.mirafra.com:14 (ayushrathish)
 VMR_MODE_FLAG=64
 VERDI_HOME=/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8
 VENDOR=unknown
@@ -867,15 +872,18 @@ VCS_ARG_ADDED_FOR_TMP=1
 VCS_ARCH=linux64
 UNAME=/bin/uname
 TOOL_HOME=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64
-SSH_TTY=/dev/pts/326
-SSH_CONNECTION=45.127.46.39 40628 192.168.1.16 22
-SSH_CLIENT=45.127.46.39 40628 22
+SSH_TTY=/dev/pts/242
+SSH_CONNECTION=106.51.38.11 54127 192.168.1.16 22
+SSH_CLIENT=106.51.38.11 54127 22
+SSH_AUTH_SOCK=/tmp/ssh-qRhPjgOzPrFS/agent.12357
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
+SSH_AGENT_PID=12358
 SPYGLASS_HOME=/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME
 SNPSLMD_QUEUE=true
+SESSION_MANAGER=local/unix:@/tmp/.ICE-unix/12327,unix/unix:/tmp/.ICE-unix/12327
 SCRNAME=vcs
 SCRIPT_NAME=vcs
-REMOTEHOST=45.127.46.39
+REMOTEHOST=106.51.38.11
 QT_GRAPHICSSYSTEM_CHECKED=1
 QTLIB=/usr/lib64/qt-3.3/lib
 QTINC=/usr/lib64/qt-3.3/include
@@ -883,6 +891,8 @@ QTDIR=/usr/lib64/qt-3.3
 Prime_HOME=/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2
 OVA_UUM=0
 OSTYPE=linux
+MTI_HOME=/tools/mentor/questasim/questasim/
+MGLS_HOME=/tools/mentor/questasim/questasim/linux/mgls
 MFLAGS=-si
 MAKELEVEL=1
 MAKEFLAGS=si
@@ -890,10 +900,17 @@ LESSOPEN=||/usr/bin/lesspipe.sh %s
 LC_ALL=C
 ICC_HOME=/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1
 HOSTTYPE=x86_64-linux
+HOME_0IN=/tools/mentor/questacdc/linux
 HISTCONTROL=ignoredups
 GROUP=ayushrathish
+GLADE_PIXMAP_PATH=:
+GLADE_MODULE_PATH=:
+GLADE_CATALOG_PATH=:
 FORMALITY=/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2
+DESKTOP_SESSION=xfce
 DC_HOME=/fetools/synopsys/installed_tools/syn/S-2021.06-SP4
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-3yKrZYfs5V,guid=2585e00ef50f2529c821de446a843a44
+COLORTERM=truecolor
 0
 255
 1797922182 ../../src/hvlTop/chiTest/chiBaseTest.sv
@@ -906,7 +923,7 @@ DC_HOME=/fetools/synopsys/installed_tools/syn/S-2021.06-SP4
 1796797780 ../../src/hvlTop/chiEnv/chiEnvConfig.sv
 1796797780 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodeAgent.sv
 1796797780 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodeMonitorProxy.sv
-1797968840 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodeDriverProxy.sv
+1798440367 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodeDriverProxy.sv
 1796797780 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodeSequencer.sv
 1797921961 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodeCfgConverter.sv
 1796797780 ../../src/hvlTop/chiEnv/subordinateNode/chiSubordinateNodeSeqItemConverter.sv
@@ -1084,10 +1101,10 @@ DC_HOME=/fetools/synopsys/installed_tools/syn/S-2021.06-SP4
 1631418287 /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/macros/uvm_global_defines.svh
 1631418287 /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/macros/uvm_version_defines.svh
 1631418288 /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/uvm_macros.svh
-1796797780 ../../src/hvlTop/hvlTop.sv
+1798440346 ../../src/hvlTop/hvlTop.sv
 1797922181 ../../src/hdlTop/hdlTop.sv
 1797921911 ../../src/hdlTop/chiSubordinateNodeAgentBfm/chiSubordinateNodeMonitorBfm.sv
-1797922347 ../../src/hdlTop/chiSubordinateNodeAgentBfm/chiSubordinateNodeDriverBfm.sv
+1798442940 ../../src/hdlTop/chiSubordinateNodeAgentBfm/chiSubordinateNodeDriverBfm.sv
 1797921887 ../../src/hdlTop/chiSubordinateNodeAgentBfm/chiSubordinateNodeAgentBfm.sv
 1796797780 ../../src/hdlTop/chiRequestNodeAgentBfm/chiRequestNodeMonitorBfm.sv
 1797488186 ../../src/hdlTop/chiRequestNodeAgentBfm/chiRequestNodeDriverBfm.sv
@@ -1158,5 +1175,5 @@ DC_HOME=/fetools/synopsys/installed_tools/syn/S-2021.06-SP4
 1631416743 /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/liberrorinf.so
 1631416702 /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/libsnpsmalloc.so
 1631416739 /fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/linux64/lib/libvfs.so
-1797968909 simv.daidir
+1798443277 simv.daidir
 -1 partitionlib

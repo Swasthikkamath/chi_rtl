@@ -2672,11 +2672,17 @@ void  hs_0_M_33_1__simv_daidir (UB  * pcode, scalar  val, U  I691, scalar  * I13
 void  hs_0_M_33_2__simv_daidir (UB  * pcode);
 void  hs_0_M_33_5__simv_daidir (UB  * pcode, UB  val);
 void  hs_0_M_33_11__simv_daidir (UB  * pcode, scalar  val);
-void  hs_0_M_35_21__simv_daidir (UB  * pcode, scalar  val);
-void  hs_0_M_35_0__simv_daidir (UB  * pcode, scalar  val);
-void  hs_0_M_35_1__simv_daidir (UB  * pcode, scalar  val, U  I691, scalar  * I1351, U  did);
-void  hs_0_M_35_2__simv_daidir (UB  * pcode);
-void  hs_0_M_35_11__simv_daidir (UB  * pcode, scalar  val);
+void  hs_0_M_34_21__simv_daidir (UB  * pcode, scalar  val);
+void  hs_0_M_34_0__simv_daidir (UB  * pcode, scalar  val);
+void  hs_0_M_34_1__simv_daidir (UB  * pcode, scalar  val, U  I691, scalar  * I1351, U  did);
+void  hs_0_M_34_2__simv_daidir (UB  * pcode);
+void  hs_0_M_34_5__simv_daidir (UB  * pcode, UB  val);
+void  hs_0_M_34_11__simv_daidir (UB  * pcode, scalar  val);
+void  hs_0_M_36_21__simv_daidir (UB  * pcode, scalar  val);
+void  hs_0_M_36_0__simv_daidir (UB  * pcode, scalar  val);
+void  hs_0_M_36_1__simv_daidir (UB  * pcode, scalar  val, U  I691, scalar  * I1351, U  did);
+void  hs_0_M_36_2__simv_daidir (UB  * pcode);
+void  hs_0_M_36_11__simv_daidir (UB  * pcode, scalar  val);
 void  hsG_0__0 (struct dummyq_struct * I1336, EBLK  * I1331, U  I699);
 #ifdef __cplusplus
 }

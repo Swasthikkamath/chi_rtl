@@ -156,7 +156,7 @@ Limit information:
 cputime		unlimited
 filesize		unlimited
 datasize		unlimited
-stacksize		8309 kbytes
+stacksize		8209 kbytes
 coredumpsize		0 kbytes
 memoryuse		unlimited
 vmemoryuse		unlimited
@@ -167,41 +167,62 @@ maxproc		4096
 (Special)Runtime environment variables:
 
 Runtime environment variables:
+DESKTOP_SESSION=xfce
 SHELL=/bin/bash
+VTE_VERSION=5204
 _=/usr/bin/csh
+XDG_CONFIG_DIRS=/etc/xdg
 HISTCONTROL=ignoredups
 SNPSLMD_LICENSE_FILE=27020@ls01.trg.vlsiexpert.in
 SNPSLMD_QUEUE=true
-XDG_DATA_DIRS=/home/ayushrathish/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+XDG_DATA_DIRS=/home/ayushrathish/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/usr/share
+GLADE_PIXMAP_PATH=:
 MACHTYPE=x86_64
 LESSOPEN=||/usr/bin/lesspipe.sh %s
-SSH_CONNECTION=45.127.46.39 40628 192.168.1.16 22
-PATH=/fetools/synopsys/installed_tools/vc_static/U-2023.03-1/bin:/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME/bin:/fetools/synopsys/installed_tools/syn/S-2021.06-SP4/bin:/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/ayushrathish/bin/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+SSH_CONNECTION=106.51.38.11 54127 192.168.1.16 22
+PATH=/fetools/synopsys/installed_tools/vc_static/U-2023.03-1/bin:/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME/bin:/fetools/synopsys/installed_tools/syn/S-2021.06-SP4/bin:/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1/bin:/fetools/synopsys/installed_tools/vc_static/U-2023.03-1/bin:/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME/bin:/fetools/synopsys/installed_tools/syn/S-2021.06-SP4/bin:/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1/bin:/fetools/synopsys/installed_tools/vc_static/U-2023.03-1/bin:/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME/bin:/fetools/synopsys/installed_tools/syn/S-2021.06-SP4/bin:/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8/bin:/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2/bin:/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/ayushrathish/bin/tools/mentor/questasim/questasim/linux/mgls/bin:/tools/mentor/questasim/questasim/bin:/tools/mentor/questacdc/linux/bin:/tools/AP_18.1.rel.1/bin/rhel6-64/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+LM_LICENSE_FILE=1717@192.168.1.2
 QT_GRAPHICSSYSTEM_CHECKED=1
-SSH_TTY=/dev/pts/326
+SESSION_MANAGER=local/unix:@/tmp/.ICE-unix/12327,unix/unix:/tmp/.ICE-unix/12327
+SSH_TTY=/dev/pts/242
 XDG_RUNTIME_DIR=/run/user/6072
 VENDOR=unknown
+WINDOWID=16777219
+GLADE_CATALOG_PATH=:
 ICC_HOME=/fetools/synopsys/installed_tools/icc2/Q-2019.12-SP1
-LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;05;37;41:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.jpg=01;35:*.jpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.axv=01;35:*.anx=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=01;36:*.au=01;36:*.flac=01;36:*.mid=01;36:*.midi=01;36:*.mka=01;36:*.mp3=01;36:*.mpc=01;36:*.ogg=01;36:*.ra=01;36:*.wav=01;36:*.axa=01;36:*.oga=01;36:*.spx=01;36:*.xspf=01;36:
+XDG_MENU_PREFIX=xfce-
+GLADE_MODULE_PATH=:
+LS_COLORS=rs=0:di=38;5;27:ln=38;5;51:mh=44;38;5;15:pi=40;38;5;11:so=38;5;13:do=38;5;5:bd=48;5;232;38;5;11:cd=48;5;232;38;5;3:or=48;5;232;38;5;9:mi=05;48;5;232;38;5;15:su=48;5;196;38;5;15:sg=48;5;11;38;5;16:ca=48;5;196;38;5;226:tw=48;5;10;38;5;16:ow=48;5;10;38;5;21:st=48;5;21;38;5;15:ex=38;5;34:*.tar=38;5;9:*.tgz=38;5;9:*.arc=38;5;9:*.arj=38;5;9:*.taz=38;5;9:*.lha=38;5;9:*.lz4=38;5;9:*.lzh=38;5;9:*.lzma=38;5;9:*.tlz=38;5;9:*.txz=38;5;9:*.tzo=38;5;9:*.t7z=38;5;9:*.zip=38;5;9:*.z=38;5;9:*.Z=38;5;9:*.dz=38;5;9:*.gz=38;5;9:*.lrz=38;5;9:*.lz=38;5;9:*.lzo=38;5;9:*.xz=38;5;9:*.bz2=38;5;9:*.bz=38;5;9:*.tbz=38;5;9:*.tbz2=38;5;9:*.tz=38;5;9:*.deb=38;5;9:*.rpm=38;5;9:*.jar=38;5;9:*.war=38;5;9:*.ear=38;5;9:*.sar=38;5;9:*.rar=38;5;9:*.alz=38;5;9:*.ace=38;5;9:*.zoo=38;5;9:*.cpio=38;5;9:*.7z=38;5;9:*.rz=38;5;9:*.cab=38;5;9:*.jpg=38;5;13:*.jpeg=38;5;13:*.gif=38;5;13:*.bmp=38;5;13:*.pbm=38;5;13:*.pgm=38;5;13:*.ppm=38;5;13:*.tga=38;5;13:*.xbm=38;5;13:*.xpm=38;5;13:*.tif=38;5;13:*.tiff=38;5;13:*.png=38;5;13:*.svg=38;5;13:*.svgz=38;5;13:*.mng=38;5;13:*.pcx=38;5;13:*.mov=38;5;13:*.mpg=38;5;13:*.mpeg=38;5;13:*.m2v=38;5;13:*.mkv=38;5;13:*.webm=38;5;13:*.ogm=38;5;13:*.mp4=38;5;13:*.m4v=38;5;13:*.mp4v=38;5;13:*.vob=38;5;13:*.qt=38;5;13:*.nuv=38;5;13:*.wmv=38;5;13:*.asf=38;5;13:*.rm=38;5;13:*.rmvb=38;5;13:*.flc=38;5;13:*.avi=38;5;13:*.fli=38;5;13:*.flv=38;5;13:*.gl=38;5;13:*.dl=38;5;13:*.xcf=38;5;13:*.xwd=38;5;13:*.yuv=38;5;13:*.cgm=38;5;13:*.emf=38;5;13:*.axv=38;5;13:*.anx=38;5;13:*.ogv=38;5;13:*.ogx=38;5;13:*.aac=38;5;45:*.au=38;5;45:*.flac=38;5;45:*.mid=38;5;45:*.midi=38;5;45:*.mka=38;5;45:*.mp3=38;5;45:*.mpc=38;5;45:*.ogg=38;5;45:*.ra=38;5;45:*.wav=38;5;45:*.axa=38;5;45:*.oga=38;5;45:*.spx=38;5;45:*.xspf=38;5;45:
+SSH_AUTH_SOCK=/tmp/ssh-qRhPjgOzPrFS/agent.12357
+DISPLAY=:14.0
+HOME=/home/ayushrathish
 VCS_HOME=/fetools/synopsys/installed_tools/vcs/vcs/Q-2020.03-SP2-8
 PWD=/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim
+MTI_HOME=/tools/mentor/questasim/questasim/
+MGLS_HOME=/tools/mentor/questasim/questasim/linux/mgls
+SSH_AGENT_PID=12358
 VERDI_HOME=/fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8
-HOME=/home/ayushrathish
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-3yKrZYfs5V,guid=2585e00ef50f2529c821de446a843a44
+LD_LIBRARY_PATH=/tools/mentor/questasim/questasim
 LOGNAME=ayushrathish
 HOSTNAME=feserver.mirafra.com
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
+COLORTERM=truecolor
 OSTYPE=linux
-SHLVL=2
-XDG_SESSION_ID=117021
+SHLVL=9
+HOME_0IN=/tools/mentor/questacdc/linux
+XDG_SESSION_ID=79973
 USER=ayushrathish
 QTLIB=/usr/lib64/qt-3.3/lib
-REMOTEHOST=45.127.46.39
-OLDPWD=/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/src/hvlTop/chiEnv/subordinateNode
+XDG_CURRENT_DESKTOP=XFCE
+VNCDESKTOP=feserver.mirafra.com:14 (ayushrathish)
+REMOTEHOST=106.51.38.11
+OLDPWD=/fetools/work_area/frontend/Batch_10/Ayush
 VC_STATIC_HOME=/fetools/synopsys/installed_tools/vc_static/U-2023.03-1
 FORMALITY=/fetools/synopsys/installed_tools/Formality/fm/S-2021.06-SP2
 MAKEFLAGS=si
 MFLAGS=-si
-SSH_CLIENT=45.127.46.39 40628 22
+SSH_CLIENT=106.51.38.11 54127 22
 MAIL=/var/spool/mail/ayushrathish
 SPYGLASS_HOME=/fetools/synopsys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME
 DC_HOME=/fetools/synopsys/installed_tools/syn/S-2021.06-SP4
@@ -212,7 +233,7 @@ QTINC=/usr/lib64/qt-3.3/include
 Prime_HOME=/fetools/synopsys/installed_tools/primetime/prime/S-2021.06-SP2
 QTDIR=/usr/lib64/qt-3.3
 LANG=en_US.UTF-8
-TERM=xterm
+TERM=xterm-256color
 HOST=feserver.mirafra.com
 MAKELEVEL=1
 VCS_PATHMAP_PRELOAD_DONE=1
@@ -234,71 +255,71 @@ argv[7]=-cm_dir
 argv[8]=chiBaseTest/coverage
 argv[9]=-l
 argv[10]=chiBaseTest/chiBaseTest.log
-236 profile - 100
-          CPU/Mem usage: 0.250 sys,  0.490 user,  354.25M mem
-237 Elapsed time:    0:00:03    Wed Dec 23 01:18:41 2026
-238 pliAppInit
-239 FSDB_GATE is set.
-240 FSDB_RTL is set.
-241 FSDB_RTL is set.
-242 FSDB_FIELDTYPE is set.
-243 Enable Parallel Dumping.
-244 pliAppMiscSet: New Sim Round
-245 pliEntryInit
-246 LIBSSCORE=found /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/lib/LINUXAMD64/libsscore_vcs202003.so through $NOVAS_HOME setting.
-247 FSDB Dumper for VCS, Release Verdi_Q-2020.03-SP2-8, Linux x86_64/64bit, 08/31/2021
-248 (C) 1996 - 2021 by Synopsys, Inc.
-249 DVDI_is_vir_unload_enabled is enable
-250 FSDB_VCS_ENABLE_NATIVE_VC is enable
-251 sps_call_fsdbDumpvars_vd_main at 0 : Unknown source file(0)
-252 argv[0]: (+all)
-253 *Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
-254 *Verdi* : Create FSDB file 'novas.fsdb'
-255 compile option from '/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/simv.daidir/vcs_rebuild'.
-256   "vcs '-full64' '-sverilog' '+v2k' '-cm' 'assert' '-debug_access+all' '-debug_acc+pp+dmptf' '-ntb_opts' 'uvm-1.2' '+ntb_random_seed_automatic' '+memcbk' '+vcs+fsdbon+all' '-override_timescale=1ns/1ps' '-l' 'chiTest.log' '+plusarg_ignore' '-f' '../compile.f' 2>&1"
-257 [spi_vcs_vd_ppi_create_root]: no upf option
-258 FSDB dumper cannot dump UPF related power signal ($power_tree): no ppiPowerNetwork.
-259 Power dumping is enabled and VIR_REDUCTION may not work.
-260 *Verdi* : Begin traversing the scopes, layer (0).
-261 *Verdi* : Enable +all dumping.
-262 *Verdi* : End of traversing.
-263 pliAppHDL_DumpVarComplete traverse var: profile - 
-          CPU/Mem usage: 0.310 sys,  0.700 user,  474.19M mem
-                   incr: 0.050 sys,  0.200 user,  28.19M mem
-                   accu: 0.050 sys,  0.200 user,  28.19M mem
-              accu incr: 0.050 sys,  0.200 user,  28.19M mem
+257 profile - 100
+          CPU/Mem usage: 0.220 sys,  0.460 user,  354.25M mem
+258 Elapsed time:    0:00:02    Mon Dec 28 13:04:48 2026
+259 pliAppInit
+260 FSDB_GATE is set.
+261 FSDB_RTL is set.
+262 FSDB_RTL is set.
+263 FSDB_FIELDTYPE is set.
+264 Enable Parallel Dumping.
+265 pliAppMiscSet: New Sim Round
+266 pliEntryInit
+267 LIBSSCORE=found /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/share/PLI/lib/LINUXAMD64/libsscore_vcs202003.so through $NOVAS_HOME setting.
+268 FSDB Dumper for VCS, Release Verdi_Q-2020.03-SP2-8, Linux x86_64/64bit, 08/31/2021
+269 (C) 1996 - 2021 by Synopsys, Inc.
+270 DVDI_is_vir_unload_enabled is enable
+271 FSDB_VCS_ENABLE_NATIVE_VC is enable
+272 sps_call_fsdbDumpvars_vd_main at 0 : Unknown source file(0)
+273 argv[0]: (+all)
+274 *Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+275 *Verdi* : Create FSDB file 'novas.fsdb'
+276 compile option from '/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/simv.daidir/vcs_rebuild'.
+277   "vcs '-full64' '-sverilog' '+v2k' '-cm' 'assert' '-debug_access+all' '-debug_acc+pp+dmptf' '-ntb_opts' 'uvm-1.2' '+ntb_random_seed_automatic' '+memcbk' '+vcs+fsdbon+all' '-override_timescale=1ns/1ps' '-l' 'chiTest.log' '+plusarg_ignore' '-f' '../compile.f' 2>&1"
+278 [spi_vcs_vd_ppi_create_root]: no upf option
+279 FSDB dumper cannot dump UPF related power signal ($power_tree): no ppiPowerNetwork.
+280 Power dumping is enabled and VIR_REDUCTION may not work.
+281 *Verdi* : Begin traversing the scopes, layer (0).
+282 *Verdi* : Enable +all dumping.
+283 *Verdi* : End of traversing.
+284 pliAppHDL_DumpVarComplete traverse var: profile - 
+          CPU/Mem usage: 0.290 sys,  0.690 user,  474.19M mem
+                   incr: 0.050 sys,  0.220 user,  28.19M mem
+                   accu: 0.050 sys,  0.220 user,  28.19M mem
+              accu incr: 0.050 sys,  0.220 user,  28.19M mem
 
           Count usage: 99337 var,  97831 idcode,  12084 callback
                  incr: 99337 var,  97831 idcode,  12084 callback
                  accu: 99337 var,  97831 idcode,  12084 callback
             accu incr: 99337 var,  97831 idcode,  12084 callback
-264 Elapsed time:    0:00:03    Wed Dec 23 01:18:41 2026
-265 pliAppHDL_DumpVarComplete: profile - 
-          CPU/Mem usage: 0.320 sys,  0.710 user,  481.69M mem
-                   incr: 0.010 sys,  0.010 user,  7.49M mem
-                   accu: 0.060 sys,  0.210 user,  35.68M mem
-              accu incr: 0.010 sys,  0.010 user,  7.49M mem
+285 Elapsed time:    0:00:02    Mon Dec 28 13:04:48 2026
+286 pliAppHDL_DumpVarComplete: profile - 
+          CPU/Mem usage: 0.300 sys,  0.710 user,  481.69M mem
+                   incr: 0.010 sys,  0.020 user,  7.50M mem
+                   accu: 0.060 sys,  0.240 user,  35.70M mem
+              accu incr: 0.010 sys,  0.020 user,  7.50M mem
 
           Count usage: 99337 var,  97831 idcode,  12084 callback
                  incr: 0 var,  0 idcode,  0 callback
                  accu: 99337 var,  97831 idcode,  12084 callback
             accu incr: 0 var,  0 idcode,  0 callback
-266 Elapsed time:    0:00:03    Wed Dec 23 01:18:41 2026
-267 End of simulation at 1000000
-268 Elapsed time:    0:00:13    Wed Dec 23 01:18:51 2026
-269 Begin FSDB profile info:
-270 FSDB Writer : bc1(235152) bcn(473511) mtf/stf(0/0)
-FSDB Writer elapsed time : flush(0.082622) io wait(0.000000) theadpool wait(0.000000)
+287 Elapsed time:    0:00:02    Mon Dec 28 13:04:48 2026
+288 End of simulation at 1000000
+289 Elapsed time:    0:00:13    Mon Dec 28 13:04:59 2026
+290 Begin FSDB profile info:
+291 FSDB Writer : bc1(235464) bcn(474210) mtf/stf(0/0)
+FSDB Writer elapsed time : flush(0.085347) io wait(0.000000) theadpool wait(0.000000)
 FSDB Writer cpu time : MT Compression : 0
-271 End FSDB profile info
-272 Parallel profile     - ProducerThread:1 ConsumerThread:1 Buffer:64MB
-273                      - BlockUsed:4 Acquire:163535 BufferUsed:5757833
-274                      - Flush:2 Expand:0 ProducerWait:0 ConsumerWait:2
-275                      - MainProducerTime:11.293630868 TotalConsumerTime:0.087679813
-276                      - ElapsedTime:10.659929000
-277 Producer   0 profile - BlockUsed:4 Acquire:163535 BufferUsed:5757833
-278 Consumer   0 profile - Affinity:-1 CPUTime:0.087679813 LifeTime:0.839125637 (0.10%)
-279                      - BlockUsed:4 Acquire:163535 BufferUsed:5757833
-280 SimExit
-281 Elapsed time:    0:00:13    Wed Dec 23 01:18:51 2026
-282 Sim process exit
+292 End FSDB profile info
+293 Parallel profile     - ProducerThread:1 ConsumerThread:1 Buffer:64MB
+294                      - BlockUsed:4 Acquire:164309 BufferUsed:5767704
+295                      - Flush:2 Expand:0 ProducerWait:0 ConsumerWait:2
+296                      - MainProducerTime:12.247632110 TotalConsumerTime:0.082979637
+297                      - ElapsedTime:11.689822000
+298 Producer   0 profile - BlockUsed:4 Acquire:164309 BufferUsed:5767704
+299 Consumer   0 profile - Affinity:-1 CPUTime:0.082979637 LifeTime:1.042545756 (0.08%)
+300                      - BlockUsed:4 Acquire:164309 BufferUsed:5767704
+301 SimExit
+302 Elapsed time:    0:00:14    Mon Dec 28 13:05:00 2026
+303 Sim process exit

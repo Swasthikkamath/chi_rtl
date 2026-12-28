@@ -1,0 +1,4 @@
+Command Line: /fetools/synopsys/installed_tools/verdi/verdi/Q-2020.03-SP2-8/platform/LINUXAMD64/bin/Novas -ssf nova.fsdb
+uname(Linux feserver.mirafra.com 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64)
+[ERROR] Could not checkout Verdi license. Use Verdi -licdebug for more information.
+au time 2.793853 0.983011 0.440375 delta 101203968 101203968 total 559017984 559017984

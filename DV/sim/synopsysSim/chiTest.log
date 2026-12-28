@@ -2,7 +2,7 @@ Command: vcs -full64 -sverilog +v2k -cm assert -debug_access+all -debug_acc+pp+d
 -ntb_opts uvm-1.2 +ntb_random_seed_automatic +memcbk +vcs+fsdbon+all -override_timescale=1ns/1ps \
 -l chiTest.log +plusarg_ignore -f ../compile.f
                          Chronologic VCS (TM)
-      Version Q-2020.03-SP2-8_Full64 -- Wed Dec 23 01:17:57 2026
+      Version Q-2020.03-SP2-8_Full64 -- Mon Dec 28 13:04:12 2026
                Copyright (c) 1991-2020 by Synopsys Inc.
                          ALL RIGHTS RESERVED
 
@@ -524,18 +524,7 @@ Notice: Ports coerced to inout, use -notice for details
 Starting vcs inline pass...
 
 55 modules and 0 UDP read.
-recompiling package vcs_paramclassrepository
-recompiling package uvm_pkg
-recompiling module uvm_custom_install_recording
 recompiling module uvm_custom_install_verdi_recording
-recompiling package chiGlobalsPkg
-recompiling package chiRequestNodePkg
-recompiling package chiSubordinateNodePkg
-recompiling package chiEnvPkg
-recompiling package chiTestPkg
-recompiling module chiRequestNodeAgentBfm
-recompiling module chiSubordinateNodeAgentBfm
-11 of 55 modules done
-	However, due to incremental compilation, only 11 modules need to be compiled. 
+	However, due to incremental compilation, only 1 module needs to be compiled. 
 ../simv up to date
-CPU time: 26.436 seconds to compile + .631 seconds to elab + 1.102 seconds to link
+CPU time: 20.150 seconds to compile + .592 seconds to elab + 1.027 seconds to link

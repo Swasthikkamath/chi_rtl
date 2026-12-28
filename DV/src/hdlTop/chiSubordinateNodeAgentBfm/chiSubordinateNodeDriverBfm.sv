@@ -151,7 +151,7 @@ interface chiSubordinateNodeDriverBfm(
 
     @(chiSubordinateNodeCb);
 
-    if (chiSubordinateNodeCb.reset || !driverEnabled) begin
+    if (chiSubordinateNodeCb.reset) begin
 
       rxLinkActiveAck = 1'b0;
       txLinkActiveReq = 1'b0;
@@ -179,6 +179,10 @@ interface chiSubordinateNodeDriverBfm(
     chiSubordinateNodeCb.rxLinkActiveAck <= rxLinkActiveAck;
 
     chiSubordinateNodeCb.txLinkActiveReq <= txLinkActiveReq;
+    $display("TIME=%0t AFTER ACK ASSIGNMENT: REQ=%0b ACK=%0b",
+               $time,
+               chiSubordinateNodeCb.rxLinkActiveReq,
+               rxLinkActiveAck);
 
   endtask : linkManagement
 
@@ -196,7 +200,7 @@ interface chiSubordinateNodeDriverBfm(
     chiSubordinateNodeCb.rxReqLcrdV <= '0;
     chiSubordinateNodeCb.rxReqLcrdShV <= 1'b0;
 
-    if (chiSubordinateNodeCb.reset || !driverEnabled) begin
+    if (chiSubordinateNodeCb.reset) begin
 
       reqWriteCount = reqReadCount;
 
@@ -238,6 +242,12 @@ interface chiSubordinateNodeDriverBfm(
       end
 
     end
+    $display("TIME=%0t REQ_FLITV=%0b REQ_LCRDV=%0b REQ_OUTSTANDING=%0d REQ_BUFFER=%0d",
+               $time,
+               chiSubordinateNodeCb.rxReqFlitV,
+               chiInterfaceHandle.RXREQLCRDV,
+               reqCreditOutstanding,
+               reqBufferCount);
 
   endtask : chiSubordinateNodeReqDriveLcrd
 
@@ -254,7 +264,7 @@ interface chiSubordinateNodeDriverBfm(
 
     chiSubordinateNodeCb.rxDatLcrdV <= 1'b0;
 
-    if (chiSubordinateNodeCb.reset || !driverEnabled) begin
+    if (chiSubordinateNodeCb.reset) begin
 
       datWriteCount = datReadCount;
 
@@ -299,7 +309,14 @@ interface chiSubordinateNodeDriverBfm(
       end
 
     end
-
+    $display("TIME=%0t LINK_REQ=%0b LINK_ACK=%0b DAT_FLITV=%0b DAT_LCRDV=%0b OUTSTANDING=%0d BUFFER=%0d",
+               $time,
+               chiSubordinateNodeCb.rxLinkActiveReq,
+               chiSubordinateNodeCb.rxLinkActiveAck,
+               chiSubordinateNodeCb.rxDatFlitV,
+               chiInterfaceHandle.RXDATLCRDV,
+               datCreditOutstanding,
+               datBufferCount);
   endtask : chiSubordinateNodeDataDriveLcrd
 
   //--------------------------------------------------
@@ -310,7 +327,7 @@ interface chiSubordinateNodeDriverBfm(
 
     @(chiSubordinateNodeCb);
 
-    if (chiSubordinateNodeCb.reset || !driverEnabled) begin
+    if (chiSubordinateNodeCb.reset) begin
 
       txRspCredits = 0;
 
@@ -341,7 +358,7 @@ interface chiSubordinateNodeDriverBfm(
 
     @(chiSubordinateNodeCb);
 
-    if (chiSubordinateNodeCb.reset || !driverEnabled) begin
+    if (chiSubordinateNodeCb.reset) begin
 
       txDatCredits = 0;
 

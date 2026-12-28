@@ -1,0 +1,87 @@
+Magic 271485
+Revision Verdi_Q-2020.03-SP2-8
+
+; Window Layout <x> <y> <width> <height> <signalwidth> <valuewidth>
+viewPort 0 25 900 597 195 65
+
+; File list:
+; openDirFile [-d delimiter] [-s time_offset] [-rf auto_bus_rule_file] path_name file_name
+openDirFile -d / "" "/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/novas.fsdb"
+
+; file time scale:
+; fileTimeScale ### s|ms|us|ns|ps
+
+; signal spacing:
+signalSpacing 5
+
+; windowTimeUnit is used for zoom, cursor & marker
+; waveform viewport range
+zoom 75504.854369 176504.854369
+cursor 185000.000000
+marker 0.000000
+
+; user define markers
+; userMarker time_pos marker_name color linestyle
+; visible top row signal index
+top 0
+; marker line index
+markerPos 14
+
+; event list
+; addEvent event_name event_expression
+; curEvent event_name
+
+
+
+COMPLEX_EVENT_BEGIN
+
+
+COMPLEX_EVENT_END
+
+
+
+; toolbar current search type
+; curSTATUS search_type
+curSTATUS ByChange
+
+
+addGroup "G1"
+activeDirFile "" "/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/novas.fsdb"
+addSignal -h 15 /hdlTop/sn[0]/snf/chiSubordinateNodeAgentBfmHandle/chiInterfaceHandle/CLK
+addSignal -h 15 -holdScope RESETn
+addSignal -h 15 -holdScope RXDATFLITV
+addSignal -h 15 -holdScope RXDATLCRDV
+addSignal -h 15 -holdScope RXLINKACTIVEACK
+addSignal -h 15 -holdScope RXLINKACTIVEACKCHK
+addSignal -h 15 -holdScope RXLINKACTIVEREQ
+addSignal -h 15 -holdScope RXLINKACTIVEREQCHK
+addSignal -h 15 -holdScope RXREQFLITCHK[17:0]
+addSignal -h 15 -holdScope RXREQFLITPEND
+addSignal -h 15 -holdScope RXREQFLITPENDCHK
+addSignal -h 15 -holdScope RXREQFLITRP[0:0]
+addSignal -h 15 -holdScope RXREQFLITV
+addSignal -h 15 -holdScope RXREQFLITVCHK
+addGroup "G2"
+
+; getSignalForm Scope Hierarchy Status
+; active file of getSignalForm
+activeDirFile "" "/fetools/work_area/frontend/Batch_10/Ayush/chi/chi_rtl/DV/sim/synopsysSim/novas.fsdb"
+
+GETSIGNALFORM_SCOPE_HIERARCHY_BEGIN
+getSignalForm close
+
+"/_$novas_unit__1"
+"/hdlTop"
+"/hdlTop/sn[0]"
+"/hdlTop/sn[0]/snf"
+"/hdlTop/sn[0]/snf/chiSubordinateNodeAgentBfmHandle"
+"/hdlTop/sn[0]/snf/chiSubordinateNodeAgentBfmHandle/chiInterfaceHandle"
+
+SCOPE_LIST_BEGIN
+"/_$novas_unit__1"
+"/hdlTop/sn[0]/snf/chiSubordinateNodeAgentBfmHandle/chiInterfaceHandle"
+SCOPE_LIST_END
+
+GETSIGNALFORM_SCOPE_HIERARCHY_END
+
+
